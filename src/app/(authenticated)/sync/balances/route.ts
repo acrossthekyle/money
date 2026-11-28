@@ -43,7 +43,7 @@ export async function POST() {
       balance: account.balances.current || 0,
     }));
 
-    const { synced, unsynced } = await synchronize(syncable, holdings);
+    const { synced, unsynced } = await synchronize(syncable, holdings, zone);
 
     await db.write('settings', {
       id: 'synced',

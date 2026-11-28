@@ -10,9 +10,9 @@ import type {
   HoldingPutActionInput,
   HoldingPutActionResponse,
 } from '@/types';
-import { date } from '@/utils';
+import { balancize, date } from '@/utils';
 
-import { balancize, interestize } from '../../utils';
+import { interestize } from '../../utils';
 
 import { validator } from './validator';
 

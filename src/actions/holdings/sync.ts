@@ -10,9 +10,7 @@ import type {
   HoldingSyncActionResponse,
   SyncableSelection,
 } from '@/types';
-import { date } from '@/utils';
-
-import { balancize } from '../utils';
+import { balancize, date } from '@/utils';
 
 export async function sync(
   state: HoldingSyncActionResponse | null,
@@ -23,18 +21,18 @@ export async function sync(
 
   const result: Holding[] = [];
 
-  input.data.forEach((selection: SyncableSelection) => {
-    const found = holdings.find((holding: Holding) => holding.id === selection.linked);
+  input.data.forEach((item: SyncableSelection) => {
+    const found = holdings.find((holding: Holding) => holding.id === item.linked);
 
     if (found) {
       result.push({
         ...found,
         balance: balancize(
           String(
-            found.type === 'credit_card' ? -selection.balance : selection.balance
-          )
+            found.type === 'credit_card' ? -item.balance : item.balance
+          ),
         ),
-        plaid: selection.syncable,
+        plaid: item.syncable,
         updated: format(date(zone), DATE_ISO),
       });
     }

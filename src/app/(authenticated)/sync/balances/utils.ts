@@ -1,5 +1,9 @@
+import { format } from 'date-fns';
+
+import { DATE_ISO } from '@/constants';
 import type { Holding, Syncable } from '@/types';
 import { db } from '@/db';
+import { balancize, date } from '@/utils';
 
 type Return = {
   synced: Holding[];
@@ -9,25 +13,24 @@ type Return = {
 export async function synchronize(
   syncable: Syncable[],
   holdings: Holding[],
+  zone: string,
 ): Promise<Return> {
   const synced: Holding[] = [];
   const unsynced: Syncable[] = [];
 
   syncable
-    .filter((item: Syncable) => {
-      return [
-        'savings',
-        'checking',
-        'credit card',
-      ].some(type => item.type.includes(type));
-    })
     .forEach((item: Syncable) => {
       const found = holdings.find(holding => (holding.plaid || '') === item.id);
 
       if (found) {
         synced.push({
           ...found,
-          balance: String(item.balance),
+          balance: balancize(
+            String(
+              found.type === 'credit_card' ? -item.balance : item.balance
+            ),
+          ),
+          updated: format(date(zone), DATE_ISO),
         });
       } else {
         unsynced.push(item);

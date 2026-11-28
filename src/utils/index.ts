@@ -105,4 +105,15 @@ export function netWorth(holdings: Holding[]) {
 
     return accumulator + Number(holding.balance);
   }, 0);
-}
+};
+
+export function balancize(raw: string) {
+  if (!!raw) {
+    const cleaned = raw.replace(/,/g, '').replace('$ ', '').trim();
+    const number = parseFloat(cleaned);
+
+    return number.toFixed(2);
+  }
+
+  return '';
+};
