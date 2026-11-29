@@ -71,5 +71,6 @@ const styles = tw({
     flex justify-center
     mt-1
     text-sm !text-center text-current/62.5
+    underline underline-offset-4
   `,
 });

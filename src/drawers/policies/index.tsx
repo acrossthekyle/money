@@ -111,7 +111,7 @@ const styles = tw({
   `,
   tabs: `
     flex items-center gap-2
-    mt-2
+    mt-2 mb-1
   `,
   content: `
     flex flex-col gap-4

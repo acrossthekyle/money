@@ -22,9 +22,9 @@ export default function View() {
     <div className={styles.container}>
       <Header days={days} holding={holding} />
       <Calendar date={date} days={days} />
+      <Upcoming date={date} days={days} />
       <Balances days={days} />
       <Flow months={months} />
-      <Upcoming days={days} />
       <Projection months={months} />
     </div>
   );

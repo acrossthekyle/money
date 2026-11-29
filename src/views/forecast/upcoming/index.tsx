@@ -1,6 +1,7 @@
 'use client';
 
-import type { CalendarDay } from '@/types';
+import { MONTHS_FULL } from '@/constants';
+import type { CalendarDay, Dateable } from '@/types';
 import Ui from '@/ui';
 
 import { useModel } from './model';
@@ -8,16 +9,31 @@ import Table from './table';
 import { getItems } from './utils';
 
 type Props = {
+  date: Dateable;
   days: CalendarDay[];
 };
 
-export default function Upcoming({ days }: Props) {
+export default function Upcoming({ date, days }: Props) {
   const { handleOnAdd, handleOnEdit } = useModel();
 
   const iterables = getItems(days);
 
   if (iterables.length === 0) {
-    return null;
+    return (
+      <Ui.Components.Card.Container>
+        <Ui.Components.Card.Header>
+          <Ui.Components.Card.Title>
+            Upcoming Transactions
+          </Ui.Components.Card.Title>
+          <Ui.Components.Card.Subtitle>
+            There are no remaining transactions in {MONTHS_FULL[Number(date.month) - 1]}.
+          </Ui.Components.Card.Subtitle>
+        </Ui.Components.Card.Header>
+        <Ui.Components.Button isGhost onClick={handleOnAdd}>
+          Add Transaction
+        </Ui.Components.Button>
+      </Ui.Components.Card.Container>
+    );
   }
 
   return (
