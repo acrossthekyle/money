@@ -20,7 +20,7 @@ export default function Store({
 }: React.PropsWithChildren<Props>) {
   const [store] = useState(() => create(data));
 
-  const { isReady } = useSync(store);
+  const { isReady } = useSync(store, data);
 
   return (
     <Context.Provider value={store}>

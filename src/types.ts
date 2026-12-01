@@ -110,6 +110,7 @@ export type UseConfirmConfig = {
 
 export type StoreData = {
   budgets: Budget[];
+  date: Dateable;
   holdings: Holding[];
   pinned: string;
   zone: string;
@@ -185,7 +186,7 @@ export type StoreRootSlice = {
     setReady: () => void;
     setUnready: () => void;
     selectIsReady: () => boolean;
-    syncParams: (holding: string) => Promise<void>;
+    syncParams: (holding: string, initialDate: Dateable) => Promise<void>;
   };
 };
 

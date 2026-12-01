@@ -2,7 +2,7 @@
 
 import { parseISO } from 'date-fns';
 
-import type { Store } from '@/types';
+import type { Dateable, Store } from '@/types';
 
 import { dateable } from '@/utils';
 
@@ -20,17 +20,21 @@ export function setters(set: Set, get: Get) {
         state.root.isReady = false;
       });
     },
-    syncParams: async (holding: string) => {
+    syncParams: async (holding: string, initialDate: Dateable) => {
       const { date, forecasts, holdings, root } = get();
 
       const iso = date.selectPersisted();
       const zone = date.selectZone();
 
-      date.setDateable(
-        iso
-          ? dateable(zone, { date: parseISO(iso) })
-          : dateable(zone)
-      );
+      if (date.select() === null) {
+        date.setDateable(initialDate);
+      } else {
+        date.setDateable(
+          iso
+            ? dateable(zone, { date: parseISO(iso) })
+            : dateable(zone)
+        );
+      }
 
       holdings.setId(holding);
 

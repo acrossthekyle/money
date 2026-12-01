@@ -12,6 +12,7 @@ import {
 } from '@/drawers';
 import { Main, Toasts } from '@/layout';
 import StoreProvider from '@/store';
+import { dateable } from '@/utils';
 
 export default async function Layout({ children }: React.PropsWithChildren) {
   const { budgets } = await db.tables.budgets();
@@ -23,6 +24,7 @@ export default async function Layout({ children }: React.PropsWithChildren) {
       <StoreProvider
         data={{
           budgets,
+          date: dateable(zone),
           holdings,
           pinned,
           zone,

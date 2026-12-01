@@ -4,11 +4,11 @@ import { useParams } from 'next/navigation';
 import { useEffect } from 'react';
 import { useStore } from 'zustand';
 
-import type { Store } from '@/types';
+import type { Store, StoreData } from '@/types';
 
 import type { StoreApi } from './types';
 
-export function useSync(store: StoreApi) {
+export function useSync(store: StoreApi, data: StoreData) {
   const params = useParams();
 
   const holding = (params?.id as string) || '';
@@ -22,8 +22,8 @@ export function useSync(store: StoreApi) {
   useEffect(() => {
     setUnready();
 
-    syncParams(holding);
-  }, [holding, syncParams, setUnready]);
+    syncParams(holding, data.date);
+  }, [data.date, holding, syncParams, setUnready]);
 
   return {
     isReady: selectIsReady(),
