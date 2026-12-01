@@ -48,7 +48,7 @@ export default function Drawer() {
             <Ui.Components.Button isPrimary onClick={handleOnAdd}>
               Add Transaction
             </Ui.Components.Button>
-            <Ui.Components.Button isGhost onClick={onClose}>
+            <Ui.Components.Button isOutline onClick={onClose}>
               Close
             </Ui.Components.Button>
           </Ui.Drawer.Footer>

@@ -99,6 +99,7 @@ export type Dateable = {
 };
 
 export type UseConfirmConfig = {
+  confirmButtonText?: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   input?: any;
   inputOptions?: object;
@@ -110,6 +111,7 @@ export type UseConfirmConfig = {
 
 export type StoreData = {
   budgets: Budget[];
+  canSync: boolean;
   date: Dateable;
   holdings: Holding[];
   pinned: string;
@@ -180,6 +182,14 @@ export type StoreMenuSlice = {
   };
 };
 
+export type StoreSyncSlice = {
+  sync: {
+    canSync: boolean;
+    setCanSync: (value: boolean) => void;
+    selectCanSync: () => boolean;
+  };
+};
+
 export type StoreRootSlice = {
   root: {
     isReady: boolean;
@@ -190,11 +200,31 @@ export type StoreRootSlice = {
   };
 };
 
-export type Store = StoreBudgetsSlice & StoreDateSlice & StoreForecastsSlice & StoreHoldingsSlice & StoreMenuSlice & StoreRootSlice;
+export type Store = StoreBudgetsSlice & StoreDateSlice & StoreForecastsSlice & StoreHoldingsSlice & StoreMenuSlice & StoreSyncSlice & StoreRootSlice;
 
 export type Toast = {
   title: string;
   body: string;
+};
+
+export type AuthLoginActionInput = {
+  username: string;
+  password: string;
+  zone: string;
+};
+
+export type AuthLoginActionResponse = {
+  isSuccess: boolean;
+};
+
+export type AuthOtpActionInput = {
+  otp: string;
+};
+
+export type AuthOtpActionResponse = {
+  isSuccess: boolean;
+  isSyncStale: boolean;
+  redirect: string;
 };
 
 export type BudgetEraseActionInput = {

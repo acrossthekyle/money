@@ -20,12 +20,11 @@ import { useModel } from './model';
 
 export default function View() {
   const {
-    action,
     digits,
-    form,
     handleOnChange,
     handleOnKeyDown,
     handleOnPaste,
+    handleOnSubmit,
     isBlocked,
     isPending,
     refs,
@@ -40,7 +39,7 @@ export default function View() {
             <Title>One-Time Password</Title>
             <Lid>Enter the verification code</Lid>
           </Heading>
-          <Form action={action} ref={form}>
+          <Form>
             <Ui.Form.Field>
               <div className={styles.fields}>
                 {digits.map((digit, index) => (
@@ -60,6 +59,8 @@ export default function View() {
               isDisabled={isBlocked || isPending}
               isPrimary
               isSquared
+              onClick={handleOnSubmit}
+              type="submit"
             >
               {isPending ? 'Processing...' : 'Submit'}
             </Ui.Components.Button>

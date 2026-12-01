@@ -17,4 +17,5 @@ export { default as OutlineItemHeading } from './outline/heading';
 export { default as OutlineItemText } from './outline/text';
 export { default as Paragraph } from './paragraph';
 export { default as Percent } from './percent';
-
+export { default as Prompt } from './prompt';
+export { default as Warn } from './warn';

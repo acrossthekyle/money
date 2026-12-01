@@ -44,7 +44,7 @@ export default function Drawer() {
             <ul className={styles.tabs}>
               <li>
                 <Ui.Components.Button
-                  isGhost={view !== 'acp'}
+                  isOutline={view !== 'acp'}
                   isPrimary={view === 'acp'}
                   isSquared
                   onClick={() => handleOnView('acp')}
@@ -54,7 +54,7 @@ export default function Drawer() {
               </li>
               <li>
                 <Ui.Components.Button
-                  isGhost={view !== 'sla'}
+                  isOutline={view !== 'sla'}
                   isPrimary={view === 'sla'}
                   isSquared
                   onClick={() => handleOnView('sla')}
@@ -64,7 +64,7 @@ export default function Drawer() {
               </li>
               <li>
                 <Ui.Components.Button
-                  isGhost={view !== 'isp'}
+                  isOutline={view !== 'isp'}
                   isPrimary={view === 'isp'}
                   isSquared
                   onClick={() => handleOnView('isp')}
@@ -74,7 +74,7 @@ export default function Drawer() {
               </li>
               <li>
                 <Ui.Components.Button
-                  isGhost={view !== 'ddr'}
+                  isOutline={view !== 'ddr'}
                   isPrimary={view === 'ddr'}
                   isSquared
                   onClick={() => handleOnView('ddr')}
@@ -93,7 +93,7 @@ export default function Drawer() {
             </div>
           </Ui.Drawer.Body>
           <Ui.Drawer.Footer>
-            <Ui.Components.Button isGhost onClick={onClose}>
+            <Ui.Components.Button isOutline onClick={onClose}>
               Close
             </Ui.Components.Button>
           </Ui.Drawer.Footer>

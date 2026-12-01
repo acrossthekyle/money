@@ -1,11 +1,13 @@
-import { SyncProvider, ToastProvider } from '@/contexts';
+import { ToastProvider } from '@/contexts';
 import { db } from '@/db';
 import {
   Budget,
   Holding,
   Link,
-  Menu,
-  Options,
+  MenuAuthenticated,
+  MenuPublic,
+  OptionsAuthenticated,
+  OptionsPublic,
   Policies,
   Sync,
   Transactions,
@@ -17,33 +19,45 @@ import { dateable } from '@/utils';
 export default async function Layout({ children }: React.PropsWithChildren) {
   const { budgets } = await db.tables.budgets();
   const { holdings } = await db.tables.holdings();
-  const { pinned, synced, token, zone } = await db.tables.settings();
+  const { pinned, token, zone } = await db.tables.settings();
 
   return (
     <ToastProvider>
       <StoreProvider
         data={{
           budgets,
+          canSync: process.env.PLAID_ENABLED === 'true' ? !!token : false,
           date: dateable(zone),
           holdings,
           pinned,
           zone,
         }}
       >
-        <SyncProvider synced={synced} zone={zone}>
-          <Main>
-            {children}
-          </Main>
-          <Menu />
-          <Options />
-          <Budget />
-          <Holding />
-          <Transactions />
-          <Toasts />
-          <Sync canSync={!!token} />
-          <Link />
-          <Policies />
-        </SyncProvider>
+        <Main>
+          {children}
+        </Main>
+        {process.env.PLAID_ENABLED === 'true' ? (
+          <>
+            <MenuAuthenticated />
+            <OptionsAuthenticated />
+          </>
+        ) : (
+          <>
+            <MenuPublic />
+            <OptionsPublic />
+          </>
+        )}
+        <Budget />
+        <Holding />
+        <Transactions />
+        <Toasts />
+        {process.env.PLAID_ENABLED === 'true' && (
+          <>
+            <Sync />
+            <Link />
+            <Policies />
+          </>
+        )}
       </StoreProvider>
     </ToastProvider>
   );

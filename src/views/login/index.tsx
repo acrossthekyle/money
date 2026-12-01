@@ -20,11 +20,11 @@ import { useModel } from './model';
 
 export default function View() {
   const {
-    action,
     data,
     handleOnPassword,
     handleOnPrivacy,
     handleOnUsername,
+    handleOnSubmit,
     isBlocked,
     isPending,
   } = useModel();
@@ -38,7 +38,7 @@ export default function View() {
             <Title>Welcome</Title>
             <Lid>Enter sign-in credentials</Lid>
           </Heading>
-          <Form action={action}>
+          <Form>
             <Ui.Form.Field>
               <Ui.Form.Label htmlFor="username">Username</Ui.Form.Label>
               <Ui.Form.Input
@@ -68,6 +68,8 @@ export default function View() {
               isDisabled={isBlocked || isPending}
               isPrimary
               isSquared
+              onClick={handleOnSubmit}
+              type="submit"
             >
               {isPending ? 'Processing...' : 'Login'}
             </Ui.Components.Button>

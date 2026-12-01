@@ -14,7 +14,7 @@ export default function Actions({
   step,
 }: Props) {
   return (
-    <Ui.Components.Button isGhost onClick={onCancel}>
+    <Ui.Components.Button isOutline onClick={onCancel}>
       {isEditing ? 'Back' : (step > 0 ? 'Back' : 'Cancel')}
     </Ui.Components.Button>
   );

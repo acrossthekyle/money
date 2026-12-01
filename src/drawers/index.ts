@@ -1,8 +1,10 @@
 export { default as Budget } from './budget';
 export { default as Holding } from './holding';
 export { default as Link } from './link';
-export { default as Menu } from './menu';
-export { default as Options } from './options';
+export { default as MenuAuthenticated } from './menu/authenticated';
+export { default as MenuPublic } from './menu/public';
+export { default as OptionsAuthenticated } from './options/authenticated';
+export { default as OptionsPublic } from './options/public';
 export { default as Policies } from './policies';
 export { default as Privacy } from './privacy';
 export { default as Sync } from './sync';

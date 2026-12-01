@@ -4,18 +4,19 @@ import { useRouter } from 'next/navigation';
 import { startTransition, useActionState, useEffect } from 'react';
 
 import { erase } from '@/actions/holdings/erase';
-import { useConfirm, useOptions, useStore, useToasts } from '@/hooks';
-import type { Holding } from '@/types';
+import { useConfirm, useHolding, useStore, useToasts } from '@/hooks';
 
-export function useModel(holding?: Holding) {
+export function useModel() {
   const router = useRouter();
 
   const { onConfirm } = useConfirm();
-  const { onClose } = useOptions();
+  const { onClose } = useHolding();
   const { holdings } = useStore();
   const { onToast } = useToasts();
 
   const [response, action] = useActionState(erase, null);
+
+  const holding = holdings.selectHolding();
 
   useEffect(() => {
     if (response) {
@@ -46,7 +47,7 @@ export function useModel(holding?: Holding) {
 
   const handleOnClick = async () => {
     const result = await onConfirm({
-      target: '#options-drawer',
+      target: '#holding-drawer',
       text: `This action cannot be undone. This will permanently delete ${holding?.name} and all of its transactions.`,
     });
 
@@ -63,5 +64,6 @@ export function useModel(holding?: Holding) {
 
   return {
     handleOnClick,
+    holding,
   };
 }

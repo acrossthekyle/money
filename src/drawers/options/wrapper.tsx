@@ -3,17 +3,12 @@
 import tw from '@/styles';
 import Ui from '@/ui';
 
-import Delete from './delete';
-import Exit from './exit';
-import { useModel } from './model';
-import Pin from './pin';
-import Theme from './theme';
+import { Pin, Theme } from './components';
 
-export default function Drawer() {
+import { useModel } from './model';
+
+export default function Wrapper({ children }: React.PropsWithChildren) {
   const {
-    handleOnBrowse,
-    handleOnPolicies,
-    holding,
     instance,
     isActive,
     isBase,
@@ -39,23 +34,12 @@ export default function Drawer() {
                 <Theme />
               </li>
               <li>
-                <Pin holding={holding} />
+                <Pin />
               </li>
             </ul>
           </Ui.Drawer.Body>
           <Ui.Drawer.Footer>
-            <Ui.Components.Button isPrimary isSquared onClick={handleOnBrowse}>
-              View Accounts/Assets
-            </Ui.Components.Button>
-            <Exit />
-            <Delete holding={holding} />
-            <button
-              className={styles.policies}
-              onClick={handleOnPolicies}
-              type="button"
-            >
-              Access Control, Data Retention & Security Policies
-            </button>
+            {children}
           </Ui.Drawer.Footer>
         </Ui.Drawer.Content>
       </Ui.Drawer.Inner>
@@ -66,11 +50,5 @@ export default function Drawer() {
 const styles = tw({
   list: `
     flex flex-col gap-4
-  `,
-  policies: `
-    flex justify-center
-    mt-1
-    text-sm !text-center text-current/62.5
-    underline underline-offset-4
   `,
 });

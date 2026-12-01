@@ -43,7 +43,7 @@ export default function Drawer() {
             </div>
           </Ui.Drawer.Body>
           <Ui.Drawer.Footer>
-            <Ui.Components.Button isGhost onClick={onClose}>
+            <Ui.Components.Button isOutline onClick={onClose}>
               Close
             </Ui.Components.Button>
           </Ui.Drawer.Footer>

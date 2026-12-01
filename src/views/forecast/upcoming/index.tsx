@@ -29,7 +29,7 @@ export default function Upcoming({ date, days }: Props) {
             There are no remaining transactions in {MONTHS_FULL[Number(date.month) - 1]}.
           </Ui.Components.Card.Subtitle>
         </Ui.Components.Card.Header>
-        <Ui.Components.Button isGhost onClick={handleOnAdd}>
+        <Ui.Components.Button isOutline onClick={handleOnAdd}>
           Add Transaction
         </Ui.Components.Button>
       </Ui.Components.Card.Container>
@@ -47,7 +47,7 @@ export default function Upcoming({ date, days }: Props) {
         </Ui.Components.Card.Subtitle>
       </Ui.Components.Card.Header>
       <Table items={iterables} onClick={handleOnEdit} />
-      <Ui.Components.Button isGhost onClick={handleOnAdd}>
+      <Ui.Components.Button isOutline onClick={handleOnAdd}>
         Add Transaction
       </Ui.Components.Button>
     </Ui.Components.Card.Container>

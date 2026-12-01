@@ -3,20 +3,15 @@
 import Anchor from 'next/link';
 
 import tw from '@/styles';
-import type { Holding } from '@/types';
 import { netWorth } from '@/utils';
 
 import Link from './link';
+import { useModel } from './model';
 import Worth from './worth';
 
-type Props = {
-  current: string;
-  holdings: Holding[];
-  onClick: () => void;
-  pinned: string;
-};
+export default function Links() {
+  const { current, handleOnClick, holdings, pinned } = useModel();
 
-export default function Links({ current, holdings, onClick, pinned }: Props) {
   const worth = netWorth(holdings);
 
   return (
@@ -27,7 +22,7 @@ export default function Links({ current, holdings, onClick, pinned }: Props) {
             <Anchor
               className={styles.link}
               href={`/${holding.id}`}
-              onClick={onClick}
+              onClick={handleOnClick}
             >
               <Link holding={holding} current={current} pinned={pinned} />
               <Worth holding={holding} worth={worth} />

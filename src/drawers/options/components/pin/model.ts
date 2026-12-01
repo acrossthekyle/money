@@ -4,14 +4,14 @@ import { startTransition, useActionState, useEffect } from 'react';
 
 import { pin } from '@/actions/holdings/pin';
 import { useStore } from '@/hooks';
-import type { Holding } from '@/types';
 
-export function useModel(holding?: Holding) {
+export function useModel() {
   const { holdings } = useStore();
 
   const [response, action] = useActionState(pin, null);
 
   const pinned = holdings.selectPinned();
+  const holding = holdings.selectHolding();
 
   useEffect(() => {
     if (response) {
@@ -32,6 +32,7 @@ export function useModel(holding?: Holding) {
 
   return {
     handleOnChange,
+    holding,
     isActive: pinned === holding?.id,
   };
 }

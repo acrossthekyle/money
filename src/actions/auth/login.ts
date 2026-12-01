@@ -1,10 +1,13 @@
 'use server';
 
-import { redirect } from 'next/navigation';
 import { Resend } from 'resend';
 import * as z from 'zod';
 
 import { db } from '@/db';
+import type {
+  AuthLoginActionInput,
+  AuthLoginActionResponse,
+} from '@/types';
 
 import { generate, hash } from './utils';
 
@@ -17,29 +20,28 @@ const Form = z.object({
 });
 
 export async function login(
-  formData: {
-    data: {
-      username: string;
-      password: string;
-      zone: string;
-    };
-  },
-): Promise<void> {
+  state: AuthLoginActionResponse | null,
+  input: AuthLoginActionInput,
+): Promise<AuthLoginActionResponse> {
   const validated = Form.safeParse({
-    username: formData.data.username,
-    password: formData.data.password,
-    zone: formData.data.zone,
+    username: input.username,
+    password: input.password,
+    zone: input.zone,
   });
 
   if (!validated.success) {
-    return;
+    return {
+      isSuccess: false,
+    };
   }
 
   if (
     validated.data.username.toLowerCase() !== process.env.APP_USERNAME ||
     validated.data.password !== process.env.APP_PASSWORD
   ) {
-    return;
+    return {
+      isSuccess: false,
+    };
   }
 
   const otp = generate();
@@ -63,10 +65,12 @@ export async function login(
   });
 
   if (error) {
-    redirect('/login');
-
-    return;
+    return {
+      isSuccess: false,
+    };
   }
 
-  redirect('/login/otp');
+  return {
+    isSuccess: true,
+  };
 };

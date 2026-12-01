@@ -9,6 +9,7 @@ import { currency } from '@/utils';
 import type { Data } from '../../types';
 import { getInterestName } from '../utils';
 
+import Delete from './delete';
 import Updated from './updated';
 
 type Props = {
@@ -89,6 +90,9 @@ export default function Section({
             </Ui.Form.OutlineItem>
           )}
         </Ui.Form.Outline>
+        <div className="mt-4">
+          <Delete />
+        </div>
       </Ui.Drawer.Body>
       <Ui.Drawer.Footer>
         <Ui.Components.Button

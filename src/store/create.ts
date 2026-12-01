@@ -11,6 +11,7 @@ import {
   createForecastsSlice,
   createHoldingsSlice,
   createMenuSlice,
+  createSyncSlice,
   createRootSlice,
 } from './slices';
 
@@ -22,6 +23,7 @@ export function create(data: StoreData) {
       ...createForecastsSlice(set, get),
       ...createHoldingsSlice(set, get, data.holdings, data.pinned),
       ...createMenuSlice(set, get),
+      ...createSyncSlice(set, get, data.canSync),
       ...createRootSlice(set, get),
     })),
   );

@@ -1,11 +1,14 @@
 'use client';
 
-import { useActionState, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { startTransition, useActionState, useEffect, useState } from 'react';
 
 import { login } from '@/actions/auth/login';
 import { usePrivacy } from '@/hooks';
 
 export function useModel() {
+  const router = useRouter();
+
   const { onPrivacy } = usePrivacy();
 
   const [data, setData] = useState({
@@ -14,11 +17,16 @@ export function useModel() {
     zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
   });
 
-  const loginable = login.bind(null, {
-    data,
-  });
+  const [response, action, isPending] = useActionState(login, null);
 
-  const [, action, isPending] = useActionState(loginable, null);
+  useEffect(() => {
+    if (response) {
+      if (response.isSuccess) {
+        router.push('/login/otp');
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [response]);
 
   const handleOnUsername = (event: React.ChangeEvent<HTMLInputElement>) => {
     setData({
@@ -38,12 +46,18 @@ export function useModel() {
     onPrivacy();
   };
 
+  const handleOnSubmit = () => {
+    startTransition(async () => {
+      await action(data);
+    });
+  };
+
   return {
-    action,
     data,
     handleOnPassword,
     handleOnPrivacy,
     handleOnUsername,
+    handleOnSubmit,
     isBlocked: (!data.username && !data.password),
     isPending,
   };

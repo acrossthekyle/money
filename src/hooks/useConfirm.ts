@@ -79,7 +79,7 @@ const styles = tw({
   cancelButton: `
     !flex !items-center !justify-center
     !w-full
-    !py-1 !px-0
+    !py-1.75 !px-0
     !m-0
     !text-base !text-(--foreground)
     !font-normal
@@ -93,7 +93,7 @@ const styles = tw({
   confirmButton: `
     !flex !items-center !justify-center
     !w-full
-    !py-1 !px-0
+    !py-1.75 !px-0
     !m-0
     !text-base !text-(--background)
     !font-normal

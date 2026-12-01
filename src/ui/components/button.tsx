@@ -2,8 +2,9 @@ import tw, { cs } from '@/styles';
 
 type Props = {
   isDisabled?: boolean;
-  isGhost?: boolean;
+  isOutline?: boolean;
   isPrimary?: boolean;
+  isGhost?: boolean;
   isSquared?: boolean;
   onClick?: () => void;
   type?: 'button' | 'submit';
@@ -12,11 +13,12 @@ type Props = {
 export default function Button({
   children,
   isDisabled,
-  isGhost,
+  isOutline,
   isPrimary,
+  isGhost,
   isSquared,
   onClick,
-  type = 'submit',
+  type = 'button',
 }: React.PropsWithChildren<Props>) {
   return (
     <button
@@ -24,6 +26,7 @@ export default function Button({
         cs(
           styles.container,
           isPrimary && styles.primary,
+          isOutline && styles.outline,
           isGhost && styles.ghost,
           isSquared ? styles.squared : styles.rounded,
         )
@@ -67,13 +70,17 @@ const styles = tw({
 
     not-disabled:hover:bg-(--foreground)/90
   `,
+  outline: `
+    text-(--foreground)
+    bg-transparent
+    border border-current/10.5
+
+    not-disabled:hover:bg-(--foreground)/4.5
+  `,
   ghost: `
     text-(--foreground)
     bg-transparent
-    border border-current/17.5
 
     not-disabled:hover:bg-(--foreground)/4.5
-
-    sm:border-current/10.5
   `,
 });

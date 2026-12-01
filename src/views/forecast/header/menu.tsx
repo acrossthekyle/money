@@ -18,8 +18,15 @@ export default function Menu({ onClick }: Props) {
 
 const styles = tw({
   container: `
-    absolute top-2 right-2
+    absolute top-4 right-4
     p-2
+    border border-current/10.5
+    rounded-lg
+    bg-transparent
+
+    motion-safe:duration-300
+
+    hover:bg-(--foreground)/4.5
   `,
   icon: `
     size-6

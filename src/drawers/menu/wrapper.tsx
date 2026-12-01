@@ -2,15 +2,15 @@
 
 import Ui from '@/ui';
 
-import Links from './links';
+import {
+  Add,
+  Links,
+} from './components';
+
 import { useModel } from './model';
 
-export default function Drawer() {
+export default function Wrapper({ children }: React.PropsWithChildren) {
   const {
-    current,
-    handleOnAdd,
-    handleOnSelect,
-    holdings,
     instance,
     isActive,
     isBase,
@@ -18,7 +18,6 @@ export default function Drawer() {
     onBackdrop,
     onCancel,
     onClose,
-    pinned,
   } = useModel();
 
   return (
@@ -33,20 +32,14 @@ export default function Drawer() {
       <Ui.Drawer.Inner>
         <Ui.Drawer.Content isActive={isActive} isDecked={isDecked} isMenu>
           <Ui.Drawer.Body>
-            <Links
-              holdings={holdings}
-              current={current}
-              onClick={handleOnSelect}
-              pinned={pinned}
-            />
+            <Links />
           </Ui.Drawer.Body>
           <Ui.Drawer.Footer>
-            <Ui.Components.Button isPrimary isSquared onClick={handleOnAdd}>
-              Add Account/Asset
-            </Ui.Components.Button>
-            <Ui.Components.Button isGhost isSquared onClick={onClose}>
+            <Add />
+            <Ui.Components.Button isOutline isSquared onClick={onClose}>
               Close
             </Ui.Components.Button>
+            {children}
           </Ui.Drawer.Footer>
         </Ui.Drawer.Content>
       </Ui.Drawer.Inner>

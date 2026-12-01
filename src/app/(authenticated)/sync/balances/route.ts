@@ -13,7 +13,7 @@ import { synchronize } from './utils';
 
 export async function POST() {
   try {
-    if (!process.env.PLAID_ENABLED) {
+    if (process.env.PLAID_ENABLED === 'false') {
       return NextResponse.json({}, {
         status: 401,
       });

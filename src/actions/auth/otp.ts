@@ -1,10 +1,15 @@
 'use server';
 
+import { differenceInDays, parseISO } from 'date-fns';
 import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
 import * as z from 'zod';
 
 import { db } from '@/db';
+import type {
+  AuthOtpActionInput,
+  AuthOtpActionResponse,
+} from '@/types';
+import { date } from '@/utils';
 
 import { verify } from './utils';
 
@@ -13,47 +18,56 @@ const Form = z.object({
 });
 
 export async function otp(
-  formData: {
-    data: {
-      otp: string;
-    };
-  },
-): Promise<void> {
+  state: AuthOtpActionResponse | null,
+  input: AuthOtpActionInput,
+): Promise<AuthOtpActionResponse> {
   const validated = Form.safeParse({
-    otp: formData.data.otp,
+    otp: input.otp,
   });
 
   if (!validated.success) {
-    return;
+    return {
+      isSuccess: false,
+      isSyncStale: false,
+      redirect: '/login',
+    };
   }
 
-  const { otp, otp_expires } = await db.tables.settings();
+  const { otp, otp_expires, synced, zone } = await db.tables.settings();
 
   if (otp === null || otp_expires === null) {
-    redirect('/login');
+    await db.eraseAll('settings', ['otp', 'otp_expires']);
 
-    return;
+    return {
+      isSuccess: false,
+      isSyncStale: false,
+      redirect: '/login',
+    };
   }
 
   if (new Date() > new Date(otp_expires)) {
-    await db.erase('settings', 'otp');
+    await db.eraseAll('settings', ['otp', 'otp_expires']);
 
-    redirect('/login');
-
-    return;
+    return {
+      isSuccess: false,
+      isSyncStale: false,
+      redirect: '/login',
+    };
   }
 
   const isValid = verify(validated.data.otp, otp);
 
   if (!isValid) {
-    await db.erase('settings', 'otp');
+    await db.eraseAll('settings', ['otp', 'otp_expires']);
 
-    redirect('/login');
-
-    return;
+    return {
+      isSuccess: false,
+      isSyncStale: false,
+      redirect: '/login',
+    };
   }
 
-  await db.erase('settings', 'otp');
+  await db.eraseAll('settings', ['otp', 'otp_expires']);
 
   const cookieStore = await cookies();
 
@@ -67,9 +81,15 @@ export async function otp(
 
   const { holding } = await db.queries.getPinned();
 
-  if (holding === null) {
-    redirect('/onboarding');
-  } else {
-    redirect(`/${holding}`);
-  }
+  const days = synced
+    ? differenceInDays(date(zone), parseISO(synced))
+    : null;
+
+  const isSyncStale = days === null || (days !== null && days >= 1);
+
+  return {
+    isSuccess: true,
+    isSyncStale: process.env.PLAID_ENABLED === 'true' ? isSyncStale : false,
+    redirect: holding === null ? '/onboarding' : `/${holding}`,
+  };
 };

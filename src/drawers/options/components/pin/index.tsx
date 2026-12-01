@@ -1,16 +1,11 @@
 'use client';
 
-import type { Holding } from '@/types';
 import Ui from '@/ui';
 
 import { useModel } from './model';
 
-type Props = {
-  holding?: Holding;
-};
-
-export default function Pin({ holding }: Props) {
-  const { handleOnChange, isActive } = useModel(holding);
+export default function Pin() {
+  const { handleOnChange, holding, isActive } = useModel();
 
   return (
     <Ui.Components.Switch isActive={isActive} onChange={handleOnChange}>

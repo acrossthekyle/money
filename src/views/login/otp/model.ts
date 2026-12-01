@@ -1,23 +1,31 @@
 'use client';
 
-import { useActionState, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { startTransition, useActionState, useEffect, useRef, useState } from 'react';
 
 import { otp } from '@/actions/auth/otp';
 
 export function useModel() {
+  const router = useRouter();
+
   const [digits, setDigits] = useState<string[]>(['', '', '', '', '', '']);
   const refs = useRef<(HTMLInputElement | null)[]>([]);
-  const form = useRef<HTMLFormElement | null>(null);
 
   const code = digits.join('');
 
-  const otpable = otp.bind(null, {
-    data: {
-      otp: code,
-    },
-  });
+  const [response, action, isPending] = useActionState(otp, null);
 
-  const [, action, isPending] = useActionState(otpable, null);
+  useEffect(() => {
+    if (response) {
+      sessionStorage.setItem(
+        'isSyncStale',
+        response.isSyncStale ? 'true' : 'false',
+      );
+
+      router.push(response.redirect);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [response]);
 
   const autoFill = (value: string, startAt: number = 0) => {
     const cleaned = value.replace(/\D/g, '');
@@ -43,6 +51,8 @@ export function useModel() {
     const next = Math.min(offset + parts.length, 5);
 
     refs.current[next]?.focus();
+
+    return cleaned;
   };
 
   const handleOnChange = (
@@ -86,20 +96,27 @@ export function useModel() {
   ) => {
     event.preventDefault();
 
-    autoFill(event.clipboardData.getData('text'), index);
+    const pasted = autoFill(event.clipboardData.getData('text'), index);
 
     setTimeout(() => {
-      form.current?.requestSubmit();
+      handleOnSubmit(pasted);
     }, 300);
   };
 
+  const handleOnSubmit = (pasted?: string) => {
+    startTransition(async () => {
+      await action({
+        otp: pasted || code,
+      });
+    });
+  };
+
   return {
-    action,
     digits,
-    form,
     handleOnChange,
     handleOnKeyDown,
     handleOnPaste,
+    handleOnSubmit,
     isBlocked: code.length !== 6,
     isPending,
     refs,

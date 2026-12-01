@@ -1,14 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 import { useLink, useStore, useSync } from '@/hooks';
 import type { DrawerLinkData, Holding } from '@/types';
 
-import { useConnect } from './useConnect';
-
-export function useModel(canSync: boolean) {
-  const [canConnect, setCanConnect] = useState(false);
+export function useModel() {
   const [errorCount, setErrorCount] = useState(0);
   const [hasError, setHasError] = useState(false);
   const [isSynced, setIsSynced] = useState<boolean | null>(false);
@@ -24,18 +21,31 @@ export function useModel(canSync: boolean) {
     isDecked,
     onClose,
     onReset,
-    onSync,
   } = useSync();
 
-  const {
-    handleOnConnect,
-    handleOnPrepareToConnect,
-    hasConnectionError,
-    isConnected,
-    isReady,
-  } = useConnect();
+  const handleOnConfirm = async () => {
+    if (errorCount > 1) {
+      onClose();
 
-  const handleOnSync = async () => {
+      return;
+    }
+
+    if (isSynced === true) {
+      onClose();
+
+      return;
+    }
+
+    if (isSynced === null) {
+      onReset();
+
+      onLink({
+        unsynced,
+      });
+
+      return;
+    }
+
     setHasError(false);
     setIsSynced(false);
     setIsSyncing(true);
@@ -72,56 +82,9 @@ export function useModel(canSync: boolean) {
     }
   };
 
-  useEffect(() => {
-    if (!canSync && !hasConnectionError && isConnected) {
-      onSync();
-
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      handleOnSync();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [canSync, hasConnectionError, isConnected]);
-
-  useEffect(() => {
-    if (canConnect && isReady) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setCanConnect(false);
-
-      onClose();
-
-      handleOnConnect();
-    }
-  }, [canConnect, isReady, onClose, handleOnConnect]);
-
-  const handleOnConfirm = async () => {
-    if (errorCount > 1) {
-      onClose();
-
-      return;
-    }
-
-    if (canSync) {
-      if (isSynced === true) {
-        onClose();
-      } else if (isSynced === null) {
-        onReset();
-
-        onLink({
-          unsynced,
-        });
-      } else {
-        handleOnSync();
-      }
-    } else {
-      setCanConnect(true);
-
-      await handleOnPrepareToConnect();
-    }
-  };
-
   return {
     handleOnConfirm,
-    hasError: hasError || hasConnectionError,
+    hasError,
     hasErroredTooMuch: errorCount > 1,
     instance,
     isActive,

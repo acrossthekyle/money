@@ -1,17 +1,18 @@
 'use client';
 
-import { Check, Clock, LoaderCircle, TriangleExclamationPoint } from 'lucide-react';
+import {
+  Check,
+  Clock,
+  LoaderCircle,
+  TriangleExclamationPoint,
+} from 'lucide-react';
 
 import tw, { cs } from '@/styles';
 import Ui from '@/ui';
 
 import { useModel } from './model';
 
-type Props = {
-  canSync: boolean;
-};
-
-export default function Drawer({ canSync }: Props) {
+export default function Drawer() {
   const {
     handleOnConfirm,
     hasError,
@@ -22,19 +23,18 @@ export default function Drawer({ canSync }: Props) {
     isDecked,
     isSynced,
     isSyncing,
-  } = useModel(canSync);
+  } = useModel();
 
-  const mustConnect = isSynced === false && !isSyncing && !hasError && !canSync;
-  const mustExit = isSynced === false && !isSyncing && canSync && hasErroredTooMuch;
-  const mustFinish = isSynced === true && !isSyncing && !hasError && canSync && !hasErroredTooMuch;
-  const mustLink = isSynced === null && !isSyncing && !hasError && canSync && !hasErroredTooMuch;
-  const mustLoad = isSynced === false && isSyncing && !hasError && canSync && !hasErroredTooMuch;
-  const mustStop = isSynced === false && !isSyncing && hasError && canSync && !hasErroredTooMuch;
-  const mustSync = isSynced === false && !isSyncing && !hasError && canSync && !hasErroredTooMuch;
+  const mustExit = isSynced === false && !isSyncing && hasErroredTooMuch;
+  const mustFinish = isSynced === true && !isSyncing && !hasError && !hasErroredTooMuch;
+  const mustLink = isSynced === null && !isSyncing && !hasError && !hasErroredTooMuch;
+  const mustLoad = isSynced === false && isSyncing && !hasError && !hasErroredTooMuch;
+  const mustStop = isSynced === false && !isSyncing && hasError && !hasErroredTooMuch;
+  const mustSync = isSynced === false && !isSyncing && !hasError && !hasErroredTooMuch;
 
   return (
     <Ui.Drawer.Container
-      id="stale-drawer"
+      id="sync-drawer"
       instance={instance}
       isActive={isActive}
       isBase={isBase}
@@ -43,9 +43,6 @@ export default function Drawer({ canSync }: Props) {
         <Ui.Drawer.Content isActive={isActive} isCard isDecked={isDecked}>
           <Ui.Drawer.Body>
             <div className={styles.symbol}>
-              {mustConnect && (
-                <TriangleExclamationPoint className={styles.icon} />
-              )}
               {mustExit && (
                 <TriangleExclamationPoint className={styles.icon} />
               )}
@@ -63,7 +60,6 @@ export default function Drawer({ canSync }: Props) {
               )}
             </div>
             <h2 className={styles.header}>
-              {mustConnect && 'Connection Required'}
               {mustExit && 'System Unavailable'}
               {mustFinish && 'Synced'}
               {mustLink && 'Semi-Synced'}
@@ -72,7 +68,6 @@ export default function Drawer({ canSync }: Props) {
               {mustSync && 'Out of Sync'}
             </h2>
             <p className={styles.paragraph}>
-              {mustConnect && 'The balances of one or more accounts are not connected to the financial institution.'}
               {mustExit && 'Something went wrong multiple times, please try again tomorrow.'}
               {mustFinish && 'The balances from the financial insitution have been successfully synced.'}
               {mustLink && 'The balances from the financial insitution need to be linked with your portfolio.'}
@@ -88,7 +83,6 @@ export default function Drawer({ canSync }: Props) {
                   isSquared
                   onClick={handleOnConfirm}
                 >
-                  {mustConnect && 'Connect'}
                   {mustExit && 'Cancel'}
                   {mustFinish && 'Done'}
                   {mustLink && 'Link Balances'}
