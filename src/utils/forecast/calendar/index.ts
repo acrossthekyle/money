@@ -47,11 +47,12 @@ export function calendar(
 
   const rollingBalance = simulize(date, data, holding);
 
+  const budgetized = budgetize(shell, data, rollingBalance);
+
+  const returnized = returnize(budgetized, holding);
+
   return recalculate(
-    returnize(
-      budgetize(shell, data, rollingBalance),
-      holding,
-    ),
+    returnized,
     rollingBalance,
   );
 };

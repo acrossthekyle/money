@@ -14,6 +14,8 @@ export function budgetize(
 
   calendar.forEach((day) => {
     if (!day.dateable.isInMonth) {
+      day.balance = Number(runningBalance.toFixed(2));
+
       return;
     }
 
