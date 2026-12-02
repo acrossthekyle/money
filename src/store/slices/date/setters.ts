@@ -7,7 +7,7 @@ import type { Set } from './types';
 export function setters(set: Set) {
   return {
     setDateable: (value: Dateable) => {
-      localStorage.setItem('dateable', value.iso);
+      sessionStorage.setItem('dateable', value.iso);
 
       set((state: Store) => {
         state.date.value = value;
