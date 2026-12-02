@@ -29,7 +29,8 @@ export async function otp(
     return {
       isSuccess: false,
       isSyncStale: false,
-      redirect: '/login',
+      message: 'One-Time Password is required',
+      redirect: '/login/otp',
     };
   }
 
@@ -41,7 +42,8 @@ export async function otp(
     return {
       isSuccess: false,
       isSyncStale: false,
-      redirect: '/login',
+      message: 'One-Time Password look-up failed',
+      redirect: '/login/otp',
     };
   }
 
@@ -51,7 +53,8 @@ export async function otp(
     return {
       isSuccess: false,
       isSyncStale: false,
-      redirect: '/login',
+      message: 'One-Time Password is expired',
+      redirect: '/login/otp',
     };
   }
 
@@ -63,7 +66,8 @@ export async function otp(
     return {
       isSuccess: false,
       isSyncStale: false,
-      redirect: '/login',
+      message: 'One-Time Password is not valid',
+      redirect: '/login/otp',
     };
   }
 
@@ -90,6 +94,7 @@ export async function otp(
   return {
     isSuccess: true,
     isSyncStale: process.env.PLAID_ENABLED === 'true' ? isSyncStale : false,
+    message: '',
     redirect: holding === null ? '/onboarding' : `/${holding}`,
   };
 };

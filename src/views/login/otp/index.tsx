@@ -59,7 +59,7 @@ export default function View() {
               isDisabled={isBlocked || isPending}
               isPrimary
               isSquared
-              onClick={handleOnSubmit}
+              onClick={() => handleOnSubmit()}
               type="submit"
             >
               {isPending ? 'Processing...' : 'Submit'}

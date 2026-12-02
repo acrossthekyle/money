@@ -20,13 +20,14 @@ import { useModel } from './model';
 
 export default function View() {
   const {
-    data,
     handleOnPassword,
     handleOnPrivacy,
     handleOnUsername,
     handleOnSubmit,
     isBlocked,
     isPending,
+    password,
+    username,
   } = useModel();
 
   return (
@@ -46,7 +47,7 @@ export default function View() {
                 name="username"
                 placeholder=""
                 type="text"
-                defaultValue={data.username}
+                value={username}
                 required
                 disabled={isPending}
                 onChange={handleOnUsername}
@@ -62,6 +63,7 @@ export default function View() {
                 required
                 disabled={isPending}
                 onChange={handleOnPassword}
+                value={password}
               />
             </Ui.Form.Field>
             <Ui.Components.Button

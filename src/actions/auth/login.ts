@@ -32,6 +32,7 @@ export async function login(
   if (!validated.success) {
     return {
       isSuccess: false,
+      message: 'Username and/or password is required',
     };
   }
 
@@ -41,6 +42,7 @@ export async function login(
   ) {
     return {
       isSuccess: false,
+      message: 'Username or password is invalid',
     };
   }
 
@@ -67,10 +69,12 @@ export async function login(
   if (error) {
     return {
       isSuccess: false,
+      message: 'Unable to email One-Time Password',
     };
   }
 
   return {
     isSuccess: true,
+    message: '',
   };
 };

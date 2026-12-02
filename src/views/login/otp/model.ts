@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { startTransition, useActionState, useEffect, useRef, useState } from 'react';
 
 import { otp } from '@/actions/auth/otp';
+import { useToasts } from '@/hooks';
 
 export function useModel() {
   const router = useRouter();
@@ -11,16 +12,25 @@ export function useModel() {
   const [digits, setDigits] = useState<string[]>(['', '', '', '', '', '']);
   const refs = useRef<(HTMLInputElement | null)[]>([]);
 
+  const { onToast } = useToasts();
+
   const code = digits.join('');
 
   const [response, action, isPending] = useActionState(otp, null);
 
   useEffect(() => {
     if (response) {
-      sessionStorage.setItem(
-        'isSyncStale',
-        response.isSyncStale ? 'true' : 'false',
-      );
+      if (response.isSuccess) {
+        sessionStorage.setItem(
+          'isSyncStale',
+          response.isSyncStale ? 'true' : 'false',
+        );
+      } else {
+        onToast({
+          title: 'Error',
+          body: response.message,
+        });
+      }
 
       router.push(response.redirect);
     }

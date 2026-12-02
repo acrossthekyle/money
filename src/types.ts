@@ -215,6 +215,7 @@ export type AuthLoginActionInput = {
 
 export type AuthLoginActionResponse = {
   isSuccess: boolean;
+  message: string;
 };
 
 export type AuthOtpActionInput = {
@@ -224,6 +225,7 @@ export type AuthOtpActionInput = {
 export type AuthOtpActionResponse = {
   isSuccess: boolean;
   isSyncStale: boolean;
+  message: string;
   redirect: string;
 };
 

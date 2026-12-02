@@ -5,8 +5,8 @@ import { Geist, Lobster, Roboto_Mono } from 'next/font/google';
 import { ThemeProvider } from 'next-themes';
 import { ReactNode, Suspense } from 'react';
 
-import { DrawerProvider } from '@/contexts';
-import { Body, Scripting, Wrapper } from '@/layout';
+import { DrawerProvider, ToastProvider } from '@/contexts';
+import { Body, Scripting, Toasts, Wrapper } from '@/layout';
 
 export const metadata: Metadata = {
   title: {
@@ -64,14 +64,17 @@ export default function RootLayout({
   return (
     <Wrapper className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
       <DrawerProvider>
-        <Body>
-          <Scripting />
-          <ThemeProvider>
-            <Suspense fallback={null}>
-              {children}
-            </Suspense>
-          </ThemeProvider>
-        </Body>
+        <ToastProvider>
+          <Body>
+            <Scripting />
+            <ThemeProvider>
+              <Suspense fallback={null}>
+                {children}
+                <Toasts />
+              </Suspense>
+            </ThemeProvider>
+          </Body>
+        </ToastProvider>
       </DrawerProvider>
     </Wrapper>
   );
