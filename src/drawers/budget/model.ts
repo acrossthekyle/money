@@ -73,12 +73,11 @@ export function useModel() {
 
       onClose();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps, @eslint-react/exhaustive-deps
   }, [response]);
 
   useEffect(() => {
     if (isActive) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setStep(0);
       setIsEditing(false);
       setHasChanged(false);

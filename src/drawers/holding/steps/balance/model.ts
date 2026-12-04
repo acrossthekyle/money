@@ -6,7 +6,6 @@ export function useModel(value: string) {
   const [balance, setBalance] = useState(value);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setBalance(value);
   }, [value]);
 

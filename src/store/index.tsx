@@ -23,8 +23,8 @@ export default function Store({
   const { isReady } = useSync(store);
 
   return (
-    <Context.Provider value={store}>
+    <Context value={store}>
       {isReady ? children : null}
-    </Context.Provider>
+    </Context>
   );
 };

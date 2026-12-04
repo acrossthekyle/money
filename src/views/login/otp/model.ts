@@ -34,7 +34,7 @@ export function useModel() {
 
       router.push(response.redirect);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps, @eslint-react/exhaustive-deps
   }, [response]);
 
   const autoFill = (value: string, startAt: number = 0) => {

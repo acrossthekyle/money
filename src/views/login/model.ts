@@ -22,7 +22,6 @@ export function useModel() {
       if (response.isSuccess) {
         router.push('/login/otp');
       } else {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
         setPassword('');
 
         onToast({
@@ -31,7 +30,7 @@ export function useModel() {
         });
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps, @eslint-react/exhaustive-deps
   }, [response]);
 
   const handleOnUsername = (event: React.ChangeEvent<HTMLInputElement>) => {

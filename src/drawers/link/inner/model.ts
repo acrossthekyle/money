@@ -43,7 +43,7 @@ export function useModel(unsynced: Syncable[]) {
 
       forecasts.setForecast();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps, @eslint-react/exhaustive-deps
   }, [response]);
 
   const handleOnSelect = (value: string) => {

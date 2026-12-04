@@ -43,3 +43,5 @@ next-env.d.ts
 
 /src/storage/cache/*.js
 !/src/storage/cache/index.js
+
+AGENTS.md

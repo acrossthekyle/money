@@ -7,7 +7,6 @@ export function useModel(value: string, type: string) {
   const [isIncome, setIsIncome] = useState(true);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setAmount(!!value ? String(Math.abs(Number(value))) : '');
     setIsIncome(type === '' ? true : type === 'credit');
   }, [value, type]);

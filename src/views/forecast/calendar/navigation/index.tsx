@@ -41,7 +41,7 @@ export default function Navigation({ date }: Props) {
           onChange={handleOnMonth}
         >
           {MONTHS_FULL.map((name, index) => (
-            <option key={index} value={index}>{name}</option>
+            <option key={name} value={index}>{name}</option>
           ))}
         </select>
         <span className={cs(styles.mask, styles.month)}>
@@ -58,11 +58,15 @@ export default function Navigation({ date }: Props) {
           value={Number(date.year)}
           onChange={handleOnYear}
         >
-          {Array.from({ length: 11 }).map((_, index) => (
-            <option key={index} value={Number(date.today.year) + index}>
-              {Number(date.today.year) + index}
-            </option>
-          ))}
+          {Array.from({ length: 11 }).map((_, index) => {
+            const year = Number(date.today.year) + index;
+
+            return (
+              <option key={year} value={year}>
+                {year}
+              </option>
+            );
+          })}
         </select>
         <span className={cs(styles.mask, styles.year)}>
           {date.year}

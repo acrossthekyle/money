@@ -148,7 +148,7 @@ export default function DrawerProvider({ children }: PropsWithChildren) {
   }, []);
 
   return (
-    <DrawerContext.Provider
+    <DrawerContext
       value={{
         data,
         isOpen,
@@ -162,6 +162,6 @@ export default function DrawerProvider({ children }: PropsWithChildren) {
       }}
     >
       {children}
-    </DrawerContext.Provider>
+    </DrawerContext>
   );
 }

@@ -19,7 +19,7 @@ export default function Percent({ onChange, value }: Props) {
     const cleaned = (value || '').replace('-', '');
 
     onChange(isNegative ? `-${cleaned}` : cleaned);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps, @eslint-react/exhaustive-deps
   }, [isNegative]);
 
   const handleOnToggle = () => {

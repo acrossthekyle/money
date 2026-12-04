@@ -61,12 +61,12 @@ export default function ToastProvider({ children }: PropsWithChildren) {
   }, []);
 
   return (
-    <ToastContext.Provider value={{
+    <ToastContext value={{
       onDismiss: handleOnDismiss,
       onToast: handleOnQueue,
       toasts,
     }}>
       {children}
-    </ToastContext.Provider>
+    </ToastContext>
   );
 }

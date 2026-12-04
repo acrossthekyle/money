@@ -6,7 +6,6 @@ export function useModel(value: string) {
   const [schedule, setSchedule] = useState(value);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSchedule(value);
   }, [value]);
 

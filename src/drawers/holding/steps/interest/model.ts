@@ -6,7 +6,6 @@ export function useModel(value: string) {
   const [interest, setInterest] = useState(value);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setInterest(value);
   }, [value]);
 

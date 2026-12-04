@@ -41,14 +41,13 @@ export function useModel() {
 
   useEffect(() => {
     if (canConnect && ready) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCanConnect(false);
 
       onClose();
 
       open();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps, @eslint-react/exhaustive-deps
   }, [canConnect, ready, open]);
 
   const handleOnPrepareToConnect = async () => {
