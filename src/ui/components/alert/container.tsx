@@ -27,16 +27,15 @@ export default function Container({
 const styles = tw({
   container: `
     flex flex-col gap-1
-    border
     rounded-lg
     p-3
+    mt-1 mb-4
 
     sm:text-sm
   `,
   warning: `
     bg-amber-800
     text-white
-    border-amber-900
 
     dark:bg-amber-950
   `,
