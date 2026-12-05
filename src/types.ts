@@ -74,26 +74,18 @@ export type Dateable = {
   display: string;
   isBeforeToday: boolean;
   iso: string;
-  isFirstOfMonth: boolean;
   isInMonth: boolean;
   isThisMonth: boolean;
   isToday: boolean;
-  isWeekend: boolean;
   month: string;
   today: {
     date: Date;
     day: string;
-    display: string;
     month: string;
     iso: string;
-    uri: string;
-    week: number;
     year: string;
   };
-  uri: string;
-  week: number;
   weekdayFull: string;
-  weekdayShort: string;
   year: string;
   zone: string;
 };

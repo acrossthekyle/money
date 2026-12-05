@@ -1,7 +1,6 @@
 export const DATE_ISO = 'yyyy-MM-dd';
 export const DATE_DISPLAY = 'MMMM do, yyyy';
 export const DATE_DISPLAY_ABBREVIATED = 'MMM do, yyyy';
-export const DATE_URI = 'yyyy/MM/dd';
 
 export const MONTHS = [
   'Jan', 'Feb', 'Mar',

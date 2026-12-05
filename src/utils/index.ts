@@ -4,16 +4,13 @@ import {
   getYear,
   getMonth,
   getDate,
-  getWeek,
   parseISO,
   isBefore,
-  isFirstDayOfMonth,
   isThisMonth,
   isToday,
-  isWeekend,
 } from 'date-fns';
 
-import { DATE_DISPLAY_ABBREVIATED, DATE_ISO, DATE_URI } from '@/constants';
+import { DATE_DISPLAY_ABBREVIATED, DATE_ISO } from '@/constants';
 import type { Dateable, Holding } from '@/types';
 
 export function pad(index: number, padding: number = 2) {
@@ -72,26 +69,18 @@ export function dateable(
     display: format(construct, DATE_DISPLAY_ABBREVIATED),
     isBeforeToday: isNow ? false : isBefore(construct, today),
     iso: `${year}-${month}-${pad(day)}`,
-    isFirstOfMonth: isFirstDayOfMonth(construct),
     isInMonth: false,
     isThisMonth: isThisMonth(construct),
     isToday: isNow,
-    isWeekend: isWeekend(construct),
     month,
     today: {
       date: today,
       day: pad(getDate(today)),
-      display: format(today, DATE_DISPLAY_ABBREVIATED),
       iso: format(today, DATE_ISO),
       month: pad(getMonth(today) + 1),
-      uri: format(today, DATE_URI),
-      week: getWeek(today),
       year: pad(getYear(today)),
     },
-    uri: `${year}/${month}/${pad(day)}`,
-    week: getWeek(construct),
     weekdayFull: format(construct, 'iiii'),
-    weekdayShort: format(construct, 'iii'),
     year,
     zone,
   };
