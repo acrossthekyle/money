@@ -22,7 +22,9 @@ export default function Heading({
           Manage {budget.name} Transaction
         </h2>
         <p className={styles.lid}>
-          <span className={styles.capitalize}>{budget.schedule} {budget.category}</span> on {date.display}
+          <span className={styles.capitalize}>
+            {budget.schedule === 'once' ? 'One-time' : budget.schedule} {budget.category}
+          </span> on {date.display}
         </p>
       </>
     );

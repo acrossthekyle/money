@@ -72,6 +72,7 @@ export async function put(
   }
 
   result.omissions = budget.omissions;
+  result.parent = budget.parent;
 
   if (input.applysTo === 'none' || input.applysTo === 'all') {
     await db.write('budgets', result);
