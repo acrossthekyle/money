@@ -1,5 +1,6 @@
 'use client';
 
+import { upperFirst } from 'lodash';
 import { ArrowDownLeft, ArrowUpRight } from 'lucide-react';
 
 import tw, { cs } from '@/styles';
@@ -28,7 +29,7 @@ export default function Table({ items, onClick }: Props) {
                 {item.name}
               </Ui.Components.List.Title>
               <Ui.Components.List.Lid>
-                {item.dateable.display} • {item.category}
+                {item.dateable.display} • {upperFirst(item.category)}
               </Ui.Components.List.Lid>
             </Ui.Components.List.Heading>
             <Ui.Components.Badge.Container>
