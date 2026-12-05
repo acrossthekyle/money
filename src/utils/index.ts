@@ -98,7 +98,7 @@ export function netWorth(holdings: Holding[]) {
 
 export function balancize(raw: string) {
   if (!!raw) {
-    const cleaned = raw.replace(/,/g, '').replace('$ ', '').trim();
+    const cleaned = raw.replace(/[$,\s]/g, '');
     const number = parseFloat(cleaned);
 
     return number.toFixed(2);
