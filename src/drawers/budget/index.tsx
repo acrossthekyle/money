@@ -27,9 +27,11 @@ export default function Drawer() {
     handleOnContinue,
     handleOnDelete,
     handleOnEdit,
+    handleOnManage,
     handleOnNext,
     handleOnSubmit,
     hasChanged,
+    holding,
     holdings,
     instance,
     isActive,
@@ -66,11 +68,13 @@ export default function Drawer() {
             data={data}
             date={date}
             hasChanged={hasChanged}
+            holding={holding}
             holdings={holdings}
             isActive={steps[step] === 'outline'}
             onContinue={handleOnContinue}
             onDelete={handleOnDelete}
             onEdit={handleOnEdit}
+            onManage={handleOnManage}
           >
             <Actions
               isEditing={isEditing}

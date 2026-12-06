@@ -1,11 +1,13 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import {
   KeyboardEvent,
   MouseEvent,
   PropsWithChildren,
   createContext,
   useCallback,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -26,6 +28,8 @@ type DrawerContextType = {
 export const DrawerContext = createContext<DrawerContextType | null>(null);
 
 export default function DrawerProvider({ children }: PropsWithChildren) {
+  const pathname = usePathname();
+
   const [data, setData] = useState<unknown>();
   const [openDrawers, setOpenDrawers] = useState<string[]>([]);
   const [stack, setStack] = useState<string[]>([]);
@@ -145,7 +149,12 @@ export default function DrawerProvider({ children }: PropsWithChildren) {
 
     setStack([]);
     setOpenDrawers([]);
+    setData(undefined);
   }, []);
+
+  useEffect(() => {
+    handleOnReset();
+  }, [pathname, handleOnReset]);
 
   return (
     <DrawerContext

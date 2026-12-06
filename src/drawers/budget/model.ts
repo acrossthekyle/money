@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { startTransition, useActionState, useEffect, useState } from 'react';
 
 import { put } from '@/actions/budgets/put';
@@ -14,6 +15,7 @@ const DEFAULT_DATA = {
   category: '',
   end: '',
   name: '',
+  parent: '',
   schedule: '',
   start: '',
   transferee: '',
@@ -21,6 +23,8 @@ const DEFAULT_DATA = {
 };
 
 export function useModel() {
+  const router = useRouter();
+
   const { onDelete } = useDelete();
   const { date, budgets, forecasts, holdings } = useStore();
   const { instance, isActive, isBase, isDecked, onBackdrop, onCancel, onClose } = useBudget();
@@ -156,6 +160,14 @@ export function useModel() {
     setStep(steps.findIndex(item => item === section));
   };
 
+  const handleOnManage = (id?: string) => {
+    if (id) {
+      onClose();
+
+      router.push(`/${id}?ref=${budget?.id}`);
+    }
+  };
+
   return {
     budget,
     data,
@@ -164,9 +176,11 @@ export function useModel() {
     handleOnContinue,
     handleOnDelete: () => onDelete(budget?.id || undefined),
     handleOnEdit,
+    handleOnManage,
     handleOnNext,
     handleOnSubmit,
     hasChanged,
+    holding,
     holdings: holdings.select(),
     instance,
     isActive,

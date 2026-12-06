@@ -17,6 +17,9 @@ export default function Text({
 
 const styles = tw({
   container: `
+    pr-6
+    truncate
+
     sm:text-sm
   `,
   capitalize: `

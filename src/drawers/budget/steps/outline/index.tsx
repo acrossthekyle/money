@@ -15,11 +15,13 @@ type Props = {
   data: Data;
   date: Dateable | null;
   hasChanged: boolean;
+  holding: string;
   holdings: Holding[];
   isActive: boolean;
   onContinue: () => void;
   onDelete: () => void;
   onEdit: (section: string) => void;
+  onManage: (id?: string) => void;
 };
 
 export default function Section({
@@ -28,11 +30,13 @@ export default function Section({
   data,
   date,
   hasChanged,
+  holding,
   holdings,
   isActive,
   onContinue,
   onDelete,
   onEdit,
+  onManage,
 }: React.PropsWithChildren<Props>) {
   if (!isActive) {
     return null;
@@ -41,20 +45,35 @@ export default function Section({
   const hasStarted = !!data.start && date ? isBefore(parseISO(String(data.start)), date.today.date) : false;
   const start = !!data.start ? format(parseISO(String(data.start)), DATE_DISPLAY) : '';
 
+  const isOrigin = data.parent === holding;
+  const from = holdings.find(
+    item => item.id === (
+      isOrigin
+        ? (data.type === 'debit' ? holding : data.transferee)
+        : (data.type === 'debit' ? data.parent : data.transferee)
+    )
+  );
+  const to = holdings.find(item => item.id === (data.type === 'debit' ? data.transferee : data.parent));
+  const parent = holdings.find(item => item.id === data.parent);
+
   return (
     <>
       <Ui.Drawer.Body>
         <Ui.Form.Outline>
           <Ui.Form.OutlineItem>
-            <Ui.Form.OutlineAction onClick={() => onEdit('amount')}>
+            <Ui.Form.OutlineAction
+              onClick={isOrigin ? () => onEdit('amount') : undefined}
+            >
               <Ui.Form.OutlineItemHeading>Amount</Ui.Form.OutlineItemHeading>
               <Ui.Form.OutlineItemText>
-                {data.type === 'debit' ? '-' : ''}${currency(data.amount)}
+                ${currency(data.amount)}
               </Ui.Form.OutlineItemText>
             </Ui.Form.OutlineAction>
           </Ui.Form.OutlineItem>
           <Ui.Form.OutlineItem>
-            <Ui.Form.OutlineAction onClick={() => onEdit('name')}>
+            <Ui.Form.OutlineAction
+              onClick={isOrigin ? () => onEdit('name') : undefined}
+            >
               <Ui.Form.OutlineItemHeading>Name</Ui.Form.OutlineItemHeading>
               <Ui.Form.OutlineItemText>
                 {data.name}
@@ -62,18 +81,16 @@ export default function Section({
             </Ui.Form.OutlineAction>
           </Ui.Form.OutlineItem>
           <Ui.Form.OutlineItem>
-            <Ui.Form.OutlineAction onClick={() => onEdit('transferee')}>
-              <Ui.Form.OutlineItemHeading>Transfer</Ui.Form.OutlineItemHeading>
+            <Ui.Form.OutlineAction
+              onClick={isOrigin ? () => onEdit('transferee') : undefined}
+            >
+              <Ui.Form.OutlineItemHeading>Is Transfer</Ui.Form.OutlineItemHeading>
               <Ui.Form.OutlineItemText>
                 {data.transferee ? (
                   <>
-                    {data.type === 'debit' && 'As income to '}
-                    {data.type === 'credit' && 'As expense from '}
-                    {holdings.find(item => item.id === data.transferee)?.name}
+                    {`Yes, from ${from?.name} to ${to?.name}`}
                   </>
-                ) : (
-                  <>No transfer specified</>
-                )}
+                ) : 'No'}
               </Ui.Form.OutlineItemText>
             </Ui.Form.OutlineAction>
           </Ui.Form.OutlineItem>
@@ -92,7 +109,9 @@ export default function Section({
             </Ui.Form.OutlineAction>
           </Ui.Form.OutlineItem>
           <Ui.Form.OutlineItem>
-            <Ui.Form.OutlineAction onClick={() => onEdit('schedule')}>
+            <Ui.Form.OutlineAction
+              onClick={isOrigin ? () => onEdit('schedule') : undefined}
+            >
               <Ui.Form.OutlineItemHeading>Repeats</Ui.Form.OutlineItemHeading>
               <Ui.Form.OutlineItemText>
                 {SCHEDULES.find(item => item.value === data.schedule)?.name}
@@ -100,7 +119,9 @@ export default function Section({
             </Ui.Form.OutlineAction>
           </Ui.Form.OutlineItem>
           <Ui.Form.OutlineItem>
-            <Ui.Form.OutlineAction onClick={() => onEdit('end')}>
+            <Ui.Form.OutlineAction
+              onClick={isOrigin ? () => onEdit('end') : undefined}
+            >
               <Ui.Form.OutlineItemHeading>Ends on</Ui.Form.OutlineItemHeading>
               <Ui.Form.OutlineItemText>
                 {!!data.end ? format(parseISO(data.end), DATE_DISPLAY) : 'No date specified'}
@@ -108,7 +129,9 @@ export default function Section({
             </Ui.Form.OutlineAction>
           </Ui.Form.OutlineItem>
           <Ui.Form.OutlineItem>
-            <Ui.Form.OutlineAction onClick={() => onEdit('category')}>
+            <Ui.Form.OutlineAction
+              onClick={isOrigin ? () => onEdit('category') : undefined}
+            >
               <Ui.Form.OutlineItemHeading>Categorized as</Ui.Form.OutlineItemHeading>
               <Ui.Form.OutlineItemText>
                 {CATEGORIES.find(item => item.value === data.category)?.name}
@@ -117,9 +140,18 @@ export default function Section({
           </Ui.Form.OutlineItem>
         </Ui.Form.Outline>
         <div className="mt-4">
-          <Ui.Form.Delete onClick={onDelete}>
-            Delete transaction and update forecast
-          </Ui.Form.Delete>
+          {isOrigin ? (
+            <Ui.Form.Delete onClick={onDelete}>
+              Delete transaction and update forecast
+            </Ui.Form.Delete>
+          ) : (
+            <Ui.Form.Prompt
+              onClick={() => onManage(parent?.id)}
+              title="Managed via"
+            >
+              {parent?.name}
+            </Ui.Form.Prompt>
+          )}
         </div>
       </Ui.Drawer.Body>
       <Ui.Drawer.Footer>

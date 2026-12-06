@@ -3,6 +3,7 @@ export type Data = {
   category: string;
   end: string;
   name: string;
+  parent: string;
   schedule: string;
   start: string;
   transferee: string;

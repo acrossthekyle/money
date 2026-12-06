@@ -1,11 +1,19 @@
 'use client';
 
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 
-import { useStore, useSync } from '@/hooks';
+import { useBudget, useStore, useSync } from '@/hooks';
+
+const activeRefs = new Set<string>();
 
 export function useModel() {
-  const { date, forecasts, holdings } = useStore();
+  const pathname = usePathname();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const { isActive, onBudget } = useBudget();
+  const { budgets, date, forecasts, holdings } = useStore();
   const { onSync } = useSync();
 
   const dateable = date.select();
@@ -23,6 +31,22 @@ export function useModel() {
       }, 1000);
 
       return () => clearTimeout(timer);
+    } else {
+      const reference = searchParams.get('ref');
+
+      if (!isActive && reference && !activeRefs.has(reference)) {
+        activeRefs.add(reference);
+
+        // eslint-disable-next-line  @eslint-react/web-api-no-leaked-timeout
+        setTimeout(() => {
+          activeRefs.delete(reference);
+
+          budgets.setId(reference);
+          onBudget();
+        }, 500);
+
+        router.replace(pathname, { scroll: false });
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps, @eslint-react/exhaustive-deps
   }, []);
