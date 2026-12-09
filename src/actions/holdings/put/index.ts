@@ -21,11 +21,12 @@ export async function put(
   input: HoldingPutActionInput,
 ): Promise<HoldingPutActionResponse> {
   const validated = validator.safeParse({
-    name: input.data.name,
     balance: input.data.balance,
-    limit: input.data.limit,
-    type: input.data.type,
     interest: input.data.interest,
+    kind: input.data.kind,
+    limit: input.data.limit,
+    name: input.data.name,
+    type: input.data.type,
   });
 
   if (!validated.success) {
@@ -39,16 +40,14 @@ export async function put(
   const { holdings } = await db.tables.holdings();
   const { zone } = await db.tables.settings();
 
-  if (input.id !== null) {
-    const found = holdings.find((item: Holding) => item.id === input.id);
+  const found = holdings.find((item: Holding) => item.id === input.id);
 
-    if (!found) {
-      return {
-        holding: {} as Holding,
-        isSuccess: false,
-        message: 'Portfolio item does not exist',
-      };
-    }
+  if (!found && input.id !== null) {
+    return {
+      holding: {} as Holding,
+      isSuccess: false,
+      message: 'Portfolio item does not exist',
+    };
   }
 
   const result: Holding = {
@@ -58,6 +57,7 @@ export async function put(
       limit: validated.data.limit === null ? '' : balancize(validated.data.limit || ''),
       id: input.id || uuidv4(),
       interest: interestize(validated.data.interest === null ? '' : (validated.data.interest || '')),
+      plaid: found?.plaid || '',
       updated: format(date(zone), DATE_ISO),
     },
   };

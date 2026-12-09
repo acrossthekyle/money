@@ -3,12 +3,13 @@
 import Ui from '@/ui';
 
 import { useModel } from './model';
+import { getLabel } from './utils';
 
 type Props = {
   isActive: boolean;
   isEditing: boolean;
   onNext: (key: string, value: string) => void;
-  label: string;
+  type: string;
   value: string;
 };
 
@@ -17,7 +18,7 @@ export default function Section({
   isActive,
   isEditing,
   onNext,
-  label,
+  type,
   value,
 }: React.PropsWithChildren<Props>) {
   const { balance, handleOnChange, isBlocked } = useModel(value);
@@ -31,12 +32,15 @@ export default function Section({
       <Ui.Drawer.Body>
         <Ui.Form.Container>
           <Ui.Form.Field>
-            <Ui.Form.Label htmlFor="currency">{label}</Ui.Form.Label>
+            <Ui.Form.Label htmlFor="currency">{getLabel(type)}</Ui.Form.Label>
             <Ui.Form.Currency
+              canToggle={['credit_card'].includes(type)}
               onChange={handleOnChange}
               value={balance}
             />
-            <Ui.Form.Hint>Only enter numbers and decimal points</Ui.Form.Hint>
+            <Ui.Form.Hint>
+              Only enter numbers, and a decimal point. Tap/click on the "+" sign to switch between positive and negative numbers.
+            </Ui.Form.Hint>
           </Ui.Form.Field>
         </Ui.Form.Container>
       </Ui.Drawer.Body>

@@ -4,6 +4,7 @@ import Ui from '@/ui';
 import { currency } from '@/utils';
 
 import type { Data } from '../../types';
+import { getKindName } from '../../utils';
 import { getInterestName } from '../utils';
 
 type Props = {
@@ -35,24 +36,28 @@ export default function Section({
             <Ui.Form.OutlineAction>
               <Ui.Form.OutlineItemHeading>Type</Ui.Form.OutlineItemHeading>
               <Ui.Form.OutlineItemText capitalize>
-                {data.type.replace(/_/g, ' ')}
+                {getKindName(data.kind)} &ndash; {data.type.replace(/_/g, ' ')}
               </Ui.Form.OutlineItemText>
             </Ui.Form.OutlineAction>
           </Ui.Form.OutlineItem>
           <Ui.Form.OutlineItem>
             <Ui.Form.OutlineAction>
               <Ui.Form.OutlineItemHeading>Name</Ui.Form.OutlineItemHeading>
-              <Ui.Form.OutlineItemText>{data.name}</Ui.Form.OutlineItemText>
-            </Ui.Form.OutlineAction>
-          </Ui.Form.OutlineItem>
-          <Ui.Form.OutlineItem>
-            <Ui.Form.OutlineAction>
-              <Ui.Form.OutlineItemHeading>Balance</Ui.Form.OutlineItemHeading>
               <Ui.Form.OutlineItemText>
-                {Number(data.balance) < 0 ? '-' : ''}${currency(data.balance)}
+                {data.name || 'None specified'}
               </Ui.Form.OutlineItemText>
             </Ui.Form.OutlineAction>
           </Ui.Form.OutlineItem>
+          {['financial', 'property'].includes(data.kind) && (
+            <Ui.Form.OutlineItem>
+              <Ui.Form.OutlineAction>
+                <Ui.Form.OutlineItemHeading>Balance</Ui.Form.OutlineItemHeading>
+                <Ui.Form.OutlineItemText>
+                  {Number(data.balance) < 0 ? '-' : ''}${currency(data.balance)}
+                </Ui.Form.OutlineItemText>
+              </Ui.Form.OutlineAction>
+            </Ui.Form.OutlineItem>
+          )}
           {data.type === 'credit_card' && (
             <Ui.Form.OutlineItem>
               <Ui.Form.OutlineAction>
@@ -65,14 +70,14 @@ export default function Section({
               </Ui.Form.OutlineAction>
             </Ui.Form.OutlineItem>
           )}
-          {data.type !== 'credit_card' && (
+          {(['checking', 'savings'].includes(data.type) || ['property'].includes(data.kind)) && (
             <Ui.Form.OutlineItem>
               <Ui.Form.OutlineAction>
                 <Ui.Form.OutlineItemHeading>
                   {getInterestName(data.type)}
                 </Ui.Form.OutlineItemHeading>
                 <Ui.Form.OutlineItemText>
-                  {!!data.interest ? `${Number(data.interest) < 0 ? '-' : ''}${currency(data.interest)}` : '0.00'} %
+                  % {!!data.interest ? `${Number(data.interest) < 0 ? '-' : ''}${currency(data.interest)}` : '0.00'} %
                 </Ui.Form.OutlineItemText>
               </Ui.Form.OutlineAction>
             </Ui.Form.OutlineItem>

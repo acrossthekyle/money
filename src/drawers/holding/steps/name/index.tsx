@@ -1,15 +1,17 @@
 'use client';
 
+import { upperFirst } from 'lodash';
+
 import Ui from '@/ui';
 
 import { useModel } from './model';
+import { getDefault, getLabel, getPlaceholder } from './utils';
 
 type Props = {
   isActive: boolean;
   isEditing: boolean;
   onNext: (key: string, value: string) => void;
-  label: string;
-  placeholder: string;
+  type: string;
   value: string;
 };
 
@@ -18,11 +20,10 @@ export default function Section({
   isActive,
   isEditing,
   onNext,
-  label,
-  placeholder,
+  type,
   value,
 }: React.PropsWithChildren<Props>) {
-  const { handleOnChange, isBlocked, name } = useModel(value);
+  const { handleOnChange, isBlocked, isOptional, name } = useModel(value, type);
 
   if (!isActive) {
     return null;
@@ -33,17 +34,21 @@ export default function Section({
       <Ui.Drawer.Body>
         <Ui.Form.Container>
           <Ui.Form.Field>
-            <Ui.Form.Label htmlFor="holding-name">{label}</Ui.Form.Label>
+            <Ui.Form.Label htmlFor="holding-name">
+              {getLabel(type)}
+            </Ui.Form.Label>
             <Ui.Form.Input
               id="holding-name"
               value={name}
-              maxLength={48}
+              maxLength={64}
               name="name"
               onChange={handleOnChange}
-              placeholder={placeholder}
+              placeholder={getPlaceholder(type)}
               type="text"
             />
-            <Ui.Form.Hint>Maximum length is 48 characters</Ui.Form.Hint>
+            <Ui.Form.Hint>
+              {upperFirst(`${isOptional ? `optional, name will default to "${getDefault(type)}", ` : ''}maximum length is 64 characters`)}
+            </Ui.Form.Hint>
           </Ui.Form.Field>
         </Ui.Form.Container>
       </Ui.Drawer.Body>
@@ -53,7 +58,7 @@ export default function Section({
           isPrimary
           onClick={() => onNext('name', name)}
         >
-          {isEditing ? 'Save & Review' : 'Save & Continue'}
+          {isEditing ? 'Save & Review' : (isOptional ? (!!name ? 'Save & Continue' : 'Skip') : 'Save & Continue')}
         </Ui.Components.Button>
         {children}
       </Ui.Drawer.Footer>

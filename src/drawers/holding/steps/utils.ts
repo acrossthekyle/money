@@ -3,12 +3,12 @@ export function getInterestName(type: string) {
     return 'Interest rate';
   }
 
-  if (type === 'retirement') {
-    return 'Appreciation rate';
+  if (type === 'residence' || type === 'rental' || type === 'land') {
+    return `Appreciation rate`;
   }
 
-  if (type === 'property') {
-    return 'Appreciation/Depreciation rate';
+  if (type === 'vehicle') {
+    return `Depreciation rate`;
   }
 
   return '';

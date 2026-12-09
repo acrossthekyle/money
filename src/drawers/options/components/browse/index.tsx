@@ -9,7 +9,7 @@ export default function Browse() {
 
   return (
     <Ui.Components.Button isPrimary isSquared onClick={handleOnClick}>
-      View Accounts/Assets
+      View Portfolio
     </Ui.Components.Button>
   );
 };

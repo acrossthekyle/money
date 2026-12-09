@@ -33,6 +33,7 @@ export default function Section({
               What's the balance limit?
             </Ui.Form.Label>
             <Ui.Form.Currency
+              canToggle={false}
               onChange={handleOnChange}
               value={limit}
             />

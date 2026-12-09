@@ -19,4 +19,4 @@ export async function get(): Promise<Return> {
   return {
     holding: (holding || holdings[0]).id,
   };
-}
+};

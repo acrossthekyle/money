@@ -5,15 +5,22 @@ import { useEffect, useState } from 'react';
 
 import Input from 'react-currency-input-field';
 
-import tw from '@/styles';
+import tw, { cs } from '@/styles';
 
 type Props = {
+  canToggle?: boolean;
+  isForcedNegative?: boolean;
   onChange: (value: string) => void;
   value: string;
 };
 
-export default function Percent({ onChange, value }: Props) {
-  const [isNegative, setIsNegative] = useState(Number(value) < 0);
+export default function Percent({
+  canToggle,
+  isForcedNegative,
+  onChange,
+  value,
+}: Props) {
+  const [isNegative, setIsNegative] = useState(isForcedNegative ? true : Number(value) < 0);
 
   useEffect(() => {
     const cleaned = (value || '').replace('-', '');
@@ -32,17 +39,19 @@ export default function Percent({ onChange, value }: Props) {
 
   return (
     <div className={styles.container}>
-      <button className={styles.toggle} onClick={handleOnToggle} type="button">
-        {isNegative ? (
-          <Minus className={styles.icon} />
-        ) : (
-          <Plus className={styles.icon} />
-        )}
-      </button>
-      <span className={styles.prefix}>%</span>
+      {canToggle && (
+        <button className={styles.toggle} onClick={handleOnToggle} type="button">
+          {isNegative ? (
+            <Minus className={styles.icon} />
+          ) : (
+            <Plus className={styles.icon} />
+          )}
+        </button>
+      )}
+      <span className={cs(styles.prefix, canToggle && styles.push)}>%</span>
       <Input
         allowNegativeValue={true}
-        className={styles.input}
+        className={cs(styles.input, canToggle && styles.togglable)}
         placeholder="0.00"
         decimalsLimit={2}
         decimalScale={2}
@@ -67,7 +76,7 @@ const styles = tw({
     appearance-none
     relative
     w-full
-    py-1.5 pl-13.5 pr-3
+    py-1.5 pl-7 pr-3
     bg-(--foreground)/5.5
     border border-(--foreground)/10.5
     outline-3 outline-transparent
@@ -79,6 +88,9 @@ const styles = tw({
     focus:outline-(--foreground)/32.5
 
     lg:text-sm
+  `,
+  togglable: `
+    pl-13.5
   `,
   toggle: `
     absolute top-1/2 left-1 z-10
@@ -92,9 +104,12 @@ const styles = tw({
     sm:size-4
   `,
   prefix: `
-    absolute top-1/2 left-9.5 z-10
+    absolute top-1/2 left-3 z-10
     -translate-y-1/2
 
     lg:text-sm
+  `,
+  push: `
+    left-9.5
   `,
 });

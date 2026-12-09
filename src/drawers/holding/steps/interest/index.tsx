@@ -3,12 +3,13 @@
 import Ui from '@/ui';
 
 import { useModel } from './model';
+import { getLabel } from './utils';
 
 type Props = {
   isActive: boolean;
   isEditing: boolean;
   onNext: (key: string, value: string) => void;
-  label: string;
+  type: string;
   value: string;
 };
 
@@ -17,10 +18,10 @@ export default function Section({
   isActive,
   isEditing,
   onNext,
-  label,
+  type,
   value,
 }: React.PropsWithChildren<Props>) {
-  const { handleOnChange, interest } = useModel(value);
+  const { handleOnChange, interest, isBlocked } = useModel(value);
 
   if (!isActive) {
     return null;
@@ -31,21 +32,26 @@ export default function Section({
       <Ui.Drawer.Body>
         <Ui.Form.Container>
           <Ui.Form.Field>
-            <Ui.Form.Label htmlFor="percent">{label}</Ui.Form.Label>
+            <Ui.Form.Label htmlFor="percent">{getLabel(type)}</Ui.Form.Label>
             <Ui.Form.Percent
+              canToggle={false}
+              isForcedNegative={['vehicle'].includes(type)}
               onChange={handleOnChange}
               value={interest}
             />
-            <Ui.Form.Hint>Optional, only enter numbers and decimal points</Ui.Form.Hint>
+            <Ui.Form.Hint>
+              Only enter numbers, and a decimal point
+            </Ui.Form.Hint>
           </Ui.Form.Field>
         </Ui.Form.Container>
       </Ui.Drawer.Body>
       <Ui.Drawer.Footer>
         <Ui.Components.Button
+          isDisabled={isBlocked}
           isPrimary
           onClick={() => onNext('interest', interest)}
         >
-          {isEditing ? 'Save & Review' : (interest ? 'Save & Continue' : 'Skip')}
+          {isEditing ? 'Save & Review' : 'Save & Continue'}
         </Ui.Components.Button>
         {children}
       </Ui.Drawer.Footer>

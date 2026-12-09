@@ -1,9 +1,15 @@
 import * as z from 'zod';
 
 export const validator = z.object({
-  name: z.string(),
   balance: z.string(),
+  interest: z.string().nullable().optional(),
+  kind: z.enum([
+    'financial',
+    'investment',
+    'property',
+  ]),
   limit: z.string().nullable().optional(),
+  name: z.string(),
   type: z.enum([
     'credit_card',
     'checking',
@@ -11,5 +17,4 @@ export const validator = z.object({
     'retirement',
     'property',
   ]),
-  interest: z.string().nullable().optional(),
 });

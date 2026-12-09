@@ -16,6 +16,6 @@ export function useModel(value: string) {
   return {
     balance,
     handleOnChange,
-    isBlocked: !balance,
+    isBlocked: balance.includes('-') ? !balance.replace('-', '').trim() : !balance,
   };
 };

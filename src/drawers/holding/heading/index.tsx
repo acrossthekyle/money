@@ -2,6 +2,8 @@ import tw, { cs } from '@/styles';
 import type { Holding } from '@/types';
 import Ui from '@/ui';
 
+import { getKindName } from '../utils';
+
 type Props = {
   holding?: Holding;
   step: number;
@@ -20,7 +22,7 @@ export default function Heading({
           {holding.name}
         </h2>
         <p className={styles.lid}>
-          Edit {holding.type === 'property' ? 'asset' : 'account'}
+          Edit {getKindName(holding.kind).toLowerCase()}
         </p>
       </>
     );

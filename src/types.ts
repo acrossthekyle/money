@@ -2,11 +2,12 @@ export type Holding = {
   balance: string;
   id: string;
   interest: string;
-  limit?: string;
+  kind: string;
+  limit: string;
   name: string;
-  plaid?: string;
+  plaid: string;
   type: string;
-  updated?: string;
+  updated: string;
 };
 
 export type Budget = {
@@ -282,11 +283,12 @@ export type HoldingPinActionResponse = {
 
 export type HoldingPutActionInput = {
   data: {
-    type: string;
-    name: string;
     balance: string;
-    limit: string;
     interest: string;
+    kind: string;
+    limit: string;
+    name: string;
+    type: string;
   };
   id: string | null;
 };

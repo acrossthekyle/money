@@ -8,16 +8,13 @@ import { useModel } from './model';
 import {
   Balance,
   Interest,
+  Kind,
   Limit,
   Name,
   Outline,
   Submit,
   Type,
 } from './steps';
-import {
-  getHeaders,
-  getPlaceholder,
-} from './utils';
 
 export default function Drawer() {
   const {
@@ -40,9 +37,6 @@ export default function Drawer() {
     steps,
     zone,
   } = useModel();
-
-  const headers = getHeaders(data.type);
-  const placeholder = getPlaceholder(data.type);
 
   return (
     <Ui.Drawer.Container
@@ -77,9 +71,22 @@ export default function Drawer() {
               step={step}
             />
           </Outline>
+          <Kind
+            isActive={steps[step] === 'kind'}
+            isEditing={isEditing}
+            onNext={handleOnNext}
+            value={data.kind}
+          >
+            <Actions
+              isEditing={isEditing}
+              onCancel={handleOnCancel}
+              step={step}
+            />
+          </Kind>
           <Type
             isActive={steps[step] === 'type'}
             isEditing={isEditing}
+            kind={data.kind}
             onNext={handleOnNext}
             value={data.type}
           >
@@ -90,11 +97,10 @@ export default function Drawer() {
             />
           </Type>
           <Name
-            label={headers.name}
             isActive={steps[step] === 'name'}
             isEditing={isEditing}
             onNext={handleOnNext}
-            placeholder={placeholder}
+            type={data.type}
             value={data.name}
           >
             <Actions
@@ -104,10 +110,10 @@ export default function Drawer() {
             />
           </Name>
           <Balance
-            label={headers.balance}
             isActive={steps[step] === 'balance'}
             isEditing={isEditing}
             onNext={handleOnNext}
+            type={data.type}
             value={data.balance}
           >
             <Actions
@@ -129,10 +135,10 @@ export default function Drawer() {
             />
           </Limit>
           <Interest
-            label={headers.interest}
             isActive={steps[step] === 'interest'}
             isEditing={isEditing}
             onNext={handleOnNext}
+            type={data.type}
             value={data.interest}
           >
             <Actions

@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from 'react';
 
-export function useModel(value: string) {
+export function useModel(value: string, type: string) {
   const [name, setName] = useState(value);
+
+  const isOptional = ['brokerage', 'roth', 'traditional', '401k', 'hsa'].includes(type);
 
   useEffect(() => {
     setName(value);
@@ -15,7 +17,8 @@ export function useModel(value: string) {
 
   return {
     handleOnChange,
-    isBlocked: !name,
+    isBlocked: isOptional ? false : !name,
+    isOptional,
     name,
   };
 };

@@ -16,5 +16,6 @@ export function useModel(value: string) {
   return {
     handleOnChange,
     interest,
+    isBlocked: interest.includes('-') ? !interest.replace('-', '').trim() : !interest,
   };
 };

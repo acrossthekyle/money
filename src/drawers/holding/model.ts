@@ -9,17 +9,27 @@ import { useHolding, useStore, useToasts } from '@/hooks';
 import type { Data } from './types';
 
 const DEFAULT_DATA = {
-  type: '',
-  name: '',
   balance: '',
-  limit: '',
   interest: '',
+  kind: '',
+  limit: '',
+  name: '',
+  type: '',
 };
 
 export function useModel() {
   const router = useRouter();
 
-  const { instance, isActive, isBase, isDecked, onBackdrop, onCancel, onClose, onReset } = useHolding();
+  const {
+    instance,
+    isActive,
+    isBase,
+    isDecked,
+    onBackdrop,
+    onCancel,
+    onClose,
+    onReset,
+  } = useHolding();
   const { date, forecasts, holdings } = useStore();
   const { onToast } = useToasts();
 
@@ -34,11 +44,12 @@ export function useModel() {
 
   const steps = [
     holding && 'outline',
+    'kind',
     'type',
     'name',
-    'balance',
+    ['financial', 'property'].includes(data.kind) && 'balance',
     ['credit_card'].includes(data.type) && 'limit',
-    ['checking', 'savings', 'retirement', 'property'].includes(data.type) && 'interest',
+    (['checking', 'savings'].includes(data.type) || ['property'].includes(data.kind)) && 'interest',
     'submit',
   ].filter(Boolean).filter((step): step is string => typeof step === 'string');
 
