@@ -35,25 +35,25 @@ const data = [
   },
   {
     "name": "401K",
-    "balance": "50000.00",
+    "balance": "",
     "type": "retirement",
-    "interest": "8.00",
+    "interest": "",
     "id": "d8e7e1ac-ee51-4a77-9999-ced368b39260",
     "kind": "investment"
   },
   {
     "name": "Brokerage",
-    "balance": "20000.00",
+    "balance": "",
     "type": "retirement",
-    "interest": "4.00",
+    "interest": "",
     "id": "3493f6c6-b471-4770-87f4-c400f78c3c5e",
     "kind": "investment"
   },
   {
     "name": "HSA",
-    "balance": "800.00",
+    "balance": "",
     "type": "retirement",
-    "interest": "8.00",
+    "interest": "",
     "id": "b353aad5-b4f5-4ee3-a742-1d2b1dbc1db5",
     "kind": "investment"
   }

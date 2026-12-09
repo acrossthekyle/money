@@ -4,7 +4,9 @@ const MFA_SECRET = process.env.MFA_SECRET!;
 const MFA_USERNAME = process.env.MFA_USERNAME!;
 
 export function generate(): string {
-  return crypto.randomInt(100000, 1000000).toString();
+  return process.env.APP_ENVIRONMENT === 'local'
+    ? '123456'
+    : crypto.randomInt(100000, 1000000).toString();
 };
 
 export function hash(code: string): string {

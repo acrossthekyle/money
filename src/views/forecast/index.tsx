@@ -21,11 +21,11 @@ export default function View() {
   return (
     <div className={styles.container}>
       <Header days={days} holding={holding} />
-      <Calendar date={date} days={days} />
-      <Upcoming date={date} days={days} />
-      <Balances days={days} />
-      <Flow months={months} />
-      <Projection months={months} />
+      <Calendar date={date} days={days} holding={holding} />
+      <Upcoming date={date} days={days} holding={holding} />
+      <Balances days={days} holding={holding} />
+      <Flow holding={holding} months={months} />
+      <Projection holding={holding} months={months} />
     </div>
   );
 };

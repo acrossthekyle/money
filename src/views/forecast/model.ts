@@ -23,7 +23,7 @@ export function useModel() {
   useEffect(() => {
     const isSyncStale = sessionStorage.getItem('isSyncStale');
 
-    if (isSyncStale) {
+    if (isSyncStale === 'true') {
       const timer = setTimeout(() => {
         sessionStorage.removeItem('isSyncStale');
 

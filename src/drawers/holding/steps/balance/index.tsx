@@ -27,6 +27,8 @@ export default function Section({
     return null;
   }
 
+  const canToggle = ['credit_card'].includes(type);
+
   return (
     <>
       <Ui.Drawer.Body>
@@ -34,12 +36,12 @@ export default function Section({
           <Ui.Form.Field>
             <Ui.Form.Label htmlFor="currency">{getLabel(type)}</Ui.Form.Label>
             <Ui.Form.Currency
-              canToggle={['credit_card'].includes(type)}
+              canToggle={canToggle}
               onChange={handleOnChange}
               value={balance}
             />
             <Ui.Form.Hint>
-              Only enter numbers, and a decimal point. Tap/click on the "+" sign to switch between positive and negative numbers.
+              Only enter numbers, and a decimal point. {canToggle ? 'Tap/click on the "+" sign to switch between positive and negative numbers.' : ''}
             </Ui.Form.Hint>
           </Ui.Form.Field>
         </Ui.Form.Container>

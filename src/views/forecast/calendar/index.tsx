@@ -1,4 +1,4 @@
-import type { CalendarDay, Dateable } from '@/types';
+import type { CalendarDay, Dateable, Holding } from '@/types';
 import Ui from '@/ui';
 
 import Days from './days';
@@ -7,9 +7,14 @@ import Navigation from './navigation';
 type Props = {
   date: Dateable;
   days: CalendarDay[];
+  holding: Holding;
 };
 
-export default function Calendar({ date, days }: Props) {
+export default function Calendar({ date, days, holding }: Props) {
+  if (holding.kind !== 'financial') {
+    return null;
+  }
+
   return (
     <Ui.Components.Card.Container>
       <Ui.Components.Card.Header>

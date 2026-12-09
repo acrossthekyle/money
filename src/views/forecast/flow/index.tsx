@@ -1,17 +1,22 @@
 import { ArrowDownLeft, ArrowUpRight } from 'lucide-react';
 
 import tw, { cs } from '@/styles';
-import type { CalendarDay } from '@/types';
+import type { CalendarDay, Holding } from '@/types';
 import Ui from '@/ui';
 import { currency } from '@/utils';
 
 import { getChange, getFlow } from './utils';
 
 type Props = {
+  holding: Holding;
   months: Array<CalendarDay[]>;
 };
 
-export default function Flow({ months }: Props) {
+export default function Flow({ holding, months }: Props) {
+  if (holding.kind !== 'financial') {
+    return null;
+  }
+
   const current = getFlow(months[0]);
   const next = getFlow(months[1]);
 

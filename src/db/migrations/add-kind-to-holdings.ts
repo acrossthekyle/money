@@ -59,10 +59,13 @@ export async function run(): Promise<void> {
   holdings.forEach((holding: Holding) => {
     if (holding.kind === undefined || holding.kind === '') {
       const type = getType(holding.name, holding.type);
+      const kind = getKind(type);
 
       updated.push({
         ...holding,
-        kind: getKind(type),
+        balance: kind !== 'investment' ? holding.balance : '',
+        interest: kind !== 'investment' ? holding.interest : '',
+        kind,
         type,
       });
     }

@@ -1,7 +1,7 @@
 'use client';
 
 import { MONTHS_FULL } from '@/constants';
-import type { CalendarDay, Dateable } from '@/types';
+import type { CalendarDay, Dateable, Holding } from '@/types';
 import Ui from '@/ui';
 
 import { useModel } from './model';
@@ -11,10 +11,15 @@ import { getItems } from './utils';
 type Props = {
   date: Dateable;
   days: CalendarDay[];
+  holding: Holding;
 };
 
-export default function Upcoming({ date, days }: Props) {
+export default function Upcoming({ date, days, holding }: Props) {
   const { handleOnAdd, handleOnEdit } = useModel();
+
+  if (holding.kind !== 'financial') {
+    return null;
+  }
 
   const iterables = getItems(days);
 

@@ -1,4 +1,4 @@
-import type { CalendarDay } from '@/types';
+import type { CalendarDay, Holding } from '@/types';
 import Ui from '@/ui';
 
 import Chart from './chart';
@@ -6,9 +6,14 @@ import Table from './table';
 
 type Props = {
   days: CalendarDay[];
+  holding: Holding;
 };
 
-export default function Balances({ days }: Props) {
+export default function Balances({ days, holding }: Props) {
+  if (holding.kind !== 'financial') {
+    return null;
+  }
+
   const filtered = days.filter(({ dateable }) => dateable.isInMonth && !dateable.isBeforeToday);
 
   const balances = filtered.map((day: CalendarDay) => ({
