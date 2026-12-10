@@ -15,6 +15,7 @@ export default function Wrapper({ children }: React.PropsWithChildren) {
     isDecked,
     onBackdrop,
     onCancel,
+    onClose,
   } = useModel();
 
   return (
@@ -40,6 +41,9 @@ export default function Wrapper({ children }: React.PropsWithChildren) {
           </Ui.Drawer.Body>
           <Ui.Drawer.Footer>
             {children}
+            <Ui.Components.Button isOutline isSquared onClick={onClose}>
+              Close
+            </Ui.Components.Button>
           </Ui.Drawer.Footer>
         </Ui.Drawer.Content>
       </Ui.Drawer.Inner>

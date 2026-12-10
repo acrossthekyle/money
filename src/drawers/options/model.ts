@@ -10,6 +10,7 @@ export function useModel() {
     isDecked,
     onBackdrop,
     onCancel,
+    onClose,
   } = useOptions();
 
   return {
@@ -19,5 +20,6 @@ export function useModel() {
     isDecked,
     onBackdrop,
     onCancel,
+    onClose,
   };
 }

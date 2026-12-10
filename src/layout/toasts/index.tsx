@@ -11,9 +11,8 @@ const OFFSET_STEP = 10;
 const EXPANDED_STEP = 88;
 
 export default function Toasts() {
-  const { handleOnClose, toasts } = useModel();
+  const { container, handleOnClose, toasts, total } = useModel();
 
-  const total = toasts.length;
   const visibleCount = Math.min(total, MAX);
 
   return (
@@ -21,6 +20,8 @@ export default function Toasts() {
       aria-atomic="true"
       aria-label="alerts & notifications"
       className={styles.container}
+      popover="manual"
+      ref={container}
     >
       <ul
         className={styles.items}
@@ -77,32 +78,35 @@ export default function Toasts() {
 const styles = tw({
   container: `
     group
-    fixed bottom-2 left-1/2 z-20000
-    translate-x-1/2
-    px-4
-    w-full max-w-96
+    fixed inset-0
+    flex items-end
+    w-svw
+    h-dvh
+    bg-transparent
+    pointer-events-none
+    p-4
 
-    sm:bottom-6
-    sm:left-6
-    sm:translate-x-0
-    sm:px-0
-    sm:max-w-86
+    backdrop:hidden
   `,
   items: `
     relative
     w-full
+    pointer-events-auto
+
+    sm:max-w-78
   `,
   item: `
     absolute bottom-0 left-0
     flex flex-col gap-1
     w-full
-    p-4
+    p-3
     border border-current/7.5
     bg-zinc-50
     text-(--foreground)
     rounded-xl
     pointer-events-auto
     translate-y-(--collapsed-y)
+    shadow-2xl/50
 
     motion-safe:transition-all
     motion-safe:duration-300
