@@ -1,0 +1,90 @@
+'use client';
+
+import { startTransition, useActionState, useEffect, useState } from 'react';
+
+import { put } from '@/actions/connections/put';
+import { useSyncAssign, useStore } from '@/hooks';
+
+export function useModel() {
+  const {
+    instance,
+    isActive,
+    isBase,
+    isDecked,
+    onClose,
+  } = useSyncAssign();
+
+  const {
+    holdings,
+    sync,
+  } = useStore();
+
+  const [response, action, isPending] = useActionState(put, null);
+
+  const connected = sync.selectConnected();
+  const connection = sync.selectConnection();
+
+  const [selections, setSelections] = useState(connection?.holdings || []);
+
+  useEffect(() => {
+    if (response) {
+      if (!response.isSuccess) {
+        return;
+      }
+
+      sync.setConnection(response.connection);
+
+      onClose();
+    }
+    // eslint-disable-next-line @eslint-react/exhaustive-deps
+  }, [response]);
+
+  const handleOnCancel = () => {
+    onClose();
+
+    setSelections([]);
+  };
+
+  const handleOnSave = () => {
+    if (!connection) {
+      return;
+    }
+
+    startTransition(async () => {
+      await action({
+        data: {
+          ...connection,
+          holdings: selections,
+        },
+        id: connection.id,
+      });
+    });
+  };
+
+  const handleOnSelect = (id: string) => {
+    setSelections((previous) => {
+      if (!previous.includes(id)) {
+        return [...previous, id];
+      }
+
+      return previous.filter(item => item !== id);
+    });
+  };
+
+  return {
+    connected,
+    connection,
+    handleOnCancel,
+    handleOnSave,
+    handleOnSelect,
+    holdings: holdings.select(),
+    instance,
+    isActive,
+    isBase,
+    isBlocked: selections.length === 0,
+    isDecked,
+    isPending,
+    onClose,
+    selections,
+  };
+};

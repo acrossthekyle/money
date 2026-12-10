@@ -28,12 +28,22 @@ export type Budget = {
   };
 };
 
+export type Connection = {
+  holdings: string[];
+  id: string;
+  institution: string;
+  name: string;
+  token: string;
+  type: string;
+  updated: string;
+};
+
 export type Generic = {
   id: string;
   value: string;
 };
 
-export type Record = Generic | Holding | Budget;
+export type Record = Generic | Holding | Budget | Connection;
 
 export type CalendarTransaction = {
   budget: Budget;
@@ -104,7 +114,7 @@ export type UseConfirmConfig = {
 
 export type StoreData = {
   budgets: Budget[];
-  canSync: boolean;
+  connections: Connection[];
   holdings: Holding[];
   pinned: string;
   zone: string;
@@ -176,9 +186,16 @@ export type StoreMenuSlice = {
 
 export type StoreSyncSlice = {
   sync: {
-    canSync: boolean;
-    setCanSync: (value: boolean) => void;
+    connections: Connection[];
+    id: string;
+    removeConnection: () => void;
+    setConnection: (item: Connection) => void;
+    setId: (item: string) => void;
     selectCanSync: () => boolean;
+    selectConnected: () => string[];
+    selectConnection: () => Connection | undefined;
+    selectConnections: () => Connection[];
+    selectId: () => string;
   };
 };
 
@@ -260,6 +277,25 @@ export type BudgetPutActionInput = {
 
 export type BudgetPutActionResponse = {
   budgets: Budget[];
+  isSuccess: boolean;
+  message: string;
+};
+
+export type ConnectionEraseActionInput = {
+  id: string;
+};
+
+export type ConnectionEraseActionResponse = {
+  isSuccess: boolean;
+};
+
+export type ConnectionPutActionInput = {
+  data: Connection;
+  id: string | null;
+};
+
+export type ConnectionPutActionResponse = {
+  connection: Connection;
   isSuccess: boolean;
   message: string;
 };

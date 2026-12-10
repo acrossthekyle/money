@@ -4,4 +4,5 @@ export { default as Button } from './button';
 export * as Card from './card';
 export * as List from './list';
 export * as Progress from './progress';
+export * as Prompt from './prompt';
 export { default as Switch } from './switch';

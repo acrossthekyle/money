@@ -77,7 +77,7 @@ export default function Section({
               </Ui.Form.OutlineAction>
             </Ui.Form.OutlineItem>
           )}
-          {data.type !== 'credit_card' && (
+          {(['financial', 'property'].includes(data.kind) && data.type !== 'credit_card') && (
             <Ui.Form.OutlineItem>
               <Ui.Form.OutlineAction onClick={() => onEdit('interest')}>
                 <Ui.Form.OutlineItemHeading>

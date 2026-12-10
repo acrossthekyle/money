@@ -63,9 +63,9 @@ export async function run(): Promise<void> {
 
       updated.push({
         ...holding,
-        balance: kind !== 'investment' ? holding.balance : '',
         interest: kind !== 'investment' ? holding.interest : '',
         kind,
+        plaid: '',
         type,
       });
     }

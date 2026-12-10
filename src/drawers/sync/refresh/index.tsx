@@ -1,0 +1,141 @@
+'use client';
+
+import {
+  Check,
+  LoaderCircle,
+  TriangleExclamationPoint,
+} from 'lucide-react';
+
+import tw, { cs } from '@/styles';
+import Ui from '@/ui';
+
+import { useModel } from './model';
+
+export default function Drawer() {
+  const {
+    handleOnConfirm,
+    hasError,
+    hasErroredTooMuch,
+    instance,
+    isActive,
+    isBase,
+    isDecked,
+    isSynced,
+    isSyncing,
+  } = useModel();
+
+  const mustExit = isSynced === false && !isSyncing && hasErroredTooMuch;
+  const mustFinish = isSynced === true && !isSyncing && !hasError && !hasErroredTooMuch;
+  const mustLink = isSynced === null && !isSyncing && !hasError && !hasErroredTooMuch;
+  const mustLoad = isSynced === false && isSyncing && !hasError && !hasErroredTooMuch;
+  const mustStop = isSynced === false && !isSyncing && hasError && !hasErroredTooMuch;
+
+  return (
+    <Ui.Drawer.Container
+      id="sync-sync-drawer"
+      instance={instance}
+      isActive={isActive}
+      isBase={isBase}
+    >
+      <Ui.Drawer.Inner isCard>
+        <Ui.Drawer.Content isActive={isActive} isCard isDecked={isDecked}>
+          <Ui.Drawer.Body>
+            <div className={styles.symbol}>
+              {mustExit && (
+                <TriangleExclamationPoint className={styles.icon} />
+              )}
+              {(mustFinish || mustLink) && (
+                <Check className={styles.icon} />
+              )}
+              {mustLoad && (
+                <LoaderCircle className={cs(styles.icon, styles.spin)} />
+              )}
+              {mustStop && (
+                <TriangleExclamationPoint className={styles.icon} />
+              )}
+            </div>
+            <h2 className={styles.header}>
+              {mustExit && 'System Unavailable'}
+              {mustFinish && 'Synced'}
+              {mustLink && 'Semi-Synced'}
+              {mustLoad && 'Syncing...'}
+              {mustStop && 'Error'}
+            </h2>
+            <p className={styles.paragraph}>
+              {mustExit && 'Something went wrong multiple times, please try again tomorrow.'}
+              {mustFinish && 'The assignments from the connection have been successfully synced.'}
+              {mustLink && 'The assignments from the connection need to be synced with the portfolio.'}
+              {mustLoad && 'Retrieving assignments from connection, one moment please.'}
+              {mustStop && 'Something went wrong refreshing the connection, please try again.'}
+            </p>
+            <div className={styles.footer}>
+              <div className={styles.action}>
+                <Ui.Components.Button
+                  isDisabled={mustLoad}
+                  isPrimary
+                  isSquared
+                  onClick={handleOnConfirm}
+                >
+                  {mustExit && 'Cancel'}
+                  {mustFinish && 'Done'}
+                  {mustLink && 'Link Assignments'}
+                  {mustLoad && 'Processing...'}
+                  {mustStop && 'Sync'}
+                </Ui.Components.Button>
+              </div>
+            </div>
+          </Ui.Drawer.Body>
+        </Ui.Drawer.Content>
+      </Ui.Drawer.Inner>
+    </Ui.Drawer.Container>
+  );
+};
+
+const styles = tw({
+  symbol: `
+    relative left-1/2
+    -translate-x-1/2
+    w-fit
+    mb-4 mt-4
+    p-2.5
+    rounded-xl
+    bg-neutral-200/62.5
+
+    dark:bg-neutral-800/62.5
+  `,
+  icon: `
+    size-4
+    stroke-2
+  `,
+  spin: `
+    animate-spin
+  `,
+  header: `
+    mb-4
+    text-center
+    font-medium
+    leading-[1]
+
+    sm:text-sm
+  `,
+  paragraph: `
+    relative left-1/2
+    -translate-x-1/2
+    w-full max-w-82
+    mb-8
+    text-center
+    text-current/72.5
+    leading-[1.65]
+
+    sm:text-sm
+    sm:max-w-72
+  `,
+  footer: `
+    flex justify-center
+    w-full
+    pb-4
+  `,
+  action: `
+    w-fit
+  `,
+});

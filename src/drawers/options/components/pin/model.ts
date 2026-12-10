@@ -19,7 +19,7 @@ export function useModel() {
         holdings.setPinned(response.id);
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps, @eslint-react/exhaustive-deps
+    // eslint-disable-next-line @eslint-react/exhaustive-deps
   }, [response]);
 
   const handleOnChange = () => {

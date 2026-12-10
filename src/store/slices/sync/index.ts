@@ -1,5 +1,7 @@
 'use client';
 
+import type { Connection } from '@/types';
+
 import { getters } from './getters';
 import { setters } from './setters';
 import type { Get, Set } from './types';
@@ -7,12 +9,13 @@ import type { Get, Set } from './types';
 export const createSyncSlice = (
   set: Set,
   get: Get,
-  initialCanSync: boolean,
+  initialConnections: Connection[],
 ) => {
   return {
     sync: {
-      canSync: initialCanSync,
-      ...setters(set),
+      connections: initialConnections,
+      id: '',
+      ...setters(set, get),
       ...getters(get),
     },
   };

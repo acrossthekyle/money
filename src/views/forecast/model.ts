@@ -3,7 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 
-import { useBudget, useStore, useSync } from '@/hooks';
+import { useBudget, useStore, useSyncStale } from '@/hooks';
 
 const activeRefs = new Set<string>();
 
@@ -14,7 +14,7 @@ export function useModel() {
 
   const { isActive, onBudget } = useBudget();
   const { budgets, date, forecasts, holdings } = useStore();
-  const { onSync } = useSync();
+  const { onSyncStale } = useSyncStale();
 
   const dateable = date.select();
   const days = forecasts.selectCalendar();
@@ -27,7 +27,7 @@ export function useModel() {
       const timer = setTimeout(() => {
         sessionStorage.removeItem('isSyncStale');
 
-        onSync();
+        onSyncStale();
       }, 1000);
 
       return () => clearTimeout(timer);
@@ -48,7 +48,7 @@ export function useModel() {
         router.replace(pathname, { scroll: false });
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps, @eslint-react/exhaustive-deps
+    // eslint-disable-next-line @eslint-react/exhaustive-deps
   }, []);
 
   return {

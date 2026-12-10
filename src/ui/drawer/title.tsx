@@ -10,8 +10,7 @@ export default function Title({ children }: React.PropsWithChildren) {
 
 const styles = tw({
   container: `
-    pt-0.25 px-4 pb-4.25
-    -mx-4
-    border-b border-current/7.5
+    pr-12
+    truncate
   `,
 });

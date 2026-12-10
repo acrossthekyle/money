@@ -1,6 +1,7 @@
 'use client';
 
 import { format, isBefore, parseISO } from 'date-fns';
+import { Info } from 'lucide-react';
 
 import { DATE_DISPLAY } from '@/constants';
 import type { Budget, Dateable, Holding } from '@/types';
@@ -141,16 +142,25 @@ export default function Section({
         </Ui.Form.Outline>
         <div className="mt-4">
           {isOrigin ? (
-            <Ui.Form.Delete onClick={onDelete}>
-              Delete transaction and update forecast
-            </Ui.Form.Delete>
+            <Ui.Components.Prompt.Container onClick={onDelete}>
+              <Ui.Components.Prompt.Header isDestructive>
+                <Info /> Danger Zone
+              </Ui.Components.Prompt.Header>
+              <Ui.Components.Prompt.Body>
+                Delete transaction and update forecast
+              </Ui.Components.Prompt.Body>
+            </Ui.Components.Prompt.Container>
           ) : (
-            <Ui.Form.Prompt
+            <Ui.Components.Prompt.Container
               onClick={() => onManage(parent?.id)}
-              title="Managed via"
             >
-              {parent?.name}
-            </Ui.Form.Prompt>
+              <Ui.Components.Prompt.Header isPlain>
+                <Info /> Managed via
+              </Ui.Components.Prompt.Header>
+              <Ui.Components.Prompt.Body>
+                {parent?.name}
+              </Ui.Components.Prompt.Body>
+            </Ui.Components.Prompt.Container>
           )}
         </div>
       </Ui.Drawer.Body>

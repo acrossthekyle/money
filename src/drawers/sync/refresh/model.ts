@@ -1,0 +1,110 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+
+import { useSyncLink, useStore, useSyncRefresh } from '@/hooks';
+import type { DrawerLinkData, Holding } from '@/types';
+
+export function useModel() {
+  const [errorCount, setErrorCount] = useState(0);
+  const [hasError, setHasError] = useState(false);
+  const [isSynced, setIsSynced] = useState<boolean | null>(false);
+  const [isSyncing, setIsSyncing] = useState(false);
+  const [unsynced, setUnsynced] = useState([]);
+
+  const { onSyncLink } = useSyncLink<DrawerLinkData>();
+  const { forecasts, holdings, sync } = useStore();
+  const {
+    instance,
+    isActive,
+    isBase,
+    isDecked,
+    onClose,
+  } = useSyncRefresh();
+
+  const handleOnConfirm = async () => {
+    if (errorCount > 1) {
+      onClose();
+
+      return;
+    }
+
+    if (isSynced === true) {
+      onClose();
+
+      return;
+    }
+
+    if (isSynced === null) {
+      onSyncLink({
+        unsynced,
+      });
+
+      setTimeout(() => {
+        setIsSynced(true);
+        setUnsynced([]);
+      }, 450);
+
+      return;
+    }
+
+    setHasError(false);
+    setIsSynced(false);
+    setIsSyncing(true);
+
+    const response = await fetch('/sync/balances', {
+      method: 'POST',
+      body: JSON.stringify({ connection: sync.selectId() }),
+    });
+
+    if (!response.ok) {
+      setErrorCount(previous => previous + 1);
+      setHasError(true);
+      setIsSyncing(false);
+
+      return;
+    }
+
+    const result = await response.json();
+
+    setErrorCount(0);
+    setIsSyncing(false);
+
+    if (result.synced.length > 0) {
+      result.synced.forEach((updated: Holding) => {
+        holdings.setHolding(updated);
+      });
+
+      forecasts.setForecast();
+    }
+
+    if (result.unsynced.length > 0) {
+      setUnsynced(result.unsynced);
+      setIsSynced(null);
+    } else {
+      setUnsynced([]);
+      setIsSynced(true);
+    }
+  };
+
+  const hasErroredTooMuch = errorCount > 1;
+
+  useEffect(() => {
+    if (isActive && isSynced === false && !isSyncing && !hasError && !hasErroredTooMuch) {
+      handleOnConfirm();
+    }
+    // eslint-disable-next-line @eslint-react/exhaustive-deps
+  }, [hasError, hasErroredTooMuch, isActive, isSynced, isSyncing]);
+
+  return {
+    handleOnConfirm,
+    hasError,
+    hasErroredTooMuch,
+    instance,
+    isActive,
+    isBase,
+    isDecked,
+    isSynced,
+    isSyncing,
+  };
+}

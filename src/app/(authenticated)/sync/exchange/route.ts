@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { v4 as uuidv4 } from 'uuid';
 
 import { db } from '@/db';
 
@@ -20,12 +21,21 @@ export async function POST(request: Request) {
 
     const { access_token } = exchange.data;
 
-    await db.write('settings', {
-      id: 'plaid',
-      value: access_token,
-    });
+    const item = await client.itemGet({ access_token });
 
-    return NextResponse.json({});
+    const connection = {
+      holdings: [],
+      id: uuidv4(),
+      institution: item.data.item.institution_id || 'unknown',
+      name: item.data.item.institution_name || 'Unknown',
+      token: access_token,
+      type: '',
+      updated: '',
+    };
+
+    await db.write('connections', connection);
+
+    return NextResponse.json(connection);
   } catch {
     return NextResponse.json({}, {
       status: 500,

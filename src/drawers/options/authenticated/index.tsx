@@ -1,5 +1,3 @@
-'use client';
-
 import {
   Browse,
   Connect,
@@ -8,16 +6,12 @@ import {
 } from '../components';
 import Wrapper from '../wrapper';
 
-import { useModel } from './model';
-
 export default function Authenticated() {
-  const { canSync } = useModel();
-
   return (
     <Wrapper>
       <Browse />
       <Exit />
-      {!canSync && <Connect />}
+      <Connect />
       <Policies />
     </Wrapper>
   );

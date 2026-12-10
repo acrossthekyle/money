@@ -6,7 +6,8 @@ const data = [
     "limit": "8000.00",
     "interest": "",
     "id": "3cec391d-5ebd-4b41-b369-076c707819f2",
-    "kind": "financial"
+    "kind": "financial",
+    "plaid": ""
   },
   {
     "name": "Credit Card",
@@ -15,7 +16,8 @@ const data = [
     "id": "969442fd-d008-4851-9dc4-cb93430904ee",
     "limit": "5000.00",
     "interest": "",
-    "kind": "financial"
+    "kind": "financial",
+    "plaid": ""
   },
   {
     "name": "Checking",
@@ -23,7 +25,8 @@ const data = [
     "type": "checking",
     "interest": "",
     "id": "3ae1acfc-2d46-49d0-8722-48cfa620afe0",
-    "kind": "financial"
+    "kind": "financial",
+    "plaid": ""
   },
   {
     "name": "Savings",
@@ -31,7 +34,8 @@ const data = [
     "type": "savings",
     "interest": "3.00",
     "id": "27406a62-f51c-49ff-bbc7-90334b1ad671",
-    "kind": "financial"
+    "kind": "financial",
+    "plaid": ""
   },
   {
     "name": "401K",
@@ -39,7 +43,8 @@ const data = [
     "type": "retirement",
     "interest": "",
     "id": "d8e7e1ac-ee51-4a77-9999-ced368b39260",
-    "kind": "investment"
+    "kind": "investment",
+    "plaid": ""
   },
   {
     "name": "Brokerage",
@@ -47,7 +52,8 @@ const data = [
     "type": "retirement",
     "interest": "",
     "id": "3493f6c6-b471-4770-87f4-c400f78c3c5e",
-    "kind": "investment"
+    "kind": "investment",
+    "plaid": ""
   },
   {
     "name": "HSA",
@@ -55,7 +61,8 @@ const data = [
     "type": "retirement",
     "interest": "",
     "id": "b353aad5-b4f5-4ee3-a742-1d2b1dbc1db5",
-    "kind": "investment"
+    "kind": "investment",
+    "plaid": ""
   }
 ];
 

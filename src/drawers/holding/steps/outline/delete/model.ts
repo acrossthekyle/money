@@ -42,7 +42,7 @@ export function useModel() {
 
       onClose();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps, @eslint-react/exhaustive-deps
+    // eslint-disable-next-line @eslint-react/exhaustive-deps
   }, [response]);
 
   const handleOnClick = async () => {
@@ -64,6 +64,5 @@ export function useModel() {
 
   return {
     handleOnClick,
-    holding,
   };
 }

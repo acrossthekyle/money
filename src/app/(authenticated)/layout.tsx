@@ -2,13 +2,17 @@ import { db } from '@/db';
 import {
   Budget,
   Holding,
-  Link,
-  MenuAuthenticated,
-  MenuPublic,
+  Menu,
   OptionsAuthenticated,
   OptionsPublic,
   Policies,
-  Sync,
+  SyncAssign,
+  SyncConnections,
+  SyncLink,
+  SyncManage,
+  SyncRefresh,
+  SyncStale,
+  SyncType,
   Transactions,
 } from '@/drawers';
 import { Main } from '@/layout';
@@ -16,14 +20,15 @@ import StoreProvider from '@/store';
 
 export default async function Layout({ children }: React.PropsWithChildren) {
   const { budgets } = await db.tables.budgets();
+  const { connections } = await db.tables.connections();
   const { holdings } = await db.tables.holdings();
-  const { pinned, token, zone } = await db.tables.settings();
+  const { pinned, zone } = await db.tables.settings();
 
   return (
     <StoreProvider
       data={{
         budgets,
-        canSync: process.env.PLAID_ENABLED === 'true' ? !!token : false,
+        connections: process.env.PLAID_ENABLED === 'true' ? connections : [],
         holdings,
         pinned,
         zone,
@@ -32,24 +37,24 @@ export default async function Layout({ children }: React.PropsWithChildren) {
       <Main>
         {children}
       </Main>
+      <Menu />
       {process.env.PLAID_ENABLED === 'true' ? (
-        <>
-          <MenuAuthenticated />
-          <OptionsAuthenticated />
-        </>
+        <OptionsAuthenticated />
       ) : (
-        <>
-          <MenuPublic />
-          <OptionsPublic />
-        </>
+        <OptionsPublic />
       )}
       <Budget />
       <Holding />
       <Transactions />
       {process.env.PLAID_ENABLED === 'true' && (
         <>
-          <Sync />
-          <Link />
+          <SyncAssign />
+          <SyncConnections />
+          <SyncLink />
+          <SyncManage />
+          <SyncRefresh />
+          <SyncStale />
+          <SyncType />
           <Policies />
         </>
       )}

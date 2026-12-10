@@ -1,15 +1,22 @@
 'use client';
 
+import { Info } from 'lucide-react';
+
 import Ui from '@/ui';
 
 import { useModel } from './model';
 
 export default function Delete() {
-  const { handleOnClick, holding } = useModel();
+  const { handleOnClick } = useModel();
 
   return (
-    <Ui.Form.Delete onClick={handleOnClick}>
-      Delete {holding?.type === 'property' ? 'asset' : 'account'} from portfolio
-    </Ui.Form.Delete>
+    <Ui.Components.Prompt.Container onClick={handleOnClick}>
+      <Ui.Components.Prompt.Header isDestructive>
+        <Info /> Danger Zone
+      </Ui.Components.Prompt.Header>
+      <Ui.Components.Prompt.Body>
+        Delete from portfolio
+      </Ui.Components.Prompt.Body>
+    </Ui.Components.Prompt.Container>
   );
 };

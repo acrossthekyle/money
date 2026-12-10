@@ -1,17 +1,14 @@
-import { format } from 'date-fns';
 import { NextResponse } from 'next/server';
 import type { AccountBase } from 'plaid/legacy';
 
-import { DATE_ISO } from '@/constants';
 import { db } from '@/db';
 import type { Syncable } from '@/types';
-import { date } from '@/utils';
 
 import { client } from '../client';
 
 import { synchronize } from './utils';
 
-export async function POST() {
+export async function POST(request: Request) {
   try {
     if (process.env.PLAID_ENABLED === 'false') {
       return NextResponse.json({}, {
@@ -19,18 +16,22 @@ export async function POST() {
       });
     }
 
+    const { connections } = await db.tables.connections();
     const { holdings } = await db.tables.holdings();
-    const { token, zone } = await db.tables.settings();
+    const { zone } = await db.tables.settings();
 
-    if (token === null) {
+    const { connection } = await request.json();
+
+    const found = connections.find((item) => item.id === connection);
+
+    if (!found || !found?.token) {
       return NextResponse.json({}, {
         status: 401,
       });
     }
 
-    // accountsBalanceGet = $$$ real-time data
     const response = await client.accountsGet({
-      access_token: token,
+      access_token: found.token,
     });
 
     const syncable: Syncable[] = response.data.accounts.map((account: AccountBase) => ({
@@ -44,11 +45,6 @@ export async function POST() {
     }));
 
     const { synced, unsynced } = await synchronize(syncable, holdings, zone);
-
-    await db.write('settings', {
-      id: 'synced',
-      value: format(date(zone), DATE_ISO),
-    });
 
     return NextResponse.json({
       synced,

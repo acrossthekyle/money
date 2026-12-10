@@ -34,7 +34,7 @@ export async function otp(
     };
   }
 
-  const { otp, otp_expires, synced, zone } = await db.tables.settings();
+  const { otp, otp_expires, zone } = await db.tables.settings();
 
   if (otp === null || otp_expires === null) {
     await db.eraseAll('settings', ['otp', 'otp_expires']);
@@ -84,18 +84,23 @@ export async function otp(
   });
 
   const { holding } = await db.queries.getPinned();
+  const { connections } = await db.tables.connections();
 
-  const days = synced
-    ? differenceInDays(date(zone), parseISO(synced))
-    : null;
+  let areSomeStale = false;
 
-  const isSyncStale = days === null || (days !== null && days >= 1);
+  connections.forEach((connection) => {
+    const days = connection.updated
+      ? differenceInDays(date(zone), parseISO(connection.updated))
+      : null;
+
+    areSomeStale = days === null || (days !== null && days >= 1);
+  });
 
   await db.migrations.runAddKindToHoldings();
 
   return {
     isSuccess: true,
-    isSyncStale: process.env.PLAID_ENABLED === 'true' ? isSyncStale : false,
+    isSyncStale: process.env.PLAID_ENABLED === 'true' ? areSomeStale : false,
     message: '',
     redirect: holding === null ? '/onboarding' : `/${holding}`,
   };
