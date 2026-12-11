@@ -42,9 +42,23 @@ export async function put(
     };
   }
 
+  if (input.id === null) {
+    const exists = investments.filter((item: Investment) => item.parent === input.parent && item.symbol === validated.data.symbol).length > 0;
+
+    if (exists) {
+      return {
+        investment: {} as Investment,
+        isSuccess: false,
+        message: 'Investment already exists',
+      };
+    }
+  }
+
   const result: Investment = {
     ...validated.data,
     ...{
+      current: found?.current || '',
+      yield: found?.yield || null,
       id: input.id || uuidv4(),
       parent: input.parent,
     },

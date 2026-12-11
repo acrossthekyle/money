@@ -2,7 +2,8 @@
 
 import type { Investment } from '@/types';
 import Ui from '@/ui';
-import { currency } from '@/utils';
+
+import Symbol from './symbol';
 
 type Props = {
   items: Investment[];
@@ -18,19 +19,7 @@ export default function Table({ items, onClick }: Props) {
             isInline
             onClick={() => onClick(item.id)}
           >
-            <Ui.Components.List.Heading>
-              <Ui.Components.List.Title>
-                <strong>{item.symbol}</strong>: {item.name}
-              </Ui.Components.List.Title>
-              <Ui.Components.List.Lid>
-                {currency(item.quantity, true)} Shares
-              </Ui.Components.List.Lid>
-            </Ui.Components.List.Heading>
-            <Ui.Components.Badge.Container>
-              <Ui.Components.Badge.Content>
-                $0.00 {/* TODO */}
-              </Ui.Components.Badge.Content>
-            </Ui.Components.Badge.Container>
+            <Symbol item={item} />
           </Ui.Components.Card.Content >
         </Ui.Components.List.Item>
       ))}

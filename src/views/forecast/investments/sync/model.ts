@@ -11,7 +11,7 @@ export function useModel() {
 
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const { investments } = useStore();
+  const { holdings, investments } = useStore();
   const { onToast } = useToasts();
 
   const items = investments.selectInvestments();
@@ -24,12 +24,13 @@ export function useModel() {
     };
   }, []);
 
-  const sync = async () => {
+  const handleOnClick = async () => {
     setIsSyncing(true);
 
     const response = await fetch('/investments/quote', {
       method: 'POST',
       body: JSON.stringify({
+        parent: holdings.selectId(),
         symbols: items.map((item: Investment) => item.symbol),
       }),
     });
@@ -39,15 +40,15 @@ export function useModel() {
     if (response.ok) {
       const data = await response.json();
 
-      console.log('data: ', data);
+      data.items.forEach((item: Investment) => {
+        investments.setInvestment(item);
+      });
     }
 
     onToast({
       title: 'Success',
       body: 'Investment data has been refreshed',
     });
-
-    setIsSyncing(false);
 
     setCanSync(false);
 
@@ -59,17 +60,7 @@ export function useModel() {
       setCanSync(true);
 
       timer.current = null;
-    }, 60000); // 1 minute
-  };
-
-  useEffect(() => {
-    if (items.length > 0) {
-      // sync();
-    }
-  }, [items.length]);
-
-  const handleOnClick = () => {
-    sync();
+    }, 60000);
   };
 
   return {

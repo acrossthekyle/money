@@ -45,6 +45,8 @@ export type Investment = {
   symbol: string;
   dividends: string;
   parent: string;
+  current: string;
+  yield: number | null;
 };
 
 export type Generic = {
