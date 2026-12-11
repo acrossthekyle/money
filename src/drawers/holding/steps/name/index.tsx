@@ -56,7 +56,7 @@ export default function Section({
         <Ui.Components.Button
           isDisabled={isBlocked}
           isPrimary
-          onClick={() => onNext('name', name)}
+          onClick={() => onNext('name', !!name ? name : getDefault(type))}
         >
           {isEditing ? 'Save & Review' : (isOptional ? (!!name ? 'Save & Continue' : 'Skip') : 'Save & Continue')}
         </Ui.Components.Button>

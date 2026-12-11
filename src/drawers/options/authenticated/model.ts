@@ -3,9 +3,9 @@
 import { useStore } from '@/hooks';
 
 export function useModel() {
-  const { sync } = useStore();
+  const { connections } = useStore();
 
   return {
-    canSync: sync.selectCanSync(),
+    canSync: connections.selectCanSync(),
   };
 }

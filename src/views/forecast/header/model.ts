@@ -8,7 +8,7 @@ export function useModel() {
   const { onOptions } = useOptions();
   const { holdings } = useStore();
 
-  const items = holdings.select();
+  const items = holdings.selectHoldings();
 
   const handleOnEdit = () => {
     holdings.setNullable(false);

@@ -15,14 +15,14 @@ export function useModel() {
   } = useSyncManage();
   const { onSyncRefresh } = useSyncRefresh();
   const { onSyncType } = useSyncType();
-  const { sync } = useStore();
+  const { connections } = useStore();
 
   const handleOnAssign = () => {
     onSyncAssign();
   };
 
   const handleOnDone = () => {
-    sync.setId('');
+    connections.setId('');
 
     onClose();
   };
@@ -36,7 +36,7 @@ export function useModel() {
   };
 
   return {
-    connection: sync.selectConnection(),
+    connection: connections.selectConnection(),
     handleOnAssign,
     handleOnDone,
     handleOnSync,

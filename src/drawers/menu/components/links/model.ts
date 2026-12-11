@@ -7,7 +7,7 @@ export function useModel() {
   const { holdings } = useStore();
 
   const current = holdings.selectId();
-  const items = holdings.select();
+  const items = holdings.selectHoldings();
   const pinned = holdings.selectPinned();
 
   const handleOnClick = () => {

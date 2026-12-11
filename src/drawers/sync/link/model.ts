@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncLink, useStore } from '@/hooks';
-import type { DrawerLinkData } from '@/types';
+import type { DrawerLinkData, Holding } from '@/types';
 
 export function useModel() {
   const {
@@ -12,11 +12,11 @@ export function useModel() {
     isDecked,
   } = useSyncLink<DrawerLinkData>();
 
-  const { holdings, sync } = useStore();
+  const { holdings, connections } = useStore();
 
   return {
-    choices: holdings.select().filter((holding) => {
-      return (sync.selectConnection()?.holdings || []).includes(holding.id);
+    choices: holdings.selectHoldings().filter((holding: Holding) => {
+      return (connections.selectConnection()?.holdings || []).includes(holding.id);
     }),
     instance,
     isActive,

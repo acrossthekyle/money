@@ -1,5 +1,6 @@
 'use client';
 
+import type { Holding } from '@/types';
 import Ui from '@/ui'
 
 import { useModel } from './model';
@@ -43,8 +44,8 @@ export default function Drawer() {
               <Ui.Form.Field>
                 <Ui.Form.Options>
                   {holdings
-                    .filter(holding => holding.kind === connection?.type)
-                    .map((item) => (
+                    .filter((holding: Holding) => holding.kind === connection?.type)
+                    .map((item: Holding) => (
                       <Ui.Form.Option
                         isActive={selections.includes(item.id)}
                         isDisabled={connected.includes(item.id)}

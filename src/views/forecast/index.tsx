@@ -6,6 +6,7 @@ import Balances from './balances';
 import Calendar from './calendar';
 import Flow from './flow';
 import Header from './header';
+import Investments from './investments';
 import Projection from './projection';
 import Upcoming from './upcoming';
 
@@ -26,6 +27,7 @@ export default function View() {
       <Balances days={days} holding={holding} />
       <Flow holding={holding} months={months} />
       <Projection holding={holding} months={months} />
+      <Investments holding={holding} />
     </div>
   );
 };

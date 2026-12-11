@@ -2,6 +2,7 @@ import { db } from '@/db';
 import {
   Budget,
   Holding,
+  Investment,
   Menu,
   OptionsAuthenticated,
   OptionsPublic,
@@ -22,6 +23,7 @@ export default async function Layout({ children }: React.PropsWithChildren) {
   const { budgets } = await db.tables.budgets();
   const { connections } = await db.tables.connections();
   const { holdings } = await db.tables.holdings();
+  const { investments } = await db.tables.investments();
   const { pinned, zone } = await db.tables.settings();
 
   return (
@@ -30,6 +32,7 @@ export default async function Layout({ children }: React.PropsWithChildren) {
         budgets,
         connections: process.env.PLAID_ENABLED === 'true' ? connections : [],
         holdings,
+        investments,
         pinned,
         zone,
       }}
@@ -45,6 +48,7 @@ export default async function Layout({ children }: React.PropsWithChildren) {
       )}
       <Budget />
       <Holding />
+      <Investment />
       <Transactions />
       {process.env.PLAID_ENABLED === 'true' && (
         <>

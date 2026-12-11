@@ -25,14 +25,14 @@ export function setters(set: Set, get: Get) {
         holding,
         budgets.select(),
         dateable,
-        holdings.select(),
+        holdings.selectHoldings(),
       );
 
       const year = await calculateYear(
         holding,
         budgets.select(),
         dateable,
-        holdings.select(),
+        holdings.selectHoldings(),
       );
 
       set((state: Store) => {

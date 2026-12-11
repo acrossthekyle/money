@@ -16,6 +16,7 @@ export default function Input({
   return (
     <div className={styles.container}>
       <input
+        autoFocus={false}
         className={
           cs(
             styles.input,

@@ -9,13 +9,13 @@ import type { Get, Set } from './types';
 export const createHoldingsSlice = (
   set: Set,
   get: Get,
-  initialData: Holding[],
+  initialHoldings: Holding[],
   pinned: string,
 ) => {
   return {
     holdings: {
       id: '',
-      items: initialData,
+      items: initialHoldings,
       isNullable: false,
       pinned,
       ...setters(set, get),

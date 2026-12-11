@@ -1,6 +1,7 @@
 'use client';
 
 import tw from '@/styles';
+import type { Connection as ConnectionType } from '@/types';
 import Ui from '@/ui';
 
 import Add from './add';
@@ -32,7 +33,7 @@ export default function Drawer() {
         <Ui.Drawer.Content isActive={isActive} isCard isDecked={isDecked}>
           <Ui.Drawer.Body>
             <ul className={styles.list}>
-              {connections.map((connection) => (
+              {connections.map((connection: ConnectionType) => (
                 <li key={connection.id}>
                   <Connection connection={connection} />
                 </li>

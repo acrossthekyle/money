@@ -13,10 +13,10 @@ export function useModel() {
     onClose,
   } = useSyncConnections();
 
-  const { sync } = useStore();
+  const { connections } = useStore();
 
   return {
-    connections: sync.selectConnections(),
+    connections: connections.selectConnections(),
     instance,
     isActive,
     isBase,

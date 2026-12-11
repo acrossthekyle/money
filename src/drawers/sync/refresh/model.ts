@@ -13,7 +13,7 @@ export function useModel() {
   const [unsynced, setUnsynced] = useState([]);
 
   const { onSyncLink } = useSyncLink<DrawerLinkData>();
-  const { forecasts, holdings, sync } = useStore();
+  const { forecasts, holdings, connections } = useStore();
   const {
     instance,
     isActive,
@@ -54,7 +54,7 @@ export function useModel() {
 
     const response = await fetch('/sync/balances', {
       method: 'POST',
-      body: JSON.stringify({ connection: sync.selectId() }),
+      body: JSON.stringify({ connection: connections.selectId() }),
     });
 
     if (!response.ok) {

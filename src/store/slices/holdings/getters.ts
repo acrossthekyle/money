@@ -6,7 +6,7 @@ import type { Get } from './types';
 
 export function getters(get: Get) {
   return {
-    select: () => {
+    selectHoldings: () => {
       return get().holdings.items;
     },
     selectHolding: () => {

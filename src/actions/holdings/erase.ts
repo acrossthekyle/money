@@ -10,9 +10,15 @@ export async function erase(
   state: HoldingEraseActionResponse | null,
   input: HoldingEraseActionInput,
 ): Promise<HoldingEraseActionResponse> {
-  await db.erase('holdings', input.id);
+  if (!!input.id) {
+    await db.erase('holdings', input.id);
+
+    return {
+      isSuccess: true,
+    };
+  }
 
   return {
-    isSuccess: true,
+    isSuccess: false,
   };
 };

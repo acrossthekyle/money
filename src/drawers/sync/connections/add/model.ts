@@ -9,7 +9,7 @@ export function useModel() {
   const [canConnect, setCanConnect] = useState(false);
   const [token, setToken] = useState<string | null>(null);
 
-  const { sync } = useStore();
+  const { connections } = useStore();
   const { onReset } = useSyncConnections();
   const { onSyncManage } = useSyncManage();
   const { onToast } = useToasts();
@@ -26,8 +26,8 @@ export function useModel() {
 
     const data = await response.json();
 
-    sync.setConnection(data);
-    sync.setId(data.id);
+    connections.setConnection(data);
+    connections.setId(data.id);
 
     onToast({
       title: 'Success',
@@ -38,7 +38,7 @@ export function useModel() {
       onSyncManage();
     }, 300);
     // eslint-disable-next-line @eslint-react/exhaustive-deps
-  }, [onToast, sync]);
+  }, [onToast, connections]);
 
   const { open, ready } = usePlaidLink({
     token,

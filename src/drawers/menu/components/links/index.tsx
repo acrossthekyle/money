@@ -3,6 +3,7 @@
 import Anchor from 'next/link';
 
 import tw from '@/styles';
+import type { Holding } from '@/types';
 import { netWorth } from '@/utils';
 
 import Link from './link';
@@ -17,7 +18,7 @@ export default function Links() {
   return (
     <nav>
       <ul className={styles.items}>
-        {holdings.map((holding) => (
+        {holdings.map((holding: Holding) => (
           <li key={holding.id}>
             <Anchor
               className={styles.link}

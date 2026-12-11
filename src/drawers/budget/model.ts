@@ -181,7 +181,7 @@ export function useModel() {
     handleOnSubmit,
     hasChanged,
     holding,
-    holdings: holdings.select(),
+    holdings: holdings.selectHoldings(),
     instance,
     isActive,
     isBase,

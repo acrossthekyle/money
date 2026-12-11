@@ -7,29 +7,29 @@ import type { Get } from './types';
 export function getters(get: Get) {
   return {
     selectCanSync: () => {
-      return get().sync.connections.length > 0;
+      return get().connections.items.length > 0;
     },
     selectConnected: () => {
-      const { sync } = get();
+      const { connections } = get();
 
       let connected: string[] = [];
 
-      sync.connections.forEach((connection) => {
-        connected = [...connected, ...connection.holdings];
+      connections.items.forEach((item: Connection) => {
+        connected = [...connected, ...item.holdings];
       });
 
       return connected;
     },
     selectConnection: () => {
-      const { sync } = get();
+      const { connections } = get();
 
-      return sync.connections.find((item: Connection) => item.id === sync.id);
+      return connections.items.find((item: Connection) => item.id === connections.id);
     },
     selectConnections: () => {
-      return get().sync.connections;
+      return get().connections.items;
     },
     selectId: () => {
-      return get().sync.id;
+      return get().connections.id;
     },
   };
 };

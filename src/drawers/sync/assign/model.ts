@@ -16,13 +16,13 @@ export function useModel() {
 
   const {
     holdings,
-    sync,
+    connections,
   } = useStore();
 
   const [response, action, isPending] = useActionState(put, null);
 
-  const connected = sync.selectConnected();
-  const connection = sync.selectConnection();
+  const connected = connections.selectConnected();
+  const connection = connections.selectConnection();
 
   const [selections, setSelections] = useState(connection?.holdings || []);
 
@@ -32,7 +32,7 @@ export function useModel() {
         return;
       }
 
-      sync.setConnection(response.connection);
+      connections.setConnection(response.connection);
 
       onClose();
     }
@@ -62,12 +62,12 @@ export function useModel() {
   };
 
   const handleOnSelect = (id: string) => {
-    setSelections((previous) => {
+    setSelections((previous: string[]) => {
       if (!previous.includes(id)) {
         return [...previous, id];
       }
 
-      return previous.filter(item => item !== id);
+      return previous.filter((item: string) => item !== id);
     });
   };
 
@@ -77,7 +77,7 @@ export function useModel() {
     handleOnCancel,
     handleOnSave,
     handleOnSelect,
-    holdings: holdings.select(),
+    holdings: holdings.selectHoldings(),
     instance,
     isActive,
     isBase,

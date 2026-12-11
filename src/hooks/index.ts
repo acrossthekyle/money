@@ -1,6 +1,7 @@
 export { useBudget } from './useBudget';
 export { useConfirm } from './useConfirm';
 export { useHolding } from './useHolding';
+export { useInvestment } from './useInvestment';
 export { useMenu } from './useMenu';
 export { useOptions } from './useOptions';
 export { usePolicies } from './usePolicies';

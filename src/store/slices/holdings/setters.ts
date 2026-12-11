@@ -17,19 +17,19 @@ export function setters(set: Set, get: Get) {
 
       return filtered;
     },
-    set: (items: Holding[]) => {
+    set: (holdings: Holding[]) => {
       set((state: Store) => {
-        state.holdings.items = items;
+        state.holdings.items = holdings;
       });
     },
-    setHolding: (item: Holding) => {
+    setHolding: (holding: Holding) => {
       const { holdings } = get();
 
       const all = [...holdings.items];
 
-      const index = all.findIndex((holding: Holding) => holding.id === item.id);
+      const index = all.findIndex((item: Holding) => item.id === holding.id);
 
-      all[index] = item
+      all[index] = holding;
 
       set((state: Store) => {
         state.holdings.items = all;

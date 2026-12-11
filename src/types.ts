@@ -38,12 +38,21 @@ export type Connection = {
   updated: string;
 };
 
+export type Investment = {
+  id: string;
+  name: string;
+  quantity: string;
+  symbol: string;
+  dividends: string;
+  parent: string;
+};
+
 export type Generic = {
   id: string;
   value: string;
 };
 
-export type Record = Generic | Holding | Budget | Connection;
+export type Record = Generic | Holding | Budget | Connection | Investment;
 
 export type CalendarTransaction = {
   budget: Budget;
@@ -116,6 +125,7 @@ export type StoreData = {
   budgets: Budget[];
   connections: Connection[];
   holdings: Holding[];
+  investments: Investment[];
   pinned: string;
   zone: string;
 };
@@ -163,16 +173,30 @@ export type StoreHoldingsSlice = {
     isNullable: boolean;
     pinned: string;
     removeHolding: () => Holding[];
-    set: (items: Holding[]) => void;
-    setHolding: (item: Holding) => void;
+    set: (holdings: Holding[]) => void;
+    setHolding: (holding: Holding) => void;
     setId: (id: string) => void;
     setPinned: (id: string) => void;
-    select: () => Holding[];
+    selectHoldings: () => Holding[];
     selectHolding: () => Holding | undefined;
     selectHoldingForManaging: () => Holding | undefined;
     selectId: () => string;
     selectPinned: () => string;
     setNullable: (value: boolean) => void;
+  };
+};
+
+export type StoreInvestmentsSlice = {
+  investments: {
+    id: string;
+    items: Investment[];
+    removeInvestment: () => Investment[];
+    set: (investments: Investment[]) => void;
+    setInvestment: (investment: Investment) => void;
+    setId: (id: string) => void;
+    selectInvestments: () => Investment[];
+    selectInvestment: () => Investment | undefined;
+    selectId: () => string;
   };
 };
 
@@ -184,12 +208,12 @@ export type StoreMenuSlice = {
   };
 };
 
-export type StoreSyncSlice = {
-  sync: {
-    connections: Connection[];
+export type StoreConnectionsSlice = {
+  connections: {
+    items: Connection[];
     id: string;
     removeConnection: () => void;
-    setConnection: (item: Connection) => void;
+    setConnection: (connection: Connection) => void;
     setId: (item: string) => void;
     selectCanSync: () => boolean;
     selectConnected: () => string[];
@@ -209,7 +233,7 @@ export type StoreRootSlice = {
   };
 };
 
-export type Store = StoreBudgetsSlice & StoreDateSlice & StoreForecastsSlice & StoreHoldingsSlice & StoreMenuSlice & StoreSyncSlice & StoreRootSlice;
+export type Store = StoreBudgetsSlice & StoreConnectionsSlice & StoreDateSlice & StoreForecastsSlice & StoreHoldingsSlice & StoreInvestmentsSlice & StoreMenuSlice & StoreRootSlice;
 
 export type Toast = {
   title: string;
@@ -341,6 +365,31 @@ export type HoldingSyncActionInput = {
 
 export type HoldingSyncActionResponse = {
   result: Holding[];
+  isSuccess: boolean;
+  message: string;
+};
+
+export type InvestmentEraseActionInput = {
+  id: string;
+};
+
+export type InvestmentEraseActionResponse = {
+  isSuccess: boolean;
+};
+
+export type InvestmentPutActionInput = {
+  data: {
+    dividends: string;
+    name: string;
+    quantity: string;
+    symbol: string;
+  };
+  id: string | null;
+  parent: string;
+};
+
+export type InvestmentPutActionResponse = {
+  investment: Investment;
   isSuccess: boolean;
   message: string;
 };

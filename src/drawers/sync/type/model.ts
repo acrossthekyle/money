@@ -14,11 +14,11 @@ export function useModel() {
     onClose,
   } = useSyncType();
 
-  const { sync } = useStore();
+  const { connections } = useStore();
 
   const [response, action, isPending] = useActionState(put, null);
 
-  const connection = sync.selectConnection();
+  const connection = connections.selectConnection();
 
   const [selection, setSelection] = useState('');
 
@@ -34,7 +34,7 @@ export function useModel() {
         return;
       }
 
-      sync.setConnection(response.connection);
+      connections.setConnection(response.connection);
 
       onClose();
     }

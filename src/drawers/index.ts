@@ -1,5 +1,6 @@
 export { default as Budget } from './budget';
 export { default as Holding } from './holding';
+export { default as Investment } from './investment';
 export { default as Menu } from './menu';
 export { default as OptionsAuthenticated } from './options/authenticated';
 export { default as OptionsPublic } from './options/public';

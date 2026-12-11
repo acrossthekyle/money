@@ -7,7 +7,7 @@ import { useConfirm, useStore, useSyncManage } from '@/hooks';
 
 export function useModel() {
   const { onConfirm } = useConfirm();
-  const { sync } = useStore();
+  const { connections } = useStore();
   const { onClose } = useSyncManage();
 
   const [response, action, isPending] = useActionState(erase, null);
@@ -18,8 +18,8 @@ export function useModel() {
         return;
       }
 
-      sync.removeConnection();
-      sync.setId('');
+      connections.removeConnection();
+      connections.setId('');
 
       onClose();
     }
@@ -39,7 +39,7 @@ export function useModel() {
 
     startTransition(async () => {
       await action({
-        id: sync.selectId(),
+        id: connections.selectId(),
       });
     });
   };

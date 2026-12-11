@@ -1,20 +1,20 @@
 'use client';
 
-import type { Connection } from '@/types';
+import type { Investment } from '@/types';
 
 import { getters } from './getters';
 import { setters } from './setters';
 import type { Get, Set } from './types';
 
-export const createSyncSlice = (
+export const createInvestmentsSlice = (
   set: Set,
   get: Get,
-  initialConnections: Connection[],
+  initialInvestments: Investment[],
 ) => {
   return {
-    sync: {
-      connections: initialConnections,
+    investments: {
       id: '',
+      items: initialInvestments,
       ...setters(set, get),
       ...getters(get),
     },
