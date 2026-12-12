@@ -1,6 +1,6 @@
 'use client';
 
-import { Clock } from 'lucide-react';
+import { Clock, X } from 'lucide-react';
 
 import tw from '@/styles';
 import Ui from '@/ui';
@@ -14,6 +14,7 @@ export default function Drawer() {
     isActive,
     isBase,
     isDecked,
+    onClose,
   } = useModel();
 
   return (
@@ -26,6 +27,9 @@ export default function Drawer() {
       <Ui.Drawer.Inner isCard>
         <Ui.Drawer.Content isActive={isActive} isCard isDecked={isDecked}>
           <Ui.Drawer.Body>
+            <button className={styles.close} onClick={onClose} type="button">
+              <X className={styles.icon} />
+            </button>
             <div className={styles.symbol}>
               <Clock className={styles.icon} />
             </div>
@@ -54,6 +58,10 @@ export default function Drawer() {
 };
 
 const styles = tw({
+  close: `
+    absolute top-4 right-4
+    p-2
+  `,
   symbol: `
     relative left-1/2
     -translate-x-1/2

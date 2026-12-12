@@ -19,5 +19,8 @@ export function getters(get: Get) {
     selectId: () => {
       return get().investments.id;
     },
+    selectIsSyncing: () => {
+      return get().investments.isSyncing;
+    },
   };
 };

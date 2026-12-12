@@ -4,7 +4,9 @@ import tw from '@/styles';
 
 import Balances from './balances';
 import Calendar from './calendar';
+import Dividends from './dividends';
 import Flow from './flow';
+import Growth from './growth';
 import Header from './header';
 import Investments from './investments';
 import Projection from './projection';
@@ -22,12 +24,14 @@ export default function View() {
   return (
     <div className={styles.container}>
       <Header days={days} holding={holding} />
+      <Investments holding={holding} />
+      <Growth holding={holding} months={months} />
+      <Dividends holding={holding} />
       <Calendar date={date} days={days} holding={holding} />
       <Upcoming date={date} days={days} holding={holding} />
       <Balances days={days} holding={holding} />
       <Flow holding={holding} months={months} />
       <Projection holding={holding} months={months} />
-      <Investments holding={holding} />
     </div>
   );
 };

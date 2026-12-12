@@ -9,11 +9,26 @@ export default function Content({
   isDanger = false,
 }: React.PropsWithChildren<Props>) {
   return (
-    <span className={cs(isDanger && styles.danger)}>{children}</span>
+    <span
+      className={
+        cs(
+          styles.container,
+          isDanger && styles.danger,
+        )
+      }
+    >
+      {children}
+    </span>
   );
 };
 
 const styles = tw({
+  container: `
+    text-sm
+    font-medium
+
+    lg:text-xs
+  `,
   danger: `
     text-red-500
 

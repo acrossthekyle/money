@@ -3,7 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 
-import { useBudget, useStore, useSyncStale } from '@/hooks';
+import { useBudget, useStore, useSyncStale, useToasts } from '@/hooks';
 
 const activeRefs = new Set<string>();
 
@@ -13,8 +13,9 @@ export function useModel() {
   const searchParams = useSearchParams();
 
   const { isActive, onBudget } = useBudget();
-  const { budgets, date, forecasts, holdings } = useStore();
+  const { budgets, date, forecasts, holdings, investments } = useStore();
   const { onSyncStale } = useSyncStale();
+  const { onToast } = useToasts();
 
   const dateable = date.select();
   const days = forecasts.selectCalendar();
@@ -26,6 +27,14 @@ export function useModel() {
     if (isSyncStale === 'true') {
       const timer = setTimeout(() => {
         sessionStorage.removeItem('isSyncStale');
+
+        investments.setIsSyncing(true);
+        investments.sync();
+
+        onToast({
+          title: 'Updating',
+          body: 'Investment holdings syncing',
+        });
 
         onSyncStale();
       }, 1000);

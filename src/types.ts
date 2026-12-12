@@ -38,6 +38,12 @@ export type Connection = {
   updated: string;
 };
 
+export type InvestmentPayout = {
+  amount: string;
+  date: string;
+  total: string;
+};
+
 export type Investment = {
   id: string;
   name: string;
@@ -47,6 +53,7 @@ export type Investment = {
   parent: string;
   current: string;
   yield: number | null;
+  payouts: InvestmentPayout[];
 };
 
 export type Generic = {
@@ -191,14 +198,18 @@ export type StoreHoldingsSlice = {
 export type StoreInvestmentsSlice = {
   investments: {
     id: string;
+    isSyncing: boolean;
     items: Investment[];
     removeInvestment: () => Investment[];
     set: (investments: Investment[]) => void;
     setInvestment: (investment: Investment) => void;
     setId: (id: string) => void;
+    setIsSyncing: (bool: boolean) => void;
     selectInvestments: () => Investment[];
     selectInvestment: () => Investment | undefined;
     selectId: () => string;
+    selectIsSyncing: () => boolean;
+    sync: () => void;
   };
 };
 

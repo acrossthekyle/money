@@ -72,6 +72,8 @@ export function useModel() {
       onClose();
 
       investments.setInvestment(response.investment);
+      investments.setIsSyncing(true);
+      investments.sync();
 
       router.refresh();
     }

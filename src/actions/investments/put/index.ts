@@ -61,6 +61,7 @@ export async function put(
       yield: found?.yield || null,
       id: input.id || uuidv4(),
       parent: input.parent,
+      payouts: found?.payouts || [],
     },
   };
 

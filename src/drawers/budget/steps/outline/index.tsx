@@ -98,7 +98,7 @@ export default function Section({
           <Ui.Form.OutlineItem>
             <Ui.Form.OutlineAction
               isDisabled={hasStarted}
-              onClick={() => onEdit('start')}
+              onClick={isOrigin ? () => onEdit('start') : undefined}
               title={hasStarted ? `Transaction started on ${start}` : undefined}
             >
               <Ui.Form.OutlineItemHeading>

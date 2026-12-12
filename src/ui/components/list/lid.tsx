@@ -12,5 +12,6 @@ const styles = tw({
   container: `
     text-current/62.5
     truncate
+    capitalize
   `,
 });

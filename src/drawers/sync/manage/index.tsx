@@ -66,10 +66,10 @@ export default function Drawer() {
                   onClick={handleOnSync}
                 >
                   <Ui.Components.Prompt.Header isPlain>
-                    <RefreshCcwDot /> Sync
+                    <RefreshCcwDot /> Sync {connection?.name}
                   </Ui.Components.Prompt.Header>
                   <Ui.Components.Prompt.Body>
-                    Get latest updates
+                    Get latest {connection?.type} updates
                   </Ui.Components.Prompt.Body>
                 </Ui.Components.Prompt.Container>
               </li>

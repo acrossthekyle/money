@@ -52,7 +52,7 @@ export function useModel() {
     setIsSynced(false);
     setIsSyncing(true);
 
-    const response = await fetch('/sync/balances', {
+    const response = await fetch('/connections/balances', {
       method: 'POST',
       body: JSON.stringify({ connection: connections.selectId() }),
     });

@@ -15,7 +15,7 @@ export function useModel() {
   const { onToast } = useToasts();
 
   const handleOnGenerate = useCallback(async (token: string | null) => {
-    const response = await fetch('/sync/exchange', {
+    const response = await fetch('/connections/exchange', {
       method: 'POST',
       body: JSON.stringify({ token }),
     });
@@ -60,7 +60,7 @@ export function useModel() {
   }, [canConnect, ready, open]);
 
   const handleOnPrepareToConnect = async () => {
-    const response = await fetch('/sync/tokenize', { method: 'POST' });
+    const response = await fetch('/connections/tokenize', { method: 'POST' });
 
     if (!response.ok) {
       return;
