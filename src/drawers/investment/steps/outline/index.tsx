@@ -32,7 +32,7 @@ export default function Section({
       <Ui.Drawer.Body>
         <Ui.Form.Outline>
           <Ui.Form.OutlineItem>
-            <Ui.Form.OutlineAction>
+            <Ui.Form.OutlineAction onClick={() => onEdit('symbol')}>
               <Ui.Form.OutlineItemHeading>Symbol</Ui.Form.OutlineItemHeading>
               <Ui.Form.OutlineItemText>
                 {data.symbol.toUpperCase()}

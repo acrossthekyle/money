@@ -1,6 +1,6 @@
 'use client';
 
-import type { Holding } from '@/types';
+import type { Holding, Investment } from '@/types';
 import Ui from '@/ui';
 
 import { useModel } from './model';
@@ -8,10 +8,11 @@ import Table from './table';
 
 type Props = {
   holding: Holding;
+  investments: Investment[];
 };
 
-export default function Dividends({ holding }: Props) {
-  const { investments, zone } = useModel();
+export default function Dividends({ holding, investments }: Props) {
+  const { zone } = useModel();
 
   if (holding.kind !== 'investment') {
     return null;

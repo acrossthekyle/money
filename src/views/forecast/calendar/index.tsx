@@ -12,7 +12,7 @@ type Props = {
 };
 
 export default function Calendar({ date, days, holding }: Props) {
-  if (holding.kind === 'property') {
+  if (holding.kind !== 'financial') {
     return null;
   }
 

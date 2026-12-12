@@ -1,4 +1,4 @@
-import type { CalendarDay, Holding } from '@/types';
+import type { CalendarDay, Holding, Investment } from '@/types';
 import Ui from '@/ui';
 
 import Chart from './chart';
@@ -7,21 +7,22 @@ import { balancize } from './utils';
 
 type Props = {
   holding: Holding;
+  investments: Investment[];
   months: Array<CalendarDay[]>;
 };
 
-export default function Growth({ holding, months }: Props) {
+export default function Growth({ holding, investments, months }: Props) {
   if (holding.kind !== 'investment') {
     return null;
   }
 
-  const balances = balancize(months);
+  const balances = balancize(months, investments);
 
   return (
     <Ui.Components.Card.Container>
       <Ui.Components.Card.Header>
         <Ui.Components.Card.Title>
-          Projected Growth
+          Estimated Growth
         </Ui.Components.Card.Title>
         <Ui.Components.Card.Subtitle>
           Next 12 months

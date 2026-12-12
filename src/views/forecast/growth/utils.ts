@@ -1,14 +1,33 @@
-import type { CalendarDay } from '@/types';
+import type { CalendarDay, Investment, InvestmentPayout } from '@/types';
 
 import type { Balances, BalancePoint, BalanceSummary } from './types';
 
-export function balancize(months: Array<CalendarDay[]>): Balances[] {
+export function balancize(
+  months: Array<CalendarDay[]>,
+  investments: Investment[],
+): Balances[] {
   const next = months.slice(1);
+
+  let payouts: InvestmentPayout[] = [];
+
+  investments.forEach((investment: Investment) => {
+    payouts = [...payouts, ...investment.payouts];
+  });
 
   return next.reduce<Balances[]>((accumulator, days) => {
     const filtered = days.filter(({ dateable }) => dateable.isInMonth);
 
-    const balances = filtered.map((day: CalendarDay) => day.balance);
+    const balances = filtered.map((day: CalendarDay) => {
+      const payoutables = payouts.filter((payout: InvestmentPayout) => payout.date === day.dateable.iso);
+
+      const sum = payoutables.length > 0
+        ? payoutables.reduce((accumulator: number, current: InvestmentPayout) => {
+            return accumulator + Number(current.total);
+          }, 0)
+        : 0;
+
+      return day.balance + sum;
+    });
 
     const start = balances[0];
     const average = balances.reduce((accumulator, current) => accumulator + current, 0) / balances.length;

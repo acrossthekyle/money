@@ -19,27 +19,12 @@ type Props = {
 export default function Chart({ balances }: Props) {
   const categories = balances.map(({ month }) => MONTHS_FULL[month]);
 
-  const series = [
-    {
-      name: 'Start',
-      data: balances.map((item) => item.start),
-    },
-    {
-      name: 'Average',
-      data: balances.map((item) => item.average),
-    },
-    {
-      name: 'End',
-      data: balances.map((item) => item.end),
-    },
-  ];
-
   return (
     <div className={styles.container}>
       <Plugin
         options={{
           chart: {
-            stacked: true,
+            stacked: false,
             animations: {
               enabled: false,
             },
@@ -69,11 +54,7 @@ export default function Chart({ balances }: Props) {
               borderRadiusApplication: 'end',
             },
           },
-          colors: [
-            'var(--foreground)',
-            'color-mix(in srgb, var(--foreground) 60%, transparent)',
-            'color-mix(in srgb, var(--foreground) 30%, transparent)',
-          ],
+          colors: ['var(--foreground)'],
           stroke: {
             show: true,
             width: 0.5,
@@ -115,37 +96,33 @@ export default function Chart({ balances }: Props) {
             show: false,
           },
           tooltip: {
+            arrow: false,
             intersect: false,
             shared: true,
-            custom: function({ series, dataPointIndex, w }) {
+            custom: function({ series, dataPointIndex }) {
               const title = `${MONTHS_FULL[balances[dataPointIndex].month]} ${balances[dataPointIndex].year}`;
-
-              const rows = series
-                .map((series: number[], index: number) => {
-                  const value = series[dataPointIndex];
-                  const label = w.globals.seriesNames[index];
-
-                  return `
-                    <span class="${styles.amount}">
-                      <span class="${styles.prefix}">${label}</span>
-                      <span class="${value > 0 ? styles.positive : styles.negative}">
-                        $${currency(value, true)}
-                      </span>
-                    </span>
-                  `;
-                })
-                .join('');
+              const value = series[0][dataPointIndex];
 
               return `
                 <div class="${styles.tooltip}">
                   <p class="${styles.title}">${title}</p>
-                  ${rows}
+                  <span class="${styles.amount}">
+                    <span class="${styles.prefix}">Est. Balance</span>
+                    <span class="${value > 0 ? styles.positive : styles.negative}">
+                      $${currency(value, true)}
+                    </span>
+                  </span>
                 </div>
               `;
             },
           },
         }}
-        series={series}
+        series={[
+          {
+            name: '',
+            data: balances.map((item) => item.end),
+          },
+        ]}
         type="bar"
         height="100%"
       />

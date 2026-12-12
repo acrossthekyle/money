@@ -64,6 +64,7 @@ export function useModel() {
     date: dateable,
     days,
     holding: holdings.selectHolding(),
+    investments: investments.selectInvestments(),
     months,
   };
 };

@@ -3,7 +3,15 @@
 import { useMenu } from '@/hooks';
 
 export function useModel() {
-  const { instance, isActive, isBase, isDecked, onBackdrop, onCancel, onClose } = useMenu();
+  const {
+    instance,
+    isActive,
+    isBase,
+    isDecked,
+    onBackdrop,
+    onCancel,
+    onClose,
+  } = useMenu();
 
   return {
     instance,

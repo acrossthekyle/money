@@ -15,7 +15,7 @@ import Upcoming from './upcoming';
 import { useModel } from './model';
 
 export default function View() {
-  const { date, days, holding, months } = useModel();
+  const { date, days, holding, investments, months } = useModel();
 
   if (date === null || !holding) {
     return null;
@@ -24,9 +24,9 @@ export default function View() {
   return (
     <div className={styles.container}>
       <Header days={days} holding={holding} />
-      <Investments holding={holding} />
-      <Growth holding={holding} months={months} />
-      <Dividends holding={holding} />
+      <Investments holding={holding} investments={investments} />
+      <Growth holding={holding} investments={investments} months={months} />
+      <Dividends holding={holding} investments={investments} />
       <Calendar date={date} days={days} holding={holding} />
       <Upcoming date={date} days={days} holding={holding} />
       <Balances days={days} holding={holding} />

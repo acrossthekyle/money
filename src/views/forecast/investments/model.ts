@@ -21,6 +21,5 @@ export function useModel() {
   return {
     handleOnAdd,
     handleOnEdit,
-    investments: investments.selectInvestments(),
   };
 };

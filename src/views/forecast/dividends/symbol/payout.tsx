@@ -16,11 +16,11 @@ export default function Payout({ payout, zone }: Props) {
   return (
     <>
       <h5 className="flex flex-col gap-0.5">
-        <Ui.Components.List.Title>
+        <span className="font-medium truncate">
           {MONTHS[Number(date.month) - 1]} {date.year}
-        </Ui.Components.List.Title>
-        <span className="text-current/62.5 text-sm sm:text-xs">
-          ${currency(payout.amount)} / share
+        </span>
+        <span className="text-current/62.5 sm:text-sm">
+          ${currency(payout.amount)} / Share
         </span>
       </h5>
       <Ui.Components.Badge.Container>

@@ -144,10 +144,10 @@ export default function Section({
           {isOrigin ? (
             <Ui.Components.Prompt.Container onClick={onDelete}>
               <Ui.Components.Prompt.Header isDestructive>
-                <Info /> Danger Zone
+                <Info /> Delete
               </Ui.Components.Prompt.Header>
               <Ui.Components.Prompt.Body>
-                Delete transaction and update forecast
+                Permanently remove transaction
               </Ui.Components.Prompt.Body>
             </Ui.Components.Prompt.Container>
           ) : (

@@ -17,7 +17,7 @@ type Props = {
 export default function Upcoming({ date, days, holding }: Props) {
   const { handleOnAdd, handleOnEdit } = useModel();
 
-  if (holding.kind !== 'financial') {
+  if (holding.kind === 'property') {
     return null;
   }
 
