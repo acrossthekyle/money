@@ -1,8 +1,11 @@
+import { format } from 'date-fns';
 import { NextResponse } from 'next/server';
 import type { AccountBase } from 'plaid/legacy';
 
+import { DATE_ISO } from '@/constants';
 import { db } from '@/db';
 import type { Syncable } from '@/types';
+import { date } from '@/utils';
 
 import { client } from '../client';
 
@@ -45,6 +48,11 @@ export async function POST(request: Request) {
     }));
 
     const { synced, unsynced } = await synchronize(syncable, holdings, zone);
+
+    await db.write('settings', {
+      id: 'synced',
+      value: format(date(zone), DATE_ISO),
+    });
 
     return NextResponse.json({
       synced,
