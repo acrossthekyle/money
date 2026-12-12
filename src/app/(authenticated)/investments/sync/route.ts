@@ -59,6 +59,12 @@ async function get(
 }
 
 export async function POST() {
+  if (process.env.FINNHUB_ENABLED === 'false' || process.env.ALPVA_VANTAGE_ENABLED === 'false') {
+    return NextResponse.json({}, {
+      status: 401,
+    });
+  }
+
   if (!process.env.FINNHUB_API_KEY || !process.env.ALPHA_VANTAGE_API_KEY) {
     return NextResponse.json({}, {
       status: 401,

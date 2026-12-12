@@ -96,8 +96,6 @@ export async function otp(
     areSomeStale = days === null || (days !== null && days >= 1);
   });
 
-  await db.migrations.runAddKindToHoldings();
-
   return {
     isSuccess: true,
     isSyncStale: process.env.PLAID_ENABLED === 'true' ? areSomeStale : false,

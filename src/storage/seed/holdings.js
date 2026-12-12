@@ -7,7 +7,8 @@ const data = [
     "interest": "",
     "id": "3cec391d-5ebd-4b41-b369-076c707819f2",
     "kind": "financial",
-    "plaid": ""
+    "plaid": "",
+    "updated": "2026-12-01"
   },
   {
     "name": "Credit Card",
@@ -17,7 +18,8 @@ const data = [
     "limit": "5000.00",
     "interest": "",
     "kind": "financial",
-    "plaid": ""
+    "plaid": "",
+    "updated": "2026-12-01"
   },
   {
     "name": "Checking",
@@ -26,7 +28,8 @@ const data = [
     "interest": "",
     "id": "3ae1acfc-2d46-49d0-8722-48cfa620afe0",
     "kind": "financial",
-    "plaid": ""
+    "plaid": "",
+    "updated": "2026-12-01"
   },
   {
     "name": "Savings",
@@ -35,34 +38,38 @@ const data = [
     "interest": "3.00",
     "id": "27406a62-f51c-49ff-bbc7-90334b1ad671",
     "kind": "financial",
-    "plaid": ""
+    "plaid": "",
+    "updated": "2026-12-01"
   },
   {
     "name": "401K",
-    "balance": "",
+    "balance": "200000.00",
     "type": "retirement",
     "interest": "",
     "id": "d8e7e1ac-ee51-4a77-9999-ced368b39260",
     "kind": "investment",
-    "plaid": ""
+    "plaid": "",
+    "updated": "2026-12-01"
   },
   {
     "name": "Brokerage",
-    "balance": "",
+    "balance": "100000.00",
     "type": "retirement",
     "interest": "",
     "id": "3493f6c6-b471-4770-87f4-c400f78c3c5e",
     "kind": "investment",
-    "plaid": ""
+    "plaid": "",
+    "updated": "2026-12-01"
   },
   {
     "name": "HSA",
-    "balance": "",
+    "balance": "10000.00",
     "type": "retirement",
     "interest": "",
     "id": "b353aad5-b4f5-4ee3-a742-1d2b1dbc1db5",
     "kind": "investment",
-    "plaid": ""
+    "plaid": "",
+    "updated": "2026-12-01"
   }
 ];
 

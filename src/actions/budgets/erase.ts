@@ -37,7 +37,7 @@ export async function erase(
     ...budget,
     omissions: [
       ...(budget.omissions || []),
-      ...(input.iso ? input.iso : ''),
+      input.iso ?? '',
     ],
   };
 
