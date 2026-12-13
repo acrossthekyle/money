@@ -32,6 +32,14 @@ export function useModel() {
     if (isSynced === true) {
       onClose();
 
+      setTimeout(() => {
+        setErrorCount(0);
+        setHasError(false);
+        setIsSynced(false);
+        setIsSyncing(false);
+        setUnsynced([]);
+      }, 450);
+
       return;
     }
 
