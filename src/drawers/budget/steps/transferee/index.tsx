@@ -6,6 +6,7 @@ import Ui from '@/ui';
 import { useModel } from './model';
 
 type Props = {
+  holding?: Holding;
   holdings: Holding[];
   isActive: boolean;
   isEditing: boolean;
@@ -16,6 +17,7 @@ type Props = {
 
 export default function Section({
   children,
+  holding,
   holdings,
   isActive,
   isEditing,
@@ -45,14 +47,23 @@ export default function Section({
                 label="No"
                 onSelect={() => handleOnChange('')}
               />
-              {holdings.map((holding) => (
-                <Ui.Form.Option
-                  isActive={transferee === holding.id}
-                  label={holding.name}
-                  key={holding.id}
-                  onSelect={() => handleOnChange(holding.id)}
-                />
-              ))}
+              {holdings
+                .filter((item: Holding) => {
+                  if (holding?.kind === 'investment') {
+                    return item.kind === 'financial' && item.type !== 'credit_card';
+                  }
+
+                  return true;
+                })
+                .map((item: Holding) => (
+                  <Ui.Form.Option
+                    isActive={transferee === item.id}
+                    label={item.name}
+                    key={item.id}
+                    onSelect={() => handleOnChange(item.id)}
+                  />
+                ))
+              }
             </Ui.Form.Options>
           </Ui.Form.Field>
         </Ui.Form.Container>

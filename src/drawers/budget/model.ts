@@ -8,7 +8,6 @@ import { useBudget, useStore, useToasts } from '@/hooks';
 import { BudgetPutActionInputApplysTo } from '@/types';
 
 import type { Data } from './types';
-import { useDelete } from './useDelete';
 
 const DEFAULT_DATA = {
   amount: '',
@@ -25,7 +24,6 @@ const DEFAULT_DATA = {
 export function useModel() {
   const router = useRouter();
 
-  const { onDelete } = useDelete();
   const { date, budgets, forecasts, holdings } = useStore();
   const { instance, isActive, isBase, isDecked, onBackdrop, onCancel, onClose } = useBudget();
   const { onToast } = useToasts();
@@ -37,7 +35,7 @@ export function useModel() {
 
   const budget = budgets.selectBudget();
   const dateable = date.select();
-  const holding = holdings.selectId();
+  const holding = holdings.selectHolding();
 
   const [response, action] = useActionState(put, null);
 
@@ -120,7 +118,7 @@ export function useModel() {
       await action({
         applysTo: choice || BudgetPutActionInputApplysTo.None,
         data,
-        holding,
+        holding: holding?.id || '',
         id: budget?.id || null,
         iso: dateable === null ? null : dateable.iso,
       });
@@ -174,7 +172,6 @@ export function useModel() {
     date: dateable,
     handleOnCancel,
     handleOnContinue,
-    handleOnDelete: () => onDelete(budget?.id || undefined),
     handleOnEdit,
     handleOnManage,
     handleOnNext,

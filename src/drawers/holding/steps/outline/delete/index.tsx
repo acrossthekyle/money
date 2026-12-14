@@ -1,6 +1,6 @@
 'use client';
 
-import { Info } from 'lucide-react';
+import { Trash } from 'lucide-react';
 
 import Ui from '@/ui';
 
@@ -12,10 +12,10 @@ export default function Delete() {
   return (
     <Ui.Components.Prompt.Container onClick={handleOnClick}>
       <Ui.Components.Prompt.Header isDestructive>
-        <Info /> Danger Zone
+        <Trash /> Delete
       </Ui.Components.Prompt.Header>
       <Ui.Components.Prompt.Body>
-        Delete from portfolio
+        Permanently remove from portfolio
       </Ui.Components.Prompt.Body>
     </Ui.Components.Prompt.Container>
   );

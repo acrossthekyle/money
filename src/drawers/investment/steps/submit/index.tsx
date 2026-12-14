@@ -2,7 +2,6 @@
 
 import Ui from '@/ui';
 
-import { DIVIDENDS } from '../../constants';
 import type { Data } from '../../types';
 
 type Props = {
@@ -53,16 +52,6 @@ export default function Section({
               </Ui.Form.OutlineItemHeading>
               <Ui.Form.OutlineItemText>
                 {data.quantity}
-              </Ui.Form.OutlineItemText>
-            </Ui.Form.OutlineAction>
-          </Ui.Form.OutlineItem>
-          <Ui.Form.OutlineItem>
-            <Ui.Form.OutlineAction>
-              <Ui.Form.OutlineItemHeading>
-                Dividends
-              </Ui.Form.OutlineItemHeading>
-              <Ui.Form.OutlineItemText>
-                {DIVIDENDS.find(item => item.value === data.dividends)?.name}
               </Ui.Form.OutlineItemText>
             </Ui.Form.OutlineAction>
           </Ui.Form.OutlineItem>

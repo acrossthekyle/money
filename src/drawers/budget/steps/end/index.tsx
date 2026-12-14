@@ -30,7 +30,7 @@ export default function Section({
         <Ui.Form.Container>
           <Ui.Form.Field>
             <Ui.Form.Label htmlFor="end">
-              Does this transaction stop at some point?
+              Will this end at some point in the future?
             </Ui.Form.Label>
             <Ui.Form.Input
               id="end"

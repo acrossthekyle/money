@@ -25,7 +25,6 @@ export default function Drawer() {
     date,
     handleOnCancel,
     handleOnContinue,
-    handleOnDelete,
     handleOnEdit,
     handleOnManage,
     handleOnNext,
@@ -59,6 +58,7 @@ export default function Drawer() {
             <Heading
               budget={budget}
               date={date}
+              holding={holding}
               step={step}
               total={steps.length - 1}
             />
@@ -68,11 +68,10 @@ export default function Drawer() {
             data={data}
             date={date}
             hasChanged={hasChanged}
-            holding={holding}
+            holding={holding?.id || ''}
             holdings={holdings}
             isActive={steps[step] === 'outline'}
             onContinue={handleOnContinue}
-            onDelete={handleOnDelete}
             onEdit={handleOnEdit}
             onManage={handleOnManage}
           >
@@ -108,6 +107,7 @@ export default function Drawer() {
             />
           </Name>
           <Transferee
+            holding={holding}
             holdings={holdings}
             isActive={steps[step] === 'transferee'}
             isEditing={isEditing}

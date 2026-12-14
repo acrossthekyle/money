@@ -19,7 +19,6 @@ export async function put(
     name: input.data.name,
     quantity: input.data.quantity,
     symbol: input.data.symbol,
-    dividends: input.data.dividends,
   });
 
   if (!validated.success) {

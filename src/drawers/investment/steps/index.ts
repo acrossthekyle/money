@@ -1,4 +1,3 @@
-export { default as Dividends } from './dividends';
 export { default as Name } from './name';
 export { default as Outline } from './outline';
 export { default as Quantity } from './quantity';

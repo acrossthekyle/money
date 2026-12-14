@@ -1,4 +1,5 @@
-import type { CalendarDay } from '@/types';
+import { MONTHS_FULL } from '@/constants';
+import type { CalendarDay, Dateable } from '@/types';
 import { getBudgetDisplayData } from '@/utils/budgets';
 
 import type { Filtered } from './types';
@@ -38,4 +39,26 @@ export function getItems(days: CalendarDay[]) {
   });
 
   return results;
+};
+
+export function getTitleAndDescription(
+  type: string,
+  count: number,
+  date: Dateable,
+) {
+  if (type === 'financial') {
+    return {
+      title: 'Transactions',
+      cta: 'Add Transaction',
+      description: `${count} remaining`,
+      empty: `There are no remaining transactions in ${MONTHS_FULL[Number(date.month) - 1]}.`,
+    };
+  }
+
+  return {
+    title: 'Contributions',
+    cta: 'Add Contribution',
+    description: `${count} upcoming`,
+    empty: `There are no scheduled contributions this month.`,
+  };
 };

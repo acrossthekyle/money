@@ -9,7 +9,6 @@ import { useInvestment, useStore, useToasts } from '@/hooks';
 import type { Data } from './types';
 
 const DEFAULT_DATA = {
-  dividends: '',
   name: '',
   quantity: '',
   symbol: '',
@@ -49,7 +48,6 @@ export function useModel() {
     'symbol',
     'name',
     'quantity',
-    'dividends',
     'submit',
   ].filter(Boolean).filter((step): step is string => typeof step === 'string');
 

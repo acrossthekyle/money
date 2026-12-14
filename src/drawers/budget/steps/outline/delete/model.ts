@@ -11,35 +11,38 @@ import {
 } from '@/hooks';
 import type { UseConfirmConfig } from '@/types';
 
-export function useDelete() {
+export function useModel() {
   const { onClose } = useBudget();
   const { onConfirm } = useConfirm();
-  const { budgets, forecasts } = useStore();
+  const { budgets, forecasts, holdings } = useStore();
   const { onToast } = useToasts();
 
   const day = forecasts.selectCalendarDay();
+  const holding = holdings.selectHolding();
 
   const [response, action] = useActionState(erase, null);
+
+  const keyword = holding?.kind === 'financial' ? 'transaction' : 'contribution';
 
   useEffect(() => {
     if (response) {
       if (!response.isSuccess) {
         onToast({
           title: 'Oops',
-          body: `Something went wrong when trying to erase the transaction. Please try again.`,
+          body: `Something went wrong when trying to erase the ${keyword}. Please try again.`,
         });
 
         return;
       }
 
-      let message = `All instances of ${response.budget.name} transactions were erased`;
+      let message = `All instances of ${response.budget.name} ${keyword} were erased`;
 
       if (response.wasPurged) {
         budgets.removeBudget(response.budget.id);
       } else {
         budgets.setBudgets([response.budget]);
 
-        message = `${response.budget.name} transaction on ${day?.dateable.display} was removed`;
+        message = `${response.budget.name} ${keyword} on ${day?.dateable.display} was removed`;
       }
 
       forecasts.setForecast();
@@ -54,10 +57,10 @@ export function useDelete() {
     // eslint-disable-next-line @eslint-react/exhaustive-deps
   }, [response]);
 
-  const handleOnDelete = async (id?: string) => {
-    const budget = budgets.selectBudget(id);
+  const handleOnClick = async () => {
+    const budget = budgets.selectBudget();
 
-    if (!budget || !day || !id) {
+    if (!budget || !day) {
       return;
     }
 
@@ -68,12 +71,12 @@ export function useDelete() {
     if (budget.schedule === 'once') {
       config = {
         ...config,
-        text: `This action cannot be undone. This will permanently delete "${budget.name}".`,
+        text: `This action cannot be undone. This will permanently delete the "${budget.name}" ${keyword}.`,
       };
     } else {
       config = {
         ...config,
-        text: `This will be a permanent deletion of the "${budget.name}" transaction. This action cannot be undone. Choose an option:`,
+        text: `This will be a permanent deletion of the "${budget.name}" ${keyword}. This action cannot be undone. Choose an option:`,
         input: 'radio',
         inputOptions: {
           'all': `Entire series (all dates)`,
@@ -97,7 +100,7 @@ export function useDelete() {
 
     startTransition(async () => {
       await action({
-        id,
+        id: budget.id,
         iso: day.dateable.iso,
         isPurge: result.value === 'all' || budget.schedule === 'once' ? true : false,
       });
@@ -105,6 +108,7 @@ export function useDelete() {
   };
 
   return {
-    onDelete: handleOnDelete,
+    handleOnClick,
+    keyword,
   };
 };

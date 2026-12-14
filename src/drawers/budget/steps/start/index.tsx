@@ -30,7 +30,7 @@ export default function Section({
         <Ui.Form.Container>
           <Ui.Form.Field>
             <Ui.Form.Label htmlFor="start">
-              When does this transaction occur?
+              When does this occur/start?
             </Ui.Form.Label>
             <Ui.Form.Input
               id="start"

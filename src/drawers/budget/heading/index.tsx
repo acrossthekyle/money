@@ -1,10 +1,13 @@
 import tw, { cs } from '@/styles';
-import type { Budget, Dateable } from '@/types';
+import type { Budget, Dateable, Holding } from '@/types';
 import Ui from '@/ui';
+
+import { getTitleAndDescription } from './utils';
 
 type Props = {
   budget?: Budget;
   date: Dateable | null;
+  holding?: Holding;
   step: number;
   total: number;
 };
@@ -12,18 +15,24 @@ type Props = {
 export default function Heading({
   budget,
   date,
+  holding,
   step,
   total,
 }: Props) {
+  const { description, title } = getTitleAndDescription(
+    holding?.kind || '',
+    budget,
+  );
+
   if (budget && date) {
     return (
       <>
         <h2 className={styles.header} id="drawer-header">
-          Manage {budget.name} Transaction
+          {title}
         </h2>
         <p className={styles.lid}>
           <span className={styles.capitalize}>
-            {budget.schedule === 'once' ? 'One-time' : budget.schedule} {budget.category}
+            {description}
           </span> on {date.display}
         </p>
       </>
@@ -33,7 +42,7 @@ export default function Heading({
   return (
     <>
       <h2 className={styles.header} id="drawer-header">
-        Add transaction
+        {title}
       </h2>
       <p className={cs(styles.lid, styles.spacer)}>
         {step === total ? `Review` : `Step ${step + 1}`}

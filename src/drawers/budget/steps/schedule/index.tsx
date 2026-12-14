@@ -29,7 +29,7 @@ export default function Section({
   return (
     <>
       <Ui.Drawer.Body>
-        <Ui.Form.Header>How often does this transaction repeat?</Ui.Form.Header>
+        <Ui.Form.Header>How often does this repeat?</Ui.Form.Header>
         <Ui.Form.Paragraph>
           Choose from the following:
         </Ui.Form.Paragraph>

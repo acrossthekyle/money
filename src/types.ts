@@ -49,7 +49,6 @@ export type Investment = {
   name: string;
   quantity: string;
   symbol: string;
-  dividends: string;
   parent: string;
   current: string;
   yield: number | null;
@@ -392,7 +391,6 @@ export type InvestmentEraseActionResponse = {
 
 export type InvestmentPutActionInput = {
   data: {
-    dividends: string;
     name: string;
     quantity: string;
     symbol: string;

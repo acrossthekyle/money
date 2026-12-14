@@ -29,7 +29,7 @@ export default function Section({
       <Ui.Drawer.Body>
         <Ui.Form.Container>
           <Ui.Form.Field>
-            <Ui.Form.Label htmlFor="name">What is this transaction for?</Ui.Form.Label>
+            <Ui.Form.Label htmlFor="name">What is this for?</Ui.Form.Label>
             <Ui.Form.Input
               id="name"
               value={name}

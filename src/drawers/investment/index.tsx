@@ -6,7 +6,6 @@ import Actions from './actions';
 import Heading from './heading';
 import { useModel } from './model';
 import {
-  Dividends,
   Outline,
   Symbol,
   Name,
@@ -102,18 +101,6 @@ export default function Drawer() {
               step={step}
             />
           </Quantity>
-          <Dividends
-            isActive={steps[step] === 'dividends'}
-            isEditing={isEditing}
-            onNext={handleOnNext}
-            value={data.dividends}
-          >
-            <Actions
-              isEditing={isEditing}
-              onCancel={handleOnCancel}
-              step={step}
-            />
-          </Dividends>
           <Submit
             data={data}
             isActive={steps[step] === 'submit'}

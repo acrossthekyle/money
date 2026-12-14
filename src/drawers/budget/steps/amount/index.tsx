@@ -39,7 +39,7 @@ export default function Section({
           Type and amount
         </Ui.Form.Header>
         <Ui.Form.Paragraph>
-          Choose either Income or Expense as the type of transaction, and then enter the amount
+          Choose either Income or Expense as the type, and then enter the amount.
         </Ui.Form.Paragraph>
         <Ui.Form.Container>
           <Ui.Form.Field>

@@ -11,6 +11,8 @@ import { currency } from '@/utils';
 import { CATEGORIES, SCHEDULES } from '../../constants';
 import type { Data } from '../../types';
 
+import Delete from './delete';
+
 type Props = {
   budget?: Budget;
   data: Data;
@@ -20,7 +22,6 @@ type Props = {
   holdings: Holding[];
   isActive: boolean;
   onContinue: () => void;
-  onDelete: () => void;
   onEdit: (section: string) => void;
   onManage: (id?: string) => void;
 };
@@ -35,7 +36,6 @@ export default function Section({
   holdings,
   isActive,
   onContinue,
-  onDelete,
   onEdit,
   onManage,
 }: React.PropsWithChildren<Props>) {
@@ -142,14 +142,7 @@ export default function Section({
         </Ui.Form.Outline>
         <div className="mt-4">
           {isOrigin ? (
-            <Ui.Components.Prompt.Container onClick={onDelete}>
-              <Ui.Components.Prompt.Header isDestructive>
-                <Info /> Delete
-              </Ui.Components.Prompt.Header>
-              <Ui.Components.Prompt.Body>
-                Permanently remove transaction
-              </Ui.Components.Prompt.Body>
-            </Ui.Components.Prompt.Container>
+            <Delete />
           ) : (
             <Ui.Components.Prompt.Container
               onClick={() => onManage(parent?.id)}
