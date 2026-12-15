@@ -49,9 +49,9 @@ export async function POST(request: Request) {
 
     const { synced, unsynced } = await synchronize(syncable, holdings, zone);
 
-    await db.write('settings', {
-      id: 'synced',
-      value: format(date(zone), DATE_ISO),
+    await db.write('connections', {
+      ...found,
+      updated: format(date(zone), DATE_ISO),
     });
 
     return NextResponse.json({
