@@ -84,23 +84,24 @@ export default function View() {
                 View demo <ArrowUpRight className={styles.arrow} />
               </Link>
             </Footer>
-            <p className={styles.links}>
-              <button
-                className={styles.link}
-                onClick={handleOnPrivacy}
-                type="button"
-              >
-                Privacy Policy
-              </button>
-              <Link
-                className={styles.link}
-                href="https://acrossthekyle.com"
-              >
-                About the developer
-              </Link>
-            </p>
           </Form>
         </Ui.Components.Card.Container>
+        <p className={styles.links}>
+          By logging in you agree to the <button
+            className={styles.link}
+            onClick={handleOnPrivacy}
+            type="button"
+          >
+            Privacy Policy
+          </button>.{' '}
+          Learn more{' '}
+          <Link
+            className={styles.link}
+            href="https://acrossthekyle.com"
+          >
+            about the developer
+          </Link>.
+        </p>
       </Inner>
     </Main>
   );
@@ -113,12 +114,13 @@ const styles = tw({
     underline-offset-4
   `,
   links: `
-    flex justify-center gap-6
+    mt-4
+    px-4
+    text-sm text-center
   `,
   link: `
-    text-current/82.5 text-center
-
-    sm:text-sm
+    text-current/82.5
+    underline underline-offset-4
   `,
   arrow: `
     size-4

@@ -14,7 +14,6 @@ export default function Branding() {
 const styles = tw({
   header: `
     flex items-center justify-center gap-2
-    mb-2
     font-semibold
   `,
   stone: `
