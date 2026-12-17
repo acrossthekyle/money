@@ -1,16 +1,9 @@
-'use client';
-
-import dynamic from 'next/dynamic';
-
 import { MONTHS_FULL } from '@/constants';
 import tw from '@/styles';
+import Ui from '@/ui';
 import { currency } from '@/utils';
 
 import type { Balances } from './types';
-
-const Plugin = dynamic(() => import('react-apexcharts'), {
-  ssr: false,
-});
 
 type Props = {
   balances: Balances[];
@@ -18,135 +11,39 @@ type Props = {
 
 export default function Chart({ balances }: Props) {
   const categories = balances.map(({ month }) => MONTHS_FULL[month]);
+  const data = balances.map((item) => item.end);
 
   return (
-    <div className={styles.container}>
-      <Plugin
-        options={{
-          chart: {
-            stacked: false,
-            animations: {
-              enabled: false,
-            },
-            toolbar: {
-              show: false,
-            },
-            dropShadow: {
-              enabled: false,
-            },
-            zoom: {
-              enabled: false,
-            },
-            height: '100%',
-            width: '100%',
-          },
-          legend: {
-            show: false,
-          },
-          dataLabels: {
-            enabled: false,
-          },
-          plotOptions: {
-            bar: {
-              horizontal: false,
-              columnWidth: '70%',
-              borderRadius: 3,
-              borderRadiusApplication: 'end',
-            },
-          },
-          colors: ['var(--foreground)'],
-          stroke: {
-            show: true,
-            width: 0.5,
-            colors: ['var(--background)'],
-          },
-          grid: {
-            show: false,
-            padding: {
-              top: 0,
-              bottom: -32,
-              right: -6,
-              left: 0,
-            },
-          },
-          xaxis: {
-            type: 'category',
-            categories,
-            crosshairs: {
-              show: false,
-            },
-            axisBorder: {
-              show: false,
-            },
-            axisTicks: {
-              show: false,
-            },
-            labels: {
-              show: true,
-              offsetY: -4,
-              style: {
-                colors: 'transparent',
-                fontSize: '1rem',
-                fontFamily: 'inherit',
-              },
-              formatter: (value: string) => value.split('')[0],
-            },
-          },
-          yaxis: {
-            show: false,
-          },
-          tooltip: {
-            arrow: false,
-            intersect: false,
-            shared: true,
-            custom: function({ series, dataPointIndex }) {
-              const title = `${MONTHS_FULL[balances[dataPointIndex].month]} ${balances[dataPointIndex].year}`;
-              const value = series[0][dataPointIndex];
-
-              return `
-                <div class="${styles.tooltip}">
-                  <p class="${styles.title}">${title}</p>
-                  <span class="${styles.amount}">
-                    <span class="${styles.prefix}">Est. Balance</span>
-                    <span class="${value > 0 ? styles.positive : styles.negative}">
-                      $${currency(value, true)}
-                    </span>
-                  </span>
-                </div>
-              `;
-            },
-          },
-        }}
+    <Ui.Components.Chart.Container>
+      <Ui.Components.Chart.Column
+        categories={categories}
         series={[
           {
             name: '',
-            data: balances.map((item) => item.end),
+            data,
           },
         ]}
-        type="bar"
-        height="100%"
+        renderTooltip={({ pointIndex, value }) => {
+          const title = `${MONTHS_FULL[balances[pointIndex].month]} ${balances[pointIndex].year}`;
+
+          return `
+            <div class="${styles.tooltip}">
+              <p class="${styles.title}">${title}</p>
+              <span class="${styles.amount}">
+                <span class="${styles.prefix}">Est. Balance</span>
+                <span class="${value > 0 ? styles.positive : styles.negative}">
+                  $${currency(value, true)}
+                </span>
+              </span>
+            </div>
+          `;
+        }}
       />
-    </div>
+    </Ui.Components.Chart.Container>
   );
-}
+};
 
 const styles = tw({
-  container: `
-    relative
-    h-32
-    w-full
-    select-none
-    touch-none
-    overflow-hidden
-
-    before:absolute
-    before:inset-0
-    before:bg-[linear-gradient(to_right,transparent_calc(50%-0.5px),var(--foreground)_calc(50%-0.5px),var(--foreground)_calc(50%+0.5px),transparent_calc(50%+0.5px)),linear-gradient(to_bottom,transparent_calc(50%-0.5px),var(--foreground)_calc(50%-0.5px),var(--foreground)_calc(50%+0.5px),transparent_calc(50%+0.5px))]
-    before:bg-[size:0.925rem_0.925rem]
-    before:bg-center
-    before:bg-round
-    before:opacity-[0.105]
-  `,
   tooltip: `
     flex flex-col gap-0.5
     p-2
