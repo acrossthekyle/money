@@ -20,7 +20,7 @@ export default function Section({
   isActive,
   onSubmit,
 }: React.PropsWithChildren<Props>) {
-  const { choice, handleOnChange, isBlocked } = useModel();
+  const { choice, handleOnChange, isBlocked } = useModel(isActive);
 
   if (!date || !isActive) {
     return null;

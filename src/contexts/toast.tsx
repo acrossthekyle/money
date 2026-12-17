@@ -57,7 +57,7 @@ export default function ToastProvider({ children }: PropsWithChildren) {
       setToasts([]);
 
       timerRef.current = null;
-    }, 5000);
+    }, 3000);
   }, []);
 
   return (

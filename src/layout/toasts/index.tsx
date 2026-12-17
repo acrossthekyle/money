@@ -79,14 +79,17 @@ const styles = tw({
   container: `
     group
     fixed inset-0
-    flex items-end
+    flex
     w-svw
     h-dvh
     bg-transparent
     pointer-events-none
-    p-4
+    p-4 pt-2
 
     backdrop:hidden
+
+    md:items-end
+    md:pt-4
   `,
   items: `
     relative
@@ -106,7 +109,7 @@ const styles = tw({
     rounded-xl
     pointer-events-auto
     translate-y-(--collapsed-y)
-    shadow-2xl/50
+    shadow-2xl/100
 
     motion-safe:transition-all
     motion-safe:duration-300
@@ -114,6 +117,8 @@ const styles = tw({
     dark:bg-neutral-900
 
     group-hover:translate-y-(--expanded-y)
+
+    md:shadow-2xl/50
   `,
   header: `
     font-medium
@@ -135,7 +140,10 @@ const styles = tw({
     pointer-events-none
   `,
   close: `
+    hidden
     absolute top-4 right-4
+
+    md:visible
   `,
   icon: `
     size-4.5
