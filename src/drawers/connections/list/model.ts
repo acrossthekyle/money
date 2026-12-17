@@ -1,6 +1,6 @@
 'use client';
 
-import { useSyncConnections, useStore } from '@/hooks';
+import { useConnectionsList, useStore } from '@/hooks';
 
 export function useModel() {
   const {
@@ -11,7 +11,7 @@ export function useModel() {
     onBackdrop,
     onCancel,
     onClose,
-  } = useSyncConnections();
+  } = useConnectionsList();
 
   const { connections } = useStore();
 

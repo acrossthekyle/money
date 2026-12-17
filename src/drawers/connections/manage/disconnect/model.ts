@@ -3,12 +3,12 @@
 import { startTransition, useActionState, useEffect } from 'react';
 
 import { erase } from '@/actions/connections/erase';
-import { useConfirm, useStore, useSyncManage } from '@/hooks';
+import { useConfirm, useStore, useConnectionsManage } from '@/hooks';
 
 export function useModel() {
   const { onConfirm } = useConfirm();
   const { connections } = useStore();
-  const { onClose } = useSyncManage();
+  const { onClose } = useConnectionsManage();
 
   const [response, action, isPending] = useActionState(erase, null);
 

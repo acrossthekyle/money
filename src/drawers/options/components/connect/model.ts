@@ -1,12 +1,12 @@
 'use client';
 
-import { useSyncConnections } from '@/hooks';
+import { useConnectionsList } from '@/hooks';
 
 export function useModel() {
-  const { onSyncConnections } = useSyncConnections();
+  const { onConnectionsList } = useConnectionsList();
 
   const handleOnClick = async () => {
-    onSyncConnections();
+    onConnectionsList();
   };
 
   return {

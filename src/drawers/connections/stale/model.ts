@@ -1,9 +1,9 @@
 'use client';
 
-import { useSyncConnections, useSyncStale } from '@/hooks';
+import { useConnectionsList, useConnectionsStale } from '@/hooks';
 
 export function useModel() {
-  const { onSyncConnections } = useSyncConnections();
+  const { onConnectionsList } = useConnectionsList();
 
   const {
     instance,
@@ -11,12 +11,12 @@ export function useModel() {
     isBase,
     isDecked,
     onClose,
-  } = useSyncStale();
+  } = useConnectionsStale();
 
   const handleOnConfirm = async () => {
     onClose();
 
-    onSyncConnections();
+    onConnectionsList();
   };
 
   return {

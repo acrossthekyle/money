@@ -4,7 +4,7 @@ import { useCallback, useContext } from 'react';
 
 import { DrawerContext } from '@/contexts/drawer';
 
-export function useSyncRefresh() {
+export function useConnectionsList() {
   const context = useContext(DrawerContext);
 
   if (context === null) {
@@ -12,14 +12,14 @@ export function useSyncRefresh() {
   }
 
   const instance = useCallback((node: HTMLDialogElement | null) => {
-    context.onRegister('sync-refresh', node);
+    context.onRegister('sync-connections', node);
   }, [context]);
 
   const handleOnOpen = () => {
-    context.onDrawer('sync-refresh');
+    context.onDrawer('sync-connections');
   };
 
-  const stackIndex = context.stack.indexOf('sync-refresh');
+  const stackIndex = context.stack.indexOf('sync-connections');
   const isActive = stackIndex !== -1;
   const isBase = stackIndex === 0;
   const isDecked = isActive && stackIndex < context.stack.length - 1;
@@ -30,6 +30,6 @@ export function useSyncRefresh() {
     isActive,
     isBase,
     isDecked,
-    onSyncRefresh: handleOnOpen,
+    onConnectionsList: handleOnOpen,
   };
 }

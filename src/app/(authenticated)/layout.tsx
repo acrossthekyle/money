@@ -1,19 +1,19 @@
 import { db } from '@/db';
 import {
   Budget,
+  ConnectionsAssign,
+  ConnectionsLink,
+  ConnectionsList,
+  ConnectionsManage,
+  ConnectionsRefresh,
+  ConnectionsStale,
+  ConnectionsType,
   Holding,
   Investment,
   Menu,
   OptionsAuthenticated,
   OptionsPublic,
   Policies,
-  SyncAssign,
-  SyncConnections,
-  SyncLink,
-  SyncManage,
-  SyncRefresh,
-  SyncStale,
-  SyncType,
   Transactions,
 } from '@/drawers';
 import { Main } from '@/layout';
@@ -52,13 +52,13 @@ export default async function Layout({ children }: React.PropsWithChildren) {
       <Transactions />
       {process.env.PLAID_ENABLED === 'true' && (
         <>
-          <SyncAssign />
-          <SyncConnections />
-          <SyncLink />
-          <SyncManage />
-          <SyncRefresh />
-          <SyncStale />
-          <SyncType />
+          <ConnectionsAssign />
+          <ConnectionsList />
+          <ConnectionsLink />
+          <ConnectionsManage />
+          <ConnectionsRefresh />
+          <ConnectionsStale />
+          <ConnectionsType />
           <Policies />
         </>
       )}

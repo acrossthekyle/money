@@ -3,7 +3,7 @@
 import { startTransition, useActionState, useEffect, useState } from 'react';
 
 import { put } from '@/actions/connections/put';
-import { useSyncType, useStore } from '@/hooks';
+import { useConnectionsAssign, useStore } from '@/hooks';
 
 export function useModel() {
   const {
@@ -12,21 +12,19 @@ export function useModel() {
     isBase,
     isDecked,
     onClose,
-  } = useSyncType();
+  } = useConnectionsAssign();
 
-  const { connections } = useStore();
+  const {
+    holdings,
+    connections,
+  } = useStore();
 
   const [response, action, isPending] = useActionState(put, null);
 
+  const connected = connections.selectConnected();
   const connection = connections.selectConnection();
 
-  const [selection, setSelection] = useState('');
-
-  useEffect(() => {
-    if (connection) {
-      setSelection(connection.type);
-    }
-  }, [connection]);
+  const [selections, setSelections] = useState(connection?.holdings || []);
 
   useEffect(() => {
     if (response) {
@@ -44,9 +42,7 @@ export function useModel() {
   const handleOnCancel = () => {
     onClose();
 
-    if (connection?.type === '') {
-      setSelection('');
-    }
+    setSelections([]);
   };
 
   const handleOnSave = () => {
@@ -58,28 +54,37 @@ export function useModel() {
       await action({
         data: {
           ...connection,
-          type: selection,
+          holdings: selections,
         },
         id: connection.id,
       });
     });
   };
 
-  const handleOnSelect = (type: string) => {
-    setSelection(type);
+  const handleOnSelect = (id: string) => {
+    setSelections((previous: string[]) => {
+      if (!previous.includes(id)) {
+        return [...previous, id];
+      }
+
+      return previous.filter((item: string) => item !== id);
+    });
   };
 
   return {
+    connected,
     connection,
     handleOnCancel,
     handleOnSave,
     handleOnSelect,
+    holdings: holdings.selectHoldings(),
     instance,
     isActive,
     isBase,
-    isBlocked: !selection,
+    isBlocked: selections.length === 0,
     isDecked,
     isPending,
-    selection,
+    onClose,
+    selections,
   };
 };

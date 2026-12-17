@@ -3,7 +3,7 @@
 import { startTransition, useActionState, useEffect, useState } from 'react';
 
 import { put } from '@/actions/connections/put';
-import { useSyncAssign, useStore } from '@/hooks';
+import { useConnectionsType, useStore } from '@/hooks';
 
 export function useModel() {
   const {
@@ -12,19 +12,21 @@ export function useModel() {
     isBase,
     isDecked,
     onClose,
-  } = useSyncAssign();
+  } = useConnectionsType();
 
-  const {
-    holdings,
-    connections,
-  } = useStore();
+  const { connections } = useStore();
 
   const [response, action, isPending] = useActionState(put, null);
 
-  const connected = connections.selectConnected();
   const connection = connections.selectConnection();
 
-  const [selections, setSelections] = useState(connection?.holdings || []);
+  const [selection, setSelection] = useState('');
+
+  useEffect(() => {
+    if (connection) {
+      setSelection(connection.type);
+    }
+  }, [connection]);
 
   useEffect(() => {
     if (response) {
@@ -42,7 +44,9 @@ export function useModel() {
   const handleOnCancel = () => {
     onClose();
 
-    setSelections([]);
+    if (connection?.type === '') {
+      setSelection('');
+    }
   };
 
   const handleOnSave = () => {
@@ -54,37 +58,28 @@ export function useModel() {
       await action({
         data: {
           ...connection,
-          holdings: selections,
+          type: selection,
         },
         id: connection.id,
       });
     });
   };
 
-  const handleOnSelect = (id: string) => {
-    setSelections((previous: string[]) => {
-      if (!previous.includes(id)) {
-        return [...previous, id];
-      }
-
-      return previous.filter((item: string) => item !== id);
-    });
+  const handleOnSelect = (type: string) => {
+    setSelection(type);
   };
 
   return {
-    connected,
     connection,
     handleOnCancel,
     handleOnSave,
     handleOnSelect,
-    holdings: holdings.selectHoldings(),
     instance,
     isActive,
     isBase,
-    isBlocked: selections.length === 0,
+    isBlocked: !selection,
     isDecked,
     isPending,
-    onClose,
-    selections,
+    selection,
   };
 };

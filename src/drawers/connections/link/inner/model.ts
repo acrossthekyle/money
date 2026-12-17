@@ -3,7 +3,7 @@
 import { startTransition, useActionState, useEffect, useState } from 'react';
 
 import { sync } from '@/actions/holdings/sync';
-import { useStore, useSyncLink, useToasts } from '@/hooks';
+import { useStore, useConnectionsLink, useToasts } from '@/hooks';
 import type { Syncable, SyncableSelection } from '@/types';
 
 export function useModel(unsynced: Syncable[]) {
@@ -12,7 +12,7 @@ export function useModel(unsynced: Syncable[]) {
   const [selections, setSelections] = useState<SyncableSelection[]>([]);
 
   const { forecasts, holdings } = useStore();
-  const { onClose } = useSyncLink();
+  const { onClose } = useConnectionsLink();
   const { onToast } = useToasts();
 
   const [response, action, isPending] = useActionState(sync, null);

@@ -3,7 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 
-import { useBudget, useStore, useSyncStale } from '@/hooks';
+import { useBudget, useStore, useConnectionsStale } from '@/hooks';
 
 const activeRefs = new Set<string>();
 
@@ -14,7 +14,7 @@ export function useModel() {
 
   const { isActive, onBudget } = useBudget();
   const { budgets, date, forecasts, holdings, investments } = useStore();
-  const { onSyncStale } = useSyncStale();
+  const { onConnectionsStale } = useConnectionsStale();
 
   const dateable = date.select();
   const days = forecasts.selectCalendar();
@@ -30,7 +30,7 @@ export function useModel() {
         investments.setIsSyncing(true);
         investments.sync();
 
-        onSyncStale();
+        onConnectionsStale();
       }, 1000);
 
       return () => clearTimeout(timer);

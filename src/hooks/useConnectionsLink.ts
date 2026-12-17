@@ -4,7 +4,7 @@ import { useCallback, useContext } from 'react';
 
 import { DrawerContext } from '@/contexts/drawer';
 
-export function useSyncAssign<T = unknown>() {
+export function useConnectionsLink<T = unknown>() {
   const context = useContext(DrawerContext);
 
   if (context === null) {
@@ -12,14 +12,14 @@ export function useSyncAssign<T = unknown>() {
   }
 
   const instance = useCallback((node: HTMLDialogElement | null) => {
-    context.onRegister('sync-assign', node);
+    context.onRegister('sync-link', node);
   }, [context]);
 
   const handleOnOpen = (data?: T) => {
-    context.onDrawer('sync-assign', data);
+    context.onDrawer('sync-link', data);
   };
 
-  const stackIndex = context.stack.indexOf('sync-assign');
+  const stackIndex = context.stack.indexOf('sync-link');
   const isActive = stackIndex !== -1;
   const isBase = stackIndex === 0;
   const isDecked = isActive && stackIndex < context.stack.length - 1;
@@ -31,6 +31,6 @@ export function useSyncAssign<T = unknown>() {
     isActive,
     isBase,
     isDecked,
-    onSyncAssign: handleOnOpen,
+    onConnectionsLink: handleOnOpen,
   };
 }

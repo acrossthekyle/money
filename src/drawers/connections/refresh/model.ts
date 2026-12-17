@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-import { useSyncLink, useStore, useSyncRefresh } from '@/hooks';
+import { useConnectionsLink, useStore, useConnectionsRefresh } from '@/hooks';
 import type { DrawerLinkData, Holding } from '@/types';
 
 export function useModel() {
@@ -12,7 +12,7 @@ export function useModel() {
   const [isSyncing, setIsSyncing] = useState(false);
   const [unsynced, setUnsynced] = useState([]);
 
-  const { onSyncLink } = useSyncLink<DrawerLinkData>();
+  const { onConnectionsLink } = useConnectionsLink<DrawerLinkData>();
   const { forecasts, holdings, connections } = useStore();
   const {
     instance,
@@ -20,7 +20,7 @@ export function useModel() {
     isBase,
     isDecked,
     onClose,
-  } = useSyncRefresh();
+  } = useConnectionsRefresh();
 
   const handleOnConfirm = async () => {
     if (errorCount > 1) {
@@ -44,7 +44,7 @@ export function useModel() {
     }
 
     if (isSynced === null) {
-      onSyncLink({
+      onConnectionsLink({
         unsynced,
       });
 

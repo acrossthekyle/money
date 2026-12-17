@@ -1,9 +1,9 @@
 'use client';
 
-import { useStore, useSyncAssign, useSyncManage, useSyncRefresh, useSyncType } from '@/hooks';
+import { useStore, useConnectionsAssign, useConnectionsManage, useConnectionsRefresh, useConnectionsType } from '@/hooks';
 
 export function useModel() {
-  const { onSyncAssign } = useSyncAssign();
+  const { onConnectionsAssign } = useConnectionsAssign();
   const {
     instance,
     isActive,
@@ -12,13 +12,13 @@ export function useModel() {
     onBackdrop,
     onCancel,
     onClose,
-  } = useSyncManage();
-  const { onSyncRefresh } = useSyncRefresh();
-  const { onSyncType } = useSyncType();
+  } = useConnectionsManage();
+  const { onConnectionsRefresh } = useConnectionsRefresh();
+  const { onConnectionsType } = useConnectionsType();
   const { connections } = useStore();
 
   const handleOnAssign = () => {
-    onSyncAssign();
+    onConnectionsAssign();
   };
 
   const handleOnDone = () => {
@@ -28,11 +28,11 @@ export function useModel() {
   };
 
   const handleOnType = () => {
-    onSyncType();
+    onConnectionsType();
   };
 
   const handleOnSync = () => {
-    onSyncRefresh();
+    onConnectionsRefresh();
   };
 
   return {

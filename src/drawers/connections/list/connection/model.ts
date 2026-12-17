@@ -1,16 +1,16 @@
 'use client';
 
-import { useSyncManage, useStore } from '@/hooks';
+import { useConnectionsManage, useStore } from '@/hooks';
 import type { Connection } from '@/types';
 
 export function useModel(connection: Connection) {
-  const { onSyncManage } = useSyncManage();
+  const { onConnectionsManage } = useConnectionsManage();
   const { connections } = useStore();
 
   const handleOnClick = () => {
     connections.setId(connection.id);
 
-    onSyncManage();
+    onConnectionsManage();
   };
 
   return {

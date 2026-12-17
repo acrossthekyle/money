@@ -1,6 +1,6 @@
 'use client';
 
-import { useSyncLink, useStore } from '@/hooks';
+import { useConnectionsLink, useStore } from '@/hooks';
 import type { DrawerLinkData, Holding } from '@/types';
 
 export function useModel() {
@@ -10,7 +10,7 @@ export function useModel() {
     isActive,
     isBase,
     isDecked,
-  } = useSyncLink<DrawerLinkData>();
+  } = useConnectionsLink<DrawerLinkData>();
 
   const { holdings, connections } = useStore();
 

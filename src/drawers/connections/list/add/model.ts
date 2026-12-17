@@ -3,15 +3,15 @@
 import { useCallback, useEffect, useState } from 'react';
 import { usePlaidLink } from 'react-plaid-link';
 
-import { useStore, useSyncConnections, useSyncManage, useToasts } from '@/hooks';
+import { useStore, useConnectionsList, useConnectionsManage, useToasts } from '@/hooks';
 
 export function useModel() {
   const [canConnect, setCanConnect] = useState(false);
   const [token, setToken] = useState<string | null>(null);
 
   const { connections } = useStore();
-  const { onReset } = useSyncConnections();
-  const { onSyncManage } = useSyncManage();
+  const { onReset } = useConnectionsList();
+  const { onConnectionsManage } = useConnectionsManage();
   const { onToast } = useToasts();
 
   const handleOnGenerate = useCallback(async (token: string | null) => {
@@ -35,7 +35,7 @@ export function useModel() {
     });
 
     setTimeout(() => {
-      onSyncManage();
+      onConnectionsManage();
     }, 300);
     // eslint-disable-next-line @eslint-react/exhaustive-deps
   }, [onToast, connections]);
