@@ -1,15 +1,31 @@
 export const CATEGORIES = [
   {
-    value: 'subscription',
-    name: 'Subscription',
-  },
-  {
     value: 'food',
     name: 'Food',
   },
   {
+    value: 'health',
+    name: 'Health',
+  },
+  {
     value: 'income',
     name: 'Income',
+  },
+  {
+    value: 'insurance',
+    name: 'Insurance',
+  },
+  {
+    value: 'payment',
+    name: 'Payment',
+  },
+  {
+    value: 'shopping',
+    name: 'Shopping',
+  },
+  {
+    value: 'subscription',
+    name: 'Subscription',
   },
   {
     value: 'transfer',
@@ -20,24 +36,8 @@ export const CATEGORIES = [
     name: 'Utility',
   },
   {
-    value: 'health',
-    name: 'Health',
-  },
-  {
-    value: 'insurance',
-    name: 'Insurance',
-  },
-  {
     value: 'taxes',
     name: 'Taxes',
-  },
-  {
-    value: 'payment',
-    name: 'Payment',
-  },
-  {
-    value: 'shopping',
-    name: 'Shopping',
   },
 ];
 
