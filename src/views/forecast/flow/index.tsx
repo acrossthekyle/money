@@ -1,18 +1,19 @@
 import { ArrowDownLeft, ArrowUpRight } from 'lucide-react';
 
 import tw, { cs } from '@/styles';
-import type { CalendarDay, Holding } from '@/types';
+import type { CalendarDay, Dateable, Holding } from '@/types';
 import Ui from '@/ui';
 import { currency } from '@/utils';
 
 import { getChange, getFlow } from './utils';
 
 type Props = {
+  date: Dateable;
   holding: Holding;
   months: Array<CalendarDay[]>;
 };
 
-export default function Flow({ holding, months }: Props) {
+export default function Flow({ date, holding, months }: Props) {
   if (holding.kind !== 'financial') {
     return null;
   }
@@ -27,7 +28,7 @@ export default function Flow({ holding, months }: Props) {
           Cash Flow
         </Ui.Components.Card.Title>
         <Ui.Components.Card.Subtitle>
-          Remaining income and expenses
+          {date.isThisMonth ? 'Remaining' : 'Upcoming'} income and expenses
         </Ui.Components.Card.Subtitle>
       </Ui.Components.Card.Header>
       <ul className={styles.items}>
@@ -84,7 +85,9 @@ const styles = tw({
     sm:text-base
   `,
   next: `
-    text-sm text-current/62.5
+    text-xs text-current/62.5
+
+    sm:text-sm
   `,
   arrow: `
     size-4.5

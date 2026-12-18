@@ -1,5 +1,4 @@
 import type { CalendarDay } from '@/types';
-import { currency } from '@/utils';
 import { getBudgetDisplayData } from '@/utils/budgets';
 
 type Balances = {
@@ -9,23 +8,29 @@ type Balances = {
 
 export function getChange(current: number, next: number) {
   if (current === 0) {
-    return next === 0 ? 0 : '+100';
+    if (next === 0) {
+      return 0;
+    }
+
+    return next > 0 ? 999 : -100;
   }
 
   const change = ((next - current) / Math.abs(current)) * 100;
-  const result = Number(change.toFixed(2));
+  const result = Math.round(change);
 
-  const amount = Number(currency(result, true));
-
-  if (amount > 0) {
-    return `+${amount}`;
+  if (result > 999) {
+    return `+999`;
   }
 
-  if (amount < 0) {
-    return `-${amount}`;
+  if (result > 0) {
+    return `+${result}`;
   }
 
-  return amount;
+  if (result < 0) {
+    return `-${Math.abs(result)}`;
+  }
+
+  return '+0';
 };
 
 export function getFlow(days: CalendarDay[]) {

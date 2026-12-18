@@ -30,7 +30,7 @@ export default function View() {
       <Calendar date={date} days={days} holding={holding} />
       <Upcoming date={date} days={days} holding={holding} />
       <Balances days={days} holding={holding} />
-      <Flow holding={holding} months={months} />
+      <Flow date={date} holding={holding} months={months} />
       <Projection holding={holding} months={months} />
     </div>
   );
