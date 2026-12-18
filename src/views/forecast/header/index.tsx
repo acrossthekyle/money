@@ -53,7 +53,7 @@ export default function Header({ days, holding }: Props) {
         </Ui.Components.Progress.Container>
       </Ui.Components.Card.Content>
       <Ui.Components.Button isOutline onClick={handleOnEdit}>
-        Edit {holding.type === 'property' ? 'Asset' : 'Account'}
+        Edit {holding.kind === 'property' ? 'Asset' : 'Account'}
       </Ui.Components.Button>
     </Ui.Components.Card.Container>
   );

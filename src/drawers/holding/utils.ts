@@ -8,7 +8,7 @@ export function getKindName(kind: string) {
   }
 
   if (kind === 'property') {
-    return 'Property/Asset';
+    return 'Property Asset';
   }
 
   return '';
