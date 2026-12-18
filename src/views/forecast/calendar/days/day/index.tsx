@@ -105,10 +105,9 @@ const styles = tw({
     dark:bg-neutral-700/62.5
   `,
   balance: `
-    hidden
-    text-tiny text-current/72.5
+    text-xtiny text-current/72.5
 
-    sm:block
+    sm:text-tiny
   `,
   negative: `
     text-red-400
