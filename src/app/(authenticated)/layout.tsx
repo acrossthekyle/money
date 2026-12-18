@@ -25,6 +25,7 @@ export default async function Layout({ children }: React.PropsWithChildren) {
   const { holdings } = await db.tables.holdings();
   const { investments } = await db.tables.investments();
   const { pinned, zone } = await db.tables.settings();
+  const { valuations } = await db.tables.valuations();
 
   return (
     <StoreProvider
@@ -34,6 +35,7 @@ export default async function Layout({ children }: React.PropsWithChildren) {
         holdings,
         investments,
         pinned,
+        valuations,
         zone,
       }}
     >

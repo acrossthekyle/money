@@ -8,6 +8,7 @@ export type Holding = {
   plaid: string;
   type: string;
   updated: string;
+  zillow?: string;
 };
 
 export type Budget = {
@@ -55,12 +56,25 @@ export type Investment = {
   payouts: InvestmentPayout[];
 };
 
+export type ValuationArchive = {
+  date: string;
+  amount: string;
+};
+
+export type Valuation = {
+  id: string;
+  parent: string;
+  current: string;
+  history: ValuationArchive[];
+  updated: string;
+};
+
 export type Generic = {
   id: string;
   value: string;
 };
 
-export type Record = Generic | Holding | Budget | Connection | Investment;
+export type Record = Generic | Holding | Budget | Connection | Investment | Valuation;
 
 export type CalendarTransaction = {
   budget: Budget;
@@ -135,6 +149,7 @@ export type StoreData = {
   holdings: Holding[];
   investments: Investment[];
   pinned: string;
+  valuations: Valuation[];
   zone: string;
 };
 
@@ -235,6 +250,18 @@ export type StoreConnectionsSlice = {
   };
 };
 
+export type StoreValuationsSlice = {
+  valuations: {
+    isSyncing: boolean;
+    items: Valuation[];
+    set: (valuations: Valuation[]) => void;
+    setIsSyncing: (bool: boolean) => void;
+    selectValuation: () => Valuation | undefined;
+    selectIsSyncing: () => boolean;
+    sync: () => void;
+  };
+};
+
 export type StoreRootSlice = {
   root: {
     isReady: boolean;
@@ -245,7 +272,7 @@ export type StoreRootSlice = {
   };
 };
 
-export type Store = StoreBudgetsSlice & StoreConnectionsSlice & StoreDateSlice & StoreForecastsSlice & StoreHoldingsSlice & StoreInvestmentsSlice & StoreMenuSlice & StoreRootSlice;
+export type Store = StoreBudgetsSlice & StoreConnectionsSlice & StoreDateSlice & StoreForecastsSlice & StoreHoldingsSlice & StoreInvestmentsSlice & StoreMenuSlice & StoreRootSlice & StoreValuationsSlice;
 
 export type Toast = {
   title: string;
@@ -361,6 +388,7 @@ export type HoldingPutActionInput = {
     limit: string;
     name: string;
     type: string;
+    zillow: string;
   };
   id: string | null;
 };

@@ -11,6 +11,7 @@ import Header from './header';
 import Investments from './investments';
 import Projection from './projection';
 import Upcoming from './upcoming';
+import Valuations from './valuations';
 
 import { useModel } from './model';
 
@@ -32,6 +33,7 @@ export default function View() {
       <Balances days={days} holding={holding} />
       <Flow date={date} holding={holding} months={months} />
       <Projection holding={holding} months={months} />
+      <Valuations holding={holding} />
     </div>
   );
 };

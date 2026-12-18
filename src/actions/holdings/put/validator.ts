@@ -24,4 +24,5 @@ export const validator = z.object({
     'rental',
     'land',
   ]),
+  zillow: z.string().nullable().optional(),
 });

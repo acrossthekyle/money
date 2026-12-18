@@ -6,3 +6,4 @@ export { createHoldingsSlice } from './holdings';
 export { createInvestmentsSlice } from './investments';
 export { createMenuSlice } from './menu';
 export { createRootSlice } from './root';
+export { createValuationsSlice } from './valuations';

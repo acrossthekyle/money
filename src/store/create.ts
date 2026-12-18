@@ -14,6 +14,7 @@ import {
   createInvestmentsSlice,
   createMenuSlice,
   createRootSlice,
+  createValuationsSlice,
 } from './slices';
 
 export function create(data: StoreData) {
@@ -27,6 +28,7 @@ export function create(data: StoreData) {
       ...createInvestmentsSlice(set, get, data.investments),
       ...createMenuSlice(set, get),
       ...createRootSlice(set, get),
+      ...createValuationsSlice(set, get, data.valuations)
     })),
   );
 };

@@ -27,6 +27,7 @@ export async function put(
     limit: input.data.limit,
     name: input.data.name,
     type: input.data.type,
+    zillow: input.data.zillow,
   });
 
   if (!validated.success) {
@@ -59,6 +60,7 @@ export async function put(
       interest: interestize(validated.data.interest === null ? '' : (validated.data.interest || '')),
       plaid: found?.plaid || '',
       updated: format(date(zone), DATE_ISO),
+      zillow: validated.data.zillow || '',
     },
   };
 

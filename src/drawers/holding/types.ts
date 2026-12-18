@@ -5,4 +5,5 @@ export type Data = {
   limit: string;
   name: string;
   type: string;
+  zillow: string;
 };

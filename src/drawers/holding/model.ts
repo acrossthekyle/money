@@ -15,6 +15,7 @@ const DEFAULT_DATA = {
   limit: '',
   name: '',
   type: '',
+  zillow: '',
 };
 
 export function useModel() {
@@ -50,6 +51,7 @@ export function useModel() {
     ['financial', 'property'].includes(data.kind) && 'balance',
     ['credit_card'].includes(data.type) && 'limit',
     (['checking', 'savings'].includes(data.type) || ['property'].includes(data.kind)) && 'interest',
+    (['property'].includes(data.kind) && ['residence', 'rental', 'land'].includes(data.type)) && 'zillow',
     'submit',
   ].filter(Boolean).filter((step): step is string => typeof step === 'string');
 

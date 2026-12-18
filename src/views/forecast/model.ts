@@ -13,7 +13,7 @@ export function useModel() {
   const searchParams = useSearchParams();
 
   const { isActive, onBudget } = useBudget();
-  const { budgets, date, forecasts, holdings, investments } = useStore();
+  const { budgets, date, forecasts, holdings, investments, valuations } = useStore();
   const { onConnectionsStale } = useConnectionsStale();
 
   const dateable = date.select();
@@ -30,6 +30,9 @@ export function useModel() {
         investments.setIsSyncing(true);
         investments.sync();
 
+        valuations.setIsSyncing(true);
+        valuations.sync();
+
         onConnectionsStale();
       }, 1000);
 
@@ -45,6 +48,7 @@ export function useModel() {
           activeRefs.delete(reference);
 
           budgets.setId(reference);
+
           onBudget();
         }, 500);
 

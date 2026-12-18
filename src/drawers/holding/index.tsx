@@ -14,6 +14,7 @@ import {
   Outline,
   Submit,
   Type,
+  Zillow,
 } from './steps';
 
 export default function Drawer() {
@@ -147,6 +148,18 @@ export default function Drawer() {
               step={step}
             />
           </Interest>
+          <Zillow
+            isActive={steps[step] === 'zillow'}
+            isEditing={isEditing}
+            onNext={handleOnNext}
+            value={data.zillow}
+          >
+            <Actions
+              isEditing={isEditing}
+              onCancel={handleOnCancel}
+              step={step}
+            />
+          </Zillow>
           <Submit
             data={data}
             isActive={steps[step] === 'submit'}

@@ -89,6 +89,18 @@ export default function Section({
               </Ui.Form.OutlineAction>
             </Ui.Form.OutlineItem>
           )}
+          {(['residence', 'rental', 'land'].includes(data.type) && ['property'].includes(data.kind)) && (
+            <Ui.Form.OutlineItem>
+              <Ui.Form.OutlineAction onClick={() => onEdit('zillow')}>
+                <Ui.Form.OutlineItemHeading>
+                  Zillow ID
+                </Ui.Form.OutlineItemHeading>
+                <Ui.Form.OutlineItemText>
+                  {data.zillow || 'Not set'}
+                </Ui.Form.OutlineItemText>
+              </Ui.Form.OutlineAction>
+            </Ui.Form.OutlineItem>
+          )}
         </Ui.Form.Outline>
         <div className="mt-4">
           <Delete />
