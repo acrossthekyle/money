@@ -52,7 +52,7 @@ export default function Day({ date, day }: Props) {
               )
             }
           >
-            ${currency(day.balance, true, day.balance > 99999)}
+            ${currency(day.balance, true, day.balance > 9999)}
           </span>
         </button>
       )}
@@ -105,7 +105,7 @@ const styles = tw({
     dark:bg-neutral-700/62.5
   `,
   balance: `
-    text-xtiny text-current/72.5
+    text-[9px] text-current/72.5
 
     sm:text-tiny
   `,
