@@ -15,12 +15,22 @@ export function getChange(current: number, next: number) {
   const change = ((next - current) / Math.abs(current)) * 100;
   const result = Number(change.toFixed(2));
 
-  return result > 0 ? `+${currency(result, true)}` : `-${currency(result, true)}`;
+  const amount = Number(currency(result, true));
+
+  if (amount > 0) {
+    return `+${amount}`;
+  }
+
+  if (amount < 0) {
+    return `-${amount}`;
+  }
+
+  return amount;
 };
 
 export function getFlow(days: CalendarDay[]) {
   const balances = days
-    .filter(({ dateable }) => dateable.isInMonth)
+    .filter(({ dateable }) => dateable.isInMonth && !dateable.isBeforeToday)
     .reduce<Balances>((accumulator, day: CalendarDay) => {
       day.budgets.map(budget => {
         const { amount, isNegative } = getBudgetDisplayData(

@@ -27,7 +27,7 @@ export default function Flow({ holding, months }: Props) {
           Cash Flow
         </Ui.Components.Card.Title>
         <Ui.Components.Card.Subtitle>
-          Income and expenses
+          Remaining income and expenses
         </Ui.Components.Card.Subtitle>
       </Ui.Components.Card.Header>
       <ul className={styles.items}>

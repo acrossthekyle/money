@@ -1,3 +1,4 @@
+import tw from '@/styles';
 import type { Investment, InvestmentPayout } from '@/types';
 import Ui from '@/ui';
 import { currency } from '@/utils';
@@ -24,9 +25,9 @@ export default function Symbol({ item, zone }: Props) {
           ${currency(annually, true)} annually
         </Ui.Components.List.Lid>
       </Ui.Components.List.Heading>
-      <ul className="flex flex-col gap-2 mt-4">
+      <ul className={styles.list}>
         {item.payouts.map((payout: InvestmentPayout) => (
-          <li className="flex items-center justify-between sm:text-sm" key={payout.date}>
+          <li className={styles.item} key={payout.date}>
             <Payout payout={payout} zone={zone} />
           </li>
         ))}
@@ -34,3 +35,15 @@ export default function Symbol({ item, zone }: Props) {
     </>
   );
 };
+
+const styles = tw({
+  list: `
+    flex flex-col gap-2
+    mt-4
+  `,
+  item: `
+    flex items-center justify-between
+
+    sm:text-sm
+  `,
+});

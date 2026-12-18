@@ -1,6 +1,7 @@
 import { parseISO } from 'date-fns';
 
 import { MONTHS } from '@/constants';
+import tw from '@/styles';
 import type { InvestmentPayout } from '@/types';
 import Ui from '@/ui';
 import { currency, dateable } from '@/utils';
@@ -15,11 +16,11 @@ export default function Payout({ payout, zone }: Props) {
 
   return (
     <>
-      <h5 className="flex flex-col gap-0.5">
-        <span className="font-medium truncate">
+      <h5 className={styles.heading}>
+        <span className={styles.title}>
           {MONTHS[Number(date.month) - 1]} {date.year}
         </span>
-        <span className="text-current/62.5 sm:text-sm">
+        <span className={styles.lid}>
           ${currency(payout.amount)} / Share
         </span>
       </h5>
@@ -31,3 +32,17 @@ export default function Payout({ payout, zone }: Props) {
     </>
   );
 };
+
+const styles = tw({
+  heading: `
+    flex flex-col gap-0.5
+  `,
+  title: `
+    font-medium truncate
+  `,
+  lid: `
+    text-current/62.5
+
+    sm:text-sm
+  `,
+});

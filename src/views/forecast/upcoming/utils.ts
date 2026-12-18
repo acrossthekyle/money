@@ -50,7 +50,7 @@ export function getTitleAndDescription(
     return {
       title: 'Transactions',
       cta: 'Add Transaction',
-      description: `${count} remaining`,
+      description: `${count} upcoming`,
       empty: `There are no remaining transactions in ${MONTHS_FULL[Number(date.month) - 1]}.`,
     };
   }
