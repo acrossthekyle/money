@@ -54,6 +54,7 @@ export type Investment = {
   current: string;
   yield: number | null;
   payouts: InvestmentPayout[];
+  updated: string;
 };
 
 export type ValuationArchive = {
@@ -212,18 +213,14 @@ export type StoreHoldingsSlice = {
 export type StoreInvestmentsSlice = {
   investments: {
     id: string;
-    isSyncing: boolean;
     items: Investment[];
     removeInvestment: () => Investment[];
     set: (investments: Investment[]) => void;
     setInvestment: (investment: Investment) => void;
     setId: (id: string) => void;
-    setIsSyncing: (bool: boolean) => void;
     selectInvestments: () => Investment[];
     selectInvestment: () => Investment | undefined;
     selectId: () => string;
-    selectIsSyncing: () => boolean;
-    sync: () => void;
   };
 };
 
@@ -252,13 +249,9 @@ export type StoreConnectionsSlice = {
 
 export type StoreValuationsSlice = {
   valuations: {
-    isSyncing: boolean;
     items: Valuation[];
     set: (valuations: Valuation[]) => void;
-    setIsSyncing: (bool: boolean) => void;
     selectValuation: () => Valuation | undefined;
-    selectIsSyncing: () => boolean;
-    sync: () => void;
   };
 };
 

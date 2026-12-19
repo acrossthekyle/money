@@ -4,7 +4,6 @@ import type { Holding, Investment } from '@/types';
 import Ui from '@/ui';
 
 import { useModel } from './model';
-import Sync from './sync';
 import Table from './table';
 
 type Props = {
@@ -47,7 +46,6 @@ export default function Investments({ holding, investments }: Props) {
           {investments.length} holding{investments.length > 1 ? 's' : ''}
         </Ui.Components.Card.Subtitle>
       </Ui.Components.Card.Header>
-      <Sync />
       <Table items={investments} onClick={handleOnEdit} />
       {investments.length < 15 && (
         <Ui.Components.Button isOutline onClick={handleOnAdd}>

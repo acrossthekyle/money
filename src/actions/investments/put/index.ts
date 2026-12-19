@@ -1,13 +1,16 @@
 'use server';
 
+import { format } from 'date-fns';
 import { v4 as uuidv4 } from 'uuid';
 
+import { DATE_ISO } from '@/constants';
 import { db } from '@/db';
 import type {
   Investment,
   InvestmentPutActionInput,
   InvestmentPutActionResponse,
 } from '@/types';
+import { date } from '@/utils';
 
 import { validator } from './validator';
 
@@ -30,6 +33,7 @@ export async function put(
   }
 
   const { investments } = await db.tables.investments();
+  const { zone } = await db.tables.settings();
 
   const found = investments.find((item: Investment) => item.id === input.id);
 
@@ -61,6 +65,7 @@ export async function put(
       id: input.id || uuidv4(),
       parent: input.parent,
       payouts: found?.payouts || [],
+      updated: format(date(zone), DATE_ISO),
     },
   };
 

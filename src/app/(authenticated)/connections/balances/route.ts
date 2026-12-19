@@ -1,10 +1,10 @@
-import { format } from 'date-fns';
+import { differenceInDays, format, parseISO } from 'date-fns';
 import { NextResponse } from 'next/server';
 import type { AccountBase } from 'plaid/legacy';
 
 import { DATE_ISO } from '@/constants';
 import { db } from '@/db';
-import type { Syncable } from '@/types';
+import type { Holding, Syncable } from '@/types';
 import { date } from '@/utils';
 
 import { client } from '../client';
@@ -14,9 +14,7 @@ import { synchronize } from './utils';
 export async function POST(request: Request) {
   try {
     if (process.env.PLAID_ENABLED === 'false') {
-      return NextResponse.json({}, {
-        status: 401,
-      });
+      return NextResponse.json({ synced: [], unsynced: [] });
     }
 
     const { connections } = await db.tables.connections();
@@ -28,9 +26,21 @@ export async function POST(request: Request) {
     const found = connections.find((item) => item.id === connection);
 
     if (!found || !found?.token) {
-      return NextResponse.json({}, {
+      return NextResponse.json({ synced: [], unsynced: [] }, {
         status: 401,
       });
+    }
+
+    const days = connection.updated
+      ? differenceInDays(date(zone), parseISO(connection.updated))
+      : 1;
+
+    if (days < 1) {
+      const matched = holdings.filter((holding: Holding) => {
+        return connection.holdings.includes(holding.id);
+      });
+
+      return NextResponse.json({ synced: matched, unsynced: [] });
     }
 
     const response = await client.accountsGet({

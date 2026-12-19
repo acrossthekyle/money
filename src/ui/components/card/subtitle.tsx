@@ -10,8 +10,7 @@ export default function Subtitle({ children }: React.PropsWithChildren) {
 
 const styles = tw({
   container: `
-    text-base text-current/62.5
-
-    sm:text-sm
+    text-sm text-current/62.5
+    pr-16
   `,
 });

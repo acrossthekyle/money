@@ -40,10 +40,5 @@ export function setters(set: Set, get: Get) {
         state.investments.id = id;
       });
     },
-    setIsSyncing: (bool: boolean) => {
-      set((state: Store) => {
-        state.investments.isSyncing = bool;
-      });
-    },
   };
 };

@@ -2,7 +2,6 @@
 
 import type { Valuation } from '@/types';
 
-import { actions } from './actions';
 import { getters } from './getters';
 import { setters } from './setters';
 import type { Get, Set } from './types';
@@ -14,10 +13,8 @@ export const createValuationsSlice = (
 ) => {
   return {
     valuations: {
-      isSyncing: false,
       items: initialValuations,
-      ...actions(set),
-      ...setters(set, get),
+      ...setters(set),
       ...getters(get),
     },
   };

@@ -1,9 +1,9 @@
 'use client';
 
 import type { Store } from '@/types';
-import { calculateMonth, calculateYear } from '@/utils/forecast';
 
 import type { Get, Set } from './types';
+import { calculateMonth, calculateYear } from './utils';
 
 export function setters(set: Set, get: Get) {
   return {

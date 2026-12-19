@@ -11,8 +11,5 @@ export function getters(get: Get) {
 
       return valuations.items.find((item: Valuation) => item.parent === holdings.selectId());
     },
-    selectIsSyncing: () => {
-      return get().valuations.isSyncing;
-    },
   };
 };

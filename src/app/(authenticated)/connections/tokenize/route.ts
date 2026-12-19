@@ -6,8 +6,8 @@ import { client } from '../client';
 export async function POST() {
   try {
     if (process.env.PLAID_ENABLED === 'false') {
-      return NextResponse.json({}, {
-        status: 401,
+      return NextResponse.json({
+        token: '',
       });
     }
 

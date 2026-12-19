@@ -2,12 +2,14 @@ import { db } from '@/db';
 import {
   Budget,
   ConnectionsAssign,
+  ConnectionsInvestments,
   ConnectionsLink,
   ConnectionsList,
   ConnectionsManage,
   ConnectionsRefresh,
   ConnectionsStale,
   ConnectionsType,
+  ConnectionsValuations,
   Holding,
   Investment,
   Menu,
@@ -61,6 +63,8 @@ export default async function Layout({ children }: React.PropsWithChildren) {
           <ConnectionsRefresh />
           <ConnectionsStale />
           <ConnectionsType />
+          <ConnectionsInvestments />
+          <ConnectionsValuations />
           <Policies />
         </>
       )}

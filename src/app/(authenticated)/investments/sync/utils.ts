@@ -4,13 +4,13 @@ import { DATE_ISO } from '@/constants';
 import type { InvestmentPayout } from '@/types';
 import { currency, date } from '@/utils';
 
-import type { AlphaVantageDividendEntry, Payout } from './types';
+import type { Dividend, Payout } from './types';
 
 export function calculateAnnualYield(
-  currentPrice: number,
-  dividends?: AlphaVantageDividendEntry[],
+  currentPrice?: number,
+  dividends?: Dividend[],
 ): number | null {
-  if (!dividends || dividends.length === 0 || currentPrice <= 0) {
+  if (!dividends || dividends.length === 0 || !currentPrice || currentPrice <= 0) {
     return null;
   }
 
@@ -18,7 +18,7 @@ export function calculateAnnualYield(
   oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
 
   const ttmTotal = dividends
-    .filter((entry) => new Date(entry.ex_dividend_date) >= oneYearAgo)
+    .filter((entry) => new Date(entry.date) >= oneYearAgo)
     .reduce((sum, entry) => sum + parseFloat(entry.amount || '0'), 0);
 
   if (ttmTotal <= 0) {
@@ -59,7 +59,7 @@ export function calculatePayouts(
   return sorted;
 };
 
-export function getFuturePayouts(dividends?: AlphaVantageDividendEntry[]) {
+export function getFuturePayouts(dividends?: Dividend[]) {
   if (!dividends || dividends.length === 0) {
     return [];
   }
@@ -69,16 +69,16 @@ export function getFuturePayouts(dividends?: AlphaVantageDividendEntry[]) {
   const months = [
     ...new Set(
       sliced.map(
-        (entry: AlphaVantageDividendEntry) => entry.ex_dividend_date.split('-')[1]
+        (entry: Dividend) => entry.date.split('-')[1]
       )
     )
   ];
 
   const amounts: string[] = [];
 
-  sliced.forEach((entry: AlphaVantageDividendEntry) => {
+  sliced.forEach((entry: Dividend) => {
     if (amounts.length < 4) {
-      const month = entry.ex_dividend_date.split('-')[1];
+      const month = entry.date.split('-')[1];
 
       if (months.includes(month)) {
         amounts.push(entry.amount);

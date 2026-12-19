@@ -1,12 +1,14 @@
 export { useBudget } from './useBudget';
 export { useConfirm } from './useConfirm';
 export { useConnectionsAssign } from './useConnectionsAssign';
+export { useConnectionsInvestments } from './useConnectionsInvestments';
 export { useConnectionsLink } from './useConnectionsLink';
 export { useConnectionsList } from './useConnectionsList';
 export { useConnectionsManage } from './useConnectionsManage';
 export { useConnectionsRefresh } from './useConnectionsRefresh';
 export { useConnectionsStale } from './useConnectionsStale';
 export { useConnectionsType } from './useConnectionsType';
+export { useConnectionsValuations } from './useConnectionsValuations';
 export { useHolding } from './useHolding';
 export { useInvestment } from './useInvestment';
 export { useMenu } from './useMenu';

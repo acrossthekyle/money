@@ -1,11 +1,13 @@
 export { default as Budget } from './budget';
 export { default as ConnectionsAssign} from './connections/assign';
+export { default as ConnectionsInvestments } from './connections/investments';
 export { default as ConnectionsLink } from './connections/link';
 export { default as ConnectionsList } from './connections/list';
 export { default as ConnectionsManage } from './connections/manage';
-export { default as ConnectionsStale } from './connections/stale';
 export { default as ConnectionsRefresh } from './connections/refresh';
+export { default as ConnectionsStale } from './connections/stale';
 export { default as ConnectionsType } from './connections/type';
+export { default as ConnectionsValuations } from './connections/valuations';
 export { default as Holding } from './holding';
 export { default as Investment } from './investment';
 export { default as Menu } from './menu';

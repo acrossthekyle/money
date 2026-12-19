@@ -13,7 +13,7 @@ export function useModel() {
   const searchParams = useSearchParams();
 
   const { isActive, onBudget } = useBudget();
-  const { budgets, date, forecasts, holdings, investments, valuations } = useStore();
+  const { budgets, date, forecasts, holdings, investments } = useStore();
   const { onConnectionsStale } = useConnectionsStale();
 
   const dateable = date.select();
@@ -26,12 +26,6 @@ export function useModel() {
     if (isSyncStale === 'true') {
       const timer = setTimeout(() => {
         sessionStorage.removeItem('isSyncStale');
-
-        investments.setIsSyncing(true);
-        investments.sync();
-
-        valuations.setIsSyncing(true);
-        valuations.sync();
 
         onConnectionsStale();
       }, 1000);

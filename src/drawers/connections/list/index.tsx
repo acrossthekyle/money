@@ -6,7 +6,9 @@ import Ui from '@/ui';
 
 import Add from './add';
 import Connection from './connection';
+import Investments from './investments';
 import { useModel } from './model';
+import Valuations from './valuations';
 
 export default function Drawer() {
   const {
@@ -38,6 +40,12 @@ export default function Drawer() {
                   <Connection connection={connection} />
                 </li>
               ))}
+              <li>
+                <Investments />
+              </li>
+              <li>
+                <Valuations />
+              </li>
               <li>
                 <Add />
               </li>

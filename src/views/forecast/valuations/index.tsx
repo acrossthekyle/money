@@ -1,6 +1,7 @@
 import type { Holding } from '@/types';
 import Ui from '@/ui';
 
+import Chart from './chart';
 import Table from './table';
 import { useModel } from './model';
 
@@ -32,6 +33,7 @@ export default function Valuations({ holding }: Props) {
           Historical estimates
         </Ui.Components.Card.Subtitle>
       </Ui.Components.Card.Header>
+      <Chart items={valuation.history} zone={zone} />
       <Ui.Components.Card.Content>
         <Table items={valuation.history} zone={zone} />
       </Ui.Components.Card.Content>

@@ -30,7 +30,7 @@ export default function Header({ days, holding }: Props) {
           {holding.name}
         </Ui.Components.Card.Title>
         <Ui.Components.Card.Subtitle>
-          Balance as of {today.dateable.display}
+          {holding.kind === 'property' ? 'Est. Value' : 'Balance'} as of {today.dateable.display}
         </Ui.Components.Card.Subtitle>
       </Ui.Components.Card.Header>
       <Menu onClick={handleOnMenu} />
@@ -62,7 +62,7 @@ export default function Header({ days, holding }: Props) {
 const styles = tw({
   balance: `
     mb-3
-    text-xl
+    text-lg
     leading-[1]
 
     sm:text-base
