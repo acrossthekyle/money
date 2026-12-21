@@ -16,9 +16,6 @@ export default function Chart({ data }: Props) {
         markers={Array.from({ length: 4 }, (_, index: number) => ({
           seriesIndex: 0,
           dataPointIndex: index,
-          size: 4,
-          fillColor: 'var(--background)',
-          strokeColor: 'var(--foreground)',
         }))}
         series={[
           {

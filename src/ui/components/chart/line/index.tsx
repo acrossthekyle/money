@@ -9,9 +9,6 @@ const Plugin = dynamic(() => import('react-apexcharts'), {
 type Marker = {
   seriesIndex: number;
   dataPointIndex: number;
-  size: number;
-  fillColor: string;
-  strokeColor: string;
 };
 
 type Props = {
@@ -21,6 +18,7 @@ type Props = {
     name: string;
     data: number[];
   }>;
+  shouldSqueeze?: boolean;
   renderTooltip: (index: number, value: number) => string;
 };
 
@@ -28,6 +26,7 @@ export default function Line({
   categories,
   markers = [],
   series,
+  shouldSqueeze,
   renderTooltip,
 }: Props) {
   return (
@@ -65,8 +64,8 @@ export default function Line({
           padding: {
             top: -14,
             bottom: -24,
-            right: -24,
-            left: -24,
+            right: shouldSqueeze ? 4 : -24,
+            left: shouldSqueeze ? 4 : -24,
           },
         },
         xaxis: {
@@ -92,7 +91,12 @@ export default function Line({
         },
         markers: {
           size: 0,
-          discrete: markers,
+          discrete: markers.map((marker: Marker) => ({
+            ...marker,
+            size: 4,
+            fillColor: 'var(--background)',
+            strokeColor: 'var(--foreground)',
+          })),
           strokeWidth: 3,
           hover: {
             size: 4,

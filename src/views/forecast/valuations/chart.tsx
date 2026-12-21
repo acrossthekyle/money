@@ -19,12 +19,23 @@ export default function Chart({ items, zone }: Props) {
     <Ui.Components.Chart.Container>
       <Ui.Components.Chart.Line
         categories={categories}
+        markers={[
+          {
+            seriesIndex: 0,
+            dataPointIndex: 0,
+          },
+          {
+            seriesIndex: 0,
+            dataPointIndex: items.length - 1,
+          },
+        ]}
         series={[
           {
             name: '',
             data,
           },
         ]}
+        shouldSqueeze
         renderTooltip={(index: number, value: number) => {
           const date = dateable(zone, { date: parseISO(categories[index]) });
 

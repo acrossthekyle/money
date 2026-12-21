@@ -5,7 +5,9 @@ import type { CalendarDay, Dateable, Holding } from '@/types';
 import Ui from '@/ui';
 import { currency } from '@/utils';
 
-import { getChange, getFlow } from './utils';
+import { getChange } from '../utils';
+
+import { getFlow } from './utils';
 
 type Props = {
   date: Dateable;
