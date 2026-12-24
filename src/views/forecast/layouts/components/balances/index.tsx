@@ -15,6 +15,10 @@ export default function Balances({ days }: Props) {
       dateable,
     }));
 
+  if (balances.length === 0) {
+    return null
+  }
+
   const start = balances[0];
   const lowest = balances.reduce((lowest, current) =>
     current.balance < lowest.balance ? current : lowest

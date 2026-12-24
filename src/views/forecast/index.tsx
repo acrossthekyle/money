@@ -1,6 +1,7 @@
 'use client';
 
 import tw from '@/styles';
+import Ui from '@/ui';
 
 import {
   Financial,
@@ -23,6 +24,18 @@ export default function View() {
 
   if (date === null || !holding) {
     return null;
+  }
+
+  if (date.isBeforeToday) {
+    return (
+      <div className={styles.container}>
+        <Ui.Components.Card.Container>
+          <p className={styles.no}>
+            We don't allow time traveling into the past.
+          </p>
+        </Ui.Components.Card.Container>
+      </div>
+    );
   }
 
   return (
@@ -60,5 +73,10 @@ const styles = tw({
     p-4
 
     xs:px-0
+  `,
+  no: `
+    text-center
+
+    sm:text-sm
   `,
 });
