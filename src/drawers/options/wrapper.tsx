@@ -3,7 +3,7 @@
 import tw from '@/styles';
 import Ui from '@/ui';
 
-import { Pin, Theme } from './components';
+import { Edit, Pin } from './components';
 
 import { useModel } from './model';
 
@@ -32,10 +32,10 @@ export default function Wrapper({ children }: React.PropsWithChildren) {
           <Ui.Drawer.Body>
             <ul className={styles.list}>
               <li>
-                <Theme />
+                <Pin />
               </li>
               <li>
-                <Pin />
+                <Edit />
               </li>
             </ul>
           </Ui.Drawer.Body>

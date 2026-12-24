@@ -2,21 +2,24 @@
 
 import tw from '@/styles';
 
-import Balances from './balances';
-import Calendar from './calendar';
-import Dividends from './dividends';
-import Flow from './flow';
-import Growth from './growth';
-import Header from './header';
-import Investments from './investments';
-import Projection from './projection';
-import Upcoming from './upcoming';
-import Valuations from './valuations';
+import {
+  Financial,
+  Investment,
+  Property,
+} from './layouts';
 
 import { useModel } from './model';
 
 export default function View() {
-  const { date, days, holding, investments, months } = useModel();
+  const {
+    date,
+    days,
+    holding,
+    investments,
+    months,
+    valuation,
+    zone,
+  } = useModel();
 
   if (date === null || !holding) {
     return null;
@@ -24,16 +27,29 @@ export default function View() {
 
   return (
     <div className={styles.container}>
-      <Header days={days} holding={holding} />
-      <Investments holding={holding} investments={investments} />
-      <Growth holding={holding} investments={investments} months={months} />
-      <Dividends holding={holding} investments={investments} />
-      <Calendar date={date} days={days} holding={holding} />
-      <Upcoming date={date} days={days} holding={holding} />
-      <Balances days={days} holding={holding} />
-      <Flow date={date} holding={holding} months={months} />
-      <Projection holding={holding} months={months} />
-      <Valuations holding={holding} />
+      {holding.kind === 'financial' && (
+        <Financial
+          date={date}
+          days={days}
+          holding={holding}
+          months={months}
+        />
+      )}
+      {holding.kind === 'investment' && (
+        <Investment
+          days={days}
+          holding={holding}
+          investments={investments}
+          months={months}
+        />
+      )}
+      {holding.kind === 'property' && (
+        <Property
+          holding={holding}
+          valuation={valuation}
+          zone={zone}
+        />
+      )}
     </div>
   );
 };

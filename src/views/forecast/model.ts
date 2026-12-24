@@ -3,7 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 
-import { useBudget, useStore, useConnectionsStale } from '@/hooks';
+import { useBudget, useConnectionsStale, useStore } from '@/hooks';
 
 const activeRefs = new Set<string>();
 
@@ -12,13 +12,23 @@ export function useModel() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const { isActive, onBudget } = useBudget();
-  const { budgets, date, forecasts, holdings, investments } = useStore();
-  const { onConnectionsStale } = useConnectionsStale();
+  const {
+    isActive,
+    onBudget,
+  } = useBudget();
 
-  const dateable = date.select();
-  const days = forecasts.selectCalendar();
-  const months = forecasts.selectYear();
+  const {
+    onConnectionsStale,
+  } = useConnectionsStale();
+
+  const {
+    budgets,
+    date,
+    forecasts,
+    holdings,
+    investments,
+    valuations,
+  } = useStore();
 
   useEffect(() => {
     const isSyncStale = sessionStorage.getItem('isSyncStale');
@@ -53,10 +63,12 @@ export function useModel() {
   }, []);
 
   return {
-    date: dateable,
-    days,
+    date: date.select(),
+    days: forecasts.selectCalendar(),
     holding: holdings.selectHolding(),
     investments: investments.selectInvestments(),
-    months,
+    months: forecasts.selectYear(),
+    valuation: valuations.selectValuation(),
+    zone: date.selectZone(),
   };
 };

@@ -6,6 +6,7 @@ import {
   getDate,
   parseISO,
   isBefore,
+  isFirstDayOfMonth,
   isThisMonth,
   isToday,
 } from 'date-fns';
@@ -69,6 +70,7 @@ export function dateable(
     display: format(construct, DATE_DISPLAY_ABBREVIATED),
     isBeforeToday: isNow ? false : isBefore(construct, today),
     iso: `${year}-${month}-${pad(day)}`,
+    isFirstOfMonth: isFirstDayOfMonth(construct),
     isInMonth: false,
     isThisMonth: isThisMonth(construct),
     isToday: isNow,
@@ -76,6 +78,7 @@ export function dateable(
     today: {
       date: today,
       day: pad(getDate(today)),
+      display: format(today, DATE_DISPLAY_ABBREVIATED),
       iso: format(today, DATE_ISO),
       month: pad(getMonth(today) + 1),
       year: pad(getYear(today)),

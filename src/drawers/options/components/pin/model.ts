@@ -32,7 +32,6 @@ export function useModel() {
 
   return {
     handleOnChange,
-    holding,
     isActive: pinned === holding?.id,
   };
 }

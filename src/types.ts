@@ -117,6 +117,7 @@ export type Dateable = {
   display: string;
   isBeforeToday: boolean;
   iso: string;
+  isFirstOfMonth: boolean;
   isInMonth: boolean;
   isThisMonth: boolean;
   isToday: boolean;
@@ -124,6 +125,7 @@ export type Dateable = {
   today: {
     date: Date;
     day: string;
+    display: string;
     month: string;
     iso: string;
     year: string;

@@ -5,11 +5,11 @@ import Ui from '@/ui';
 import { useModel } from './model';
 
 export default function Pin() {
-  const { handleOnChange, holding, isActive } = useModel();
+  const { handleOnChange, isActive } = useModel();
 
   return (
     <Ui.Components.Switch isActive={isActive} onChange={handleOnChange}>
-      Set as default {holding?.type === 'property' ? 'asset' : 'account'}
+      Set as default
     </Ui.Components.Switch>
   );
 };
