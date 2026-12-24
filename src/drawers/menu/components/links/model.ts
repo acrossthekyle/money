@@ -3,7 +3,7 @@
 import { useMenu, useStore } from '@/hooks';
 
 export function useModel() {
-  const { onReset } = useMenu();
+  const { onClose } = useMenu();
   const { holdings } = useStore();
 
   const current = holdings.selectId();
@@ -11,7 +11,7 @@ export function useModel() {
   const pinned = holdings.selectPinned();
 
   const handleOnClick = () => {
-    onReset();
+    onClose();
   };
 
   return {
