@@ -19,7 +19,7 @@ const styles = tw({
     scroll-smooth
     font-geist
     rounded-2xl
-    border border-current/7.5
+    border-current/7.5
 
     dark:border-current/14.5
 
@@ -28,6 +28,7 @@ const styles = tw({
 
     md:max-w-4xl
     md:my-4
+    md:border
     xl:max-w-7xl
   `,
 });
