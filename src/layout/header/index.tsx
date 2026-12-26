@@ -38,6 +38,7 @@ const styles = tw({
     px-4
 
     xs:max-w-104
+    md:max-w-none
   `,
   inner: `
     relative

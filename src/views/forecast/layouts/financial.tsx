@@ -1,7 +1,7 @@
 import { format, parseISO } from 'date-fns';
 
 import { DATE_DISPLAY_ABBREVIATED } from '@/constants';
-import tw from '@/styles';
+import tw, { cs } from '@/styles';
 import type { CalendarDay, Dateable, Holding } from '@/types';
 import Ui from '@/ui';
 
@@ -29,87 +29,100 @@ export default function Financial({
 }: Props) {
   return (
     <div className={styles.container}>
-      <Ui.Components.Card.Container>
-        <Ui.Components.Card.Header level={2}>
-          <Ui.Components.Card.Title>
-            Balance
-          </Ui.Components.Card.Title>
-          <Ui.Components.Card.Subtitle>
-            Last updated on {format(parseISO(holding.updated), DATE_DISPLAY_ABBREVIATED)}
-          </Ui.Components.Card.Subtitle>
-        </Ui.Components.Card.Header>
-        <Ui.Components.Card.Content>
-          <Balance holding={holding} />
-        </Ui.Components.Card.Content>
-      </Ui.Components.Card.Container>
+      <div className={cs(styles.column, 'md:order-1 xl:order-0')}>
+        <Ui.Components.Card.Container>
+          <Ui.Components.Card.Header level={2}>
+            <Ui.Components.Card.Title>
+              Balance
+            </Ui.Components.Card.Title>
+            <Ui.Components.Card.Subtitle>
+              Last updated on {format(parseISO(holding.updated), DATE_DISPLAY_ABBREVIATED)}
+            </Ui.Components.Card.Subtitle>
+          </Ui.Components.Card.Header>
+          <Ui.Components.Card.Content>
+            <Balance holding={holding} />
+          </Ui.Components.Card.Content>
+        </Ui.Components.Card.Container>
 
-      <Ui.Components.Card.Container>
-        <Ui.Components.Card.Header>
-          <Ui.Components.Card.Title>
-            Monthly Forecast
-          </Ui.Components.Card.Title>
-          <Ui.Components.Card.Subtitle>
-            Balance projection
-          </Ui.Components.Card.Subtitle>
-        </Ui.Components.Card.Header>
-        <Ui.Components.Card.Content>
-          <Calendar date={date} days={days} />
-        </Ui.Components.Card.Content>
-      </Ui.Components.Card.Container>
+        <Ui.Components.Card.Container>
+          <Ui.Components.Card.Header>
+            <Ui.Components.Card.Title>
+              Monthly Forecast
+            </Ui.Components.Card.Title>
+            <Ui.Components.Card.Subtitle>
+              Balance projection
+            </Ui.Components.Card.Subtitle>
+          </Ui.Components.Card.Header>
+          <Ui.Components.Card.Content>
+            <Calendar date={date} days={days} />
+          </Ui.Components.Card.Content>
+        </Ui.Components.Card.Container>
 
-      <Ui.Components.Card.Container>
-        <Ui.Components.Card.Header>
-          <Ui.Components.Card.Title>
-            Transactions
-          </Ui.Components.Card.Title>
-          <Ui.Components.Card.Subtitle>
-            Scheduled and upcoming
-          </Ui.Components.Card.Subtitle>
-        </Ui.Components.Card.Header>
-        <Upcoming cta="Add Transaction" days={days} />
-      </Ui.Components.Card.Container>
+        <Ui.Components.Card.Container>
+          <Ui.Components.Card.Header>
+            <Ui.Components.Card.Title>
+              Cash Flow
+            </Ui.Components.Card.Title>
+            <Ui.Components.Card.Subtitle>
+              Income and expenses
+            </Ui.Components.Card.Subtitle>
+          </Ui.Components.Card.Header>
+          <Flow months={months} />
+        </Ui.Components.Card.Container>
+      </div>
 
-      <Ui.Components.Card.Container>
-        <Ui.Components.Card.Header>
-          <Ui.Components.Card.Title>
-            Balance Range
-          </Ui.Components.Card.Title>
-          <Ui.Components.Card.Subtitle>
-            Lowest to highest
-          </Ui.Components.Card.Subtitle>
-        </Ui.Components.Card.Header>
-        <Balances days={days} />
-      </Ui.Components.Card.Container>
+      <div className={cs(styles.column, 'md:order-2 xl:order-1')}>
+        <Ui.Components.Card.Container>
+          <Ui.Components.Card.Header>
+            <Ui.Components.Card.Title>
+              Transactions
+            </Ui.Components.Card.Title>
+            <Ui.Components.Card.Subtitle>
+              Scheduled and upcoming
+            </Ui.Components.Card.Subtitle>
+          </Ui.Components.Card.Header>
+          <Upcoming cta="Add Transaction" days={days} />
+        </Ui.Components.Card.Container>
+      </div>
 
-      <Ui.Components.Card.Container>
-        <Ui.Components.Card.Header>
-          <Ui.Components.Card.Title>
-            Cash Flow
-          </Ui.Components.Card.Title>
-          <Ui.Components.Card.Subtitle>
-            Income and expenses
-          </Ui.Components.Card.Subtitle>
-        </Ui.Components.Card.Header>
-        <Flow months={months} />
-      </Ui.Components.Card.Container>
+      <div className={cs(styles.column, 'md:order-0 xl:order-2')}>
+        <Ui.Components.Card.Container>
+          <Ui.Components.Card.Header>
+            <Ui.Components.Card.Title>
+              Balance Range
+            </Ui.Components.Card.Title>
+            <Ui.Components.Card.Subtitle>
+              Lowest to highest
+            </Ui.Components.Card.Subtitle>
+          </Ui.Components.Card.Header>
+          <Balances days={days} />
+        </Ui.Components.Card.Container>
 
-      <Ui.Components.Card.Container>
-        <Ui.Components.Card.Header>
-          <Ui.Components.Card.Title>
-            Annual Projection
-          </Ui.Components.Card.Title>
-          <Ui.Components.Card.Subtitle>
-            Next 12 months
-          </Ui.Components.Card.Subtitle>
-        </Ui.Components.Card.Header>
-        <Projection months={months} />
-      </Ui.Components.Card.Container>
+        <Ui.Components.Card.Container>
+          <Ui.Components.Card.Header>
+            <Ui.Components.Card.Title>
+              Annual Projection
+            </Ui.Components.Card.Title>
+            <Ui.Components.Card.Subtitle>
+              Next 12 months
+            </Ui.Components.Card.Subtitle>
+          </Ui.Components.Card.Header>
+          <Projection months={months} />
+        </Ui.Components.Card.Container>
+      </div>
     </div>
   );
 };
 
 const styles = tw({
   container: `
+    flex flex-col gap-4
+
+    md:grid
+    md:grid-cols-2
+    xl:grid-cols-3
+  `,
+  column: `
     flex flex-col gap-4
   `,
 });

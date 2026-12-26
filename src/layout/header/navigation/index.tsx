@@ -24,7 +24,7 @@ export default function Navigation({ date }: Props) {
     <nav aria-label="supplementary navigation" className={styles.container}>
       <button
         className={styles.navigate}
-        disabled={date.isThisMonth}
+        disabled={date.isTodayOrLater}
         onClick={handleOnPrevious}
         title="Previous month"
         type="button"
@@ -90,6 +90,9 @@ const styles = tw({
     relative
     grid grid-cols-7 gap-2
     mb-2
+
+    md:max-w-84
+    md:mx-auto
   `,
   navigate: `
     col-span-1

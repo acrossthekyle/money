@@ -15,5 +15,6 @@ const styles = tw({
 
     xs:max-w-104
     xs:px-4
+    md:max-w-none
   `,
 });

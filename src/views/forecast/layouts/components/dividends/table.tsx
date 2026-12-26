@@ -12,15 +12,19 @@ type Props = {
 
 export default function Table({ items, zone }: Props) {
   return (
-    <Ui.Components.List.Container>
+    <>
       {items
         .filter((item: Investment) => item.payouts.length > 0)
         .map((item: Investment) => (
-          <Ui.Components.List.Item key={item.id}>
-            <Symbol item={item} zone={zone} />
-          </Ui.Components.List.Item>
+          <Ui.Components.List.Provider key={item.id}>
+            <Ui.Components.List.Container>
+              <Ui.Components.List.Item>
+                <Symbol item={item} zone={zone} />
+              </Ui.Components.List.Item>
+            </Ui.Components.List.Container>
+          </Ui.Components.List.Provider>
         ))
       }
-    </Ui.Components.List.Container>
+    </>
   );
 };

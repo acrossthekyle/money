@@ -1,6 +1,6 @@
 import { parseISO } from 'date-fns';
 
-import tw from '@/styles';
+import tw, { cs } from '@/styles';
 import type { Holding, Valuation } from '@/types';
 import Ui from '@/ui';
 import { dateable } from '@/utils';
@@ -25,37 +25,48 @@ export default function Property({ holding, valuation, zone }: Props) {
 
   return (
     <div className={styles.container}>
-      <Ui.Components.Card.Container>
-        <Ui.Components.Card.Header level={2}>
-          <Ui.Components.Card.Title>
-            Estimated Worth
-          </Ui.Components.Card.Title>
-          <Ui.Components.Card.Subtitle>
-            As of {date.display}
-          </Ui.Components.Card.Subtitle>
-        </Ui.Components.Card.Header>
-        <Ui.Components.Card.Content>
-          <Balance holding={holding} />
-        </Ui.Components.Card.Content>
-      </Ui.Components.Card.Container>
+      <div className={cs(styles.column, 'order-0')}>
+        <Ui.Components.Card.Container>
+          <Ui.Components.Card.Header level={2}>
+            <Ui.Components.Card.Title>
+              Estimated Worth
+            </Ui.Components.Card.Title>
+            <Ui.Components.Card.Subtitle>
+              As of {date.display}
+            </Ui.Components.Card.Subtitle>
+          </Ui.Components.Card.Header>
+          <Ui.Components.Card.Content>
+            <Balance holding={holding} />
+          </Ui.Components.Card.Content>
+        </Ui.Components.Card.Container>
+      </div>
 
-      <Ui.Components.Card.Container>
-        <Ui.Components.Card.Header>
-          <Ui.Components.Card.Title>
-            Valuation
-          </Ui.Components.Card.Title>
-          <Ui.Components.Card.Subtitle>
-            Historical estimates
-          </Ui.Components.Card.Subtitle>
-        </Ui.Components.Card.Header>
-        <Valuations valuation={valuation} zone={zone} />
-      </Ui.Components.Card.Container>
+      <div className={cs(styles.column, 'order-1')}>
+        <Ui.Components.Card.Container>
+          <Ui.Components.Card.Header>
+            <Ui.Components.Card.Title>
+              Valuation
+            </Ui.Components.Card.Title>
+            <Ui.Components.Card.Subtitle>
+              Historical estimates
+            </Ui.Components.Card.Subtitle>
+          </Ui.Components.Card.Header>
+          <Valuations valuation={valuation} zone={zone} />
+        </Ui.Components.Card.Container>
+      </div>
     </div>
   );
 };
 
 const styles = tw({
   container: `
+    flex flex-col gap-4
+
+    md:grid
+    md:grid-cols-2
+    xl:grid-cols-3
+  `,
+  column: `
     flex flex-col gap-4
   `,
 });

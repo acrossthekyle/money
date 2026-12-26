@@ -58,33 +58,36 @@ export function dateable(
     ? parseISO(`${options?.iso?.year}-${options?.iso?.month}-${options?.iso?.day}`)
     : options?.date || today;
 
-  const year = pad(getYear(construct));
-  const month = pad(getMonth(construct) + 1);
+  const year = getYear(construct);
+  const month = getMonth(construct) + 1;
   const day = getDate(construct);
 
   const isNow = isToday(construct);
+  const nowMonth = getMonth(today) + 1;
+  const nowYear = getYear(today);
 
   return {
     date: construct,
     day: String(day),
     display: format(construct, DATE_DISPLAY_ABBREVIATED),
     isBeforeToday: isNow ? false : isBefore(construct, today),
-    iso: `${year}-${month}-${pad(day)}`,
+    iso: `${pad(year)}-${pad(month)}-${pad(day)}`,
     isFirstOfMonth: isFirstDayOfMonth(construct),
     isInMonth: false,
     isThisMonth: isThisMonth(construct),
     isToday: isNow,
-    month,
+    isTodayOrLater: nowYear >= year ? nowMonth >= month : false,
+    month: pad(month),
     today: {
       date: today,
       day: pad(getDate(today)),
       display: format(today, DATE_DISPLAY_ABBREVIATED),
       iso: format(today, DATE_ISO),
-      month: pad(getMonth(today) + 1),
-      year: pad(getYear(today)),
+      month: pad(nowMonth),
+      year: pad(nowYear),
     },
     weekdayFull: format(construct, 'iiii'),
-    year,
+    year: pad(year),
     zone,
   };
 };

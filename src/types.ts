@@ -121,6 +121,7 @@ export type Dateable = {
   isInMonth: boolean;
   isThisMonth: boolean;
   isToday: boolean;
+  isTodayOrLater: boolean;
   month: string;
   today: {
     date: Date;

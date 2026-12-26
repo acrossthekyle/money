@@ -1,8 +1,28 @@
-import tw from '@/styles';
+'use client';
+
+import { useContext } from 'react';
+
+import tw, { cs } from '@/styles';
+
+import { Context } from './context';
 
 export default function Container({ children }: React.PropsWithChildren) {
+  const context = useContext(Context);
+
+  if (context === null) {
+    throw new Error('list context not ready');
+  }
+
   return (
-    <ul className={styles.container}>
+    <ul
+      className={
+        cs(
+          styles.container,
+          context.isExpandable && styles.expandable,
+          context.isExpanded && styles.expanded,
+        )
+      }
+    >
       {children}
     </ul>
   );
@@ -21,5 +41,14 @@ const styles = tw({
     sm:text-sm
 
     dark:bg-neutral-800/62.5
+  `,
+  expandable: `
+    max-h-68
+    overflow-hidden
+
+    sm:max-h-60
+  `,
+  expanded: `
+    !max-h-none
   `,
 });
