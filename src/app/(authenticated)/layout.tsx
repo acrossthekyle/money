@@ -12,10 +12,10 @@ import {
   ConnectionsValuations,
   Holding,
   Investment,
-  Menu,
   OptionsAuthenticated,
   OptionsPublic,
   Policies,
+  Portfolio,
   Transactions,
 } from '@/drawers';
 import { Header, Main } from '@/layout';
@@ -45,7 +45,7 @@ export default async function Layout({ children }: React.PropsWithChildren) {
       <Main>
         {children}
       </Main>
-      <Menu />
+      <Portfolio />
       {process.env.PLAID_ENABLED === 'true' ? (
         <OptionsAuthenticated />
       ) : (

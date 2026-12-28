@@ -52,10 +52,8 @@ const styles = tw({
     backdrop:hidden
   `,
   base: `
-    bg-(--background)
-
-    sm:bg-(--background)/32.5
-    sm:backdrop-blur-sm
+    bg-(--background)/32.5
+    backdrop-blur-sm
   `,
   stacked: `
     bg-transparent

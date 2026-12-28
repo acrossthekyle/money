@@ -1,6 +1,6 @@
 'use client';
 
-import { useMenu } from '@/hooks';
+import { usePortfolio } from '@/hooks';
 
 export function useModel() {
   const {
@@ -11,7 +11,7 @@ export function useModel() {
     onBackdrop,
     onCancel,
     onClose,
-  } = useMenu();
+  } = usePortfolio();
 
   return {
     instance,

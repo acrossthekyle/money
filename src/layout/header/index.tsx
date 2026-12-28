@@ -35,10 +35,8 @@ const styles = tw({
   container: `
     mx-auto
     w-full
-    px-4
 
     xs:max-w-104
-    md:px-0
     md:max-w-none
     xl:max-w-7xl
   `,

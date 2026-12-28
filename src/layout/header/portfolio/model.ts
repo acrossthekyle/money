@@ -1,12 +1,12 @@
 'use client';
 
-import { useMenu } from '@/hooks';
+import { usePortfolio } from '@/hooks';
 
 export function useModel() {
-  const { onMenu } = useMenu();
+  const { onPortfolio } = usePortfolio();
 
   const handleOnClick = () => {
-    onMenu();
+    onPortfolio();
   };
 
   return {

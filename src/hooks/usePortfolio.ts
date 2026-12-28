@@ -4,7 +4,7 @@ import { useCallback, useContext } from 'react';
 
 import { DrawerContext } from '@/contexts/drawer';
 
-export function useMenu() {
+export function usePortfolio() {
   const context = useContext(DrawerContext);
 
   if (context === null) {
@@ -30,6 +30,6 @@ export function useMenu() {
     isActive,
     isBase,
     isDecked,
-    onMenu: handleOnOpen,
+    onPortfolio: handleOnOpen,
   };
 }

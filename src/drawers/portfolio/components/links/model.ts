@@ -1,9 +1,9 @@
 'use client';
 
-import { useMenu, useStore } from '@/hooks';
+import { usePortfolio, useStore } from '@/hooks';
 
 export function useModel() {
-  const { onClose } = useMenu();
+  const { onClose } = usePortfolio();
   const { holdings } = useStore();
 
   const current = holdings.selectId();
