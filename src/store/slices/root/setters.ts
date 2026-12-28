@@ -2,7 +2,7 @@
 
 import { parseISO } from 'date-fns';
 
-import type { Holding, Store } from '@/types';
+import type { Store } from '@/types';
 
 import { dateable } from '@/utils';
 
@@ -26,12 +26,8 @@ export function setters(set: Set, get: Get) {
       const iso = date.selectPersisted();
       const zone = date.selectZone();
 
-      const found = holdings.selectHoldings().find((item: Holding) => {
-        return item.id === holding;
-      });
-
       date.setDateable(
-        iso && found?.kind === 'financial'
+        iso
           ? dateable(zone, { date: parseISO(iso) })
           : dateable(zone)
       );

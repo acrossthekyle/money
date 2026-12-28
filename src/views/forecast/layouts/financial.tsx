@@ -29,7 +29,7 @@ export default function Financial({
 }: Props) {
   return (
     <div className={styles.container}>
-      <div className={cs(styles.column, 'md:order-1 xl:order-0')}>
+      <div className={cs(styles.column, 'md:order-1 2xl:order-0')}>
         <Ui.Components.Card.Container>
           <Ui.Components.Card.Header level={2}>
             <Ui.Components.Card.Title>
@@ -71,7 +71,7 @@ export default function Financial({
         </Ui.Components.Card.Container>
       </div>
 
-      <div className={cs(styles.column, 'md:order-2 xl:order-1')}>
+      <div className={cs(styles.column, 'md:order-2 2xl:order-1')}>
         <Ui.Components.Card.Container>
           <Ui.Components.Card.Header>
             <Ui.Components.Card.Title>
@@ -85,7 +85,7 @@ export default function Financial({
         </Ui.Components.Card.Container>
       </div>
 
-      <div className={cs(styles.column, 'md:order-0 xl:order-2')}>
+      <div className={cs(styles.column, 'md:order-0 2xl:order-2')}>
         <Ui.Components.Card.Container>
           <Ui.Components.Card.Header>
             <Ui.Components.Card.Title>
@@ -120,7 +120,7 @@ const styles = tw({
 
     md:grid
     md:grid-cols-2
-    xl:grid-cols-3
+    2xl:grid-cols-3
   `,
   column: `
     flex flex-col gap-4

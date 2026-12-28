@@ -105,7 +105,7 @@ const styles = tw({
 
     md:grid
     md:grid-cols-2
-    xl:grid-cols-3
+    2xl:grid-cols-3
   `,
   column: `
     flex flex-col gap-4

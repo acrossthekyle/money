@@ -38,7 +38,11 @@ const styles = tw({
 
     xs:max-w-104
     md:max-w-none
-    xl:max-w-7xl
+    lg:mx-0
+    lg:w-auto
+    lg:ml-72
+    xl:ml-96
+    2xl:ml-72
   `,
   inner: `
     relative

@@ -16,7 +16,5 @@ const styles = tw({
 
     xs:max-w-104
     md:max-w-none
-    md:max-w-4xl
-    xl:max-w-7xl
   `,
 });

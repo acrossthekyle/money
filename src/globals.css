@@ -2,6 +2,8 @@
 
 @theme inline {
   --breakpoint-xs: 28rem; /* 448px */
+  --breakpoint-xl: 70rem; /* 1120px */
+  --breakpoint-2xl: 85rem; /* 1360px */
 
   --font-geist: var(--font-geist);
   --font-roboto: var(--font-roboto);

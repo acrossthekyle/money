@@ -18,7 +18,7 @@ import {
   Portfolio,
   Transactions,
 } from '@/drawers';
-import { Header, Main } from '@/layout';
+import { Aside, Header, Main } from '@/layout';
 import StoreProvider from '@/store';
 
 export default async function Layout({ children }: React.PropsWithChildren) {
@@ -42,6 +42,7 @@ export default async function Layout({ children }: React.PropsWithChildren) {
       }}
     >
       <Header />
+      <Aside />
       <Main>
         {children}
       </Main>
