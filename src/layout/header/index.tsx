@@ -33,12 +33,14 @@ export default function Header() {
 
 const styles = tw({
   container: `
-    mx-auto mt-4
+    mx-auto
     w-full
     px-4
 
     xs:max-w-104
+    md:px-0
     md:max-w-none
+    xl:max-w-7xl
   `,
   inner: `
     relative

@@ -22,9 +22,5 @@ export default function Wrapper({
 const styles = tw({
   container: `
     h-auto
-
-    md:px-4
-    md:bg-zinc-50
-    md:dark:bg-neutral-900
   `,
 });

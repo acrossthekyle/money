@@ -2,19 +2,16 @@ import tw from '@/styles';
 
 export default function Main({ children }: React.PropsWithChildren) {
   return (
-    <main className={styles.container}>
+    <div className={styles.container}>
       {children}
-    </main>
+    </div>
   );
 };
 
 const styles = tw({
   container: `
-    absolute top-1/2 left-1/2
-    -translate-y-1/2 -translate-x-1/2
+    flex flex-col items-center justify-center
+    h-auto min-h-[calc(100dvh-2.125rem)]
     w-full
-
-    xs:max-w-90
-    xs:px-4
   `,
 });

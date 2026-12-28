@@ -48,7 +48,7 @@ const styles = tw({
   `,
   input: `
     appearance-none
-    h-8 w-8
+    h-10 w-10
     bg-(--foreground)/5.5
     border border-(--foreground)/10.5
     outline-3 outline-transparent

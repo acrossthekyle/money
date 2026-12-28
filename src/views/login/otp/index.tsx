@@ -81,7 +81,7 @@ export default function View() {
 
 const styles = tw({
   fields: `
-    flex justify-center space-x-2
+    flex justify-between space-x-2
   `,
   back: `
     inline-flex items-center gap-0.5

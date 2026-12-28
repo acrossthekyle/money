@@ -10,8 +10,9 @@ export default function Inner({ children }: React.PropsWithChildren) {
 
 const styles = tw({
   container: `
-    p-4
+    w-full
+    py-4
 
-    xs:px-0
+    xs:max-w-90
   `,
 });

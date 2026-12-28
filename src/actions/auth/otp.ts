@@ -71,6 +71,19 @@ export async function otp(
     };
   }
 
+  const { holding } = await db.queries.getPinned();
+
+  if (holding === null) {
+    await db.eraseAll('settings', ['otp', 'otp_expires']);
+
+    return {
+      isSuccess: false,
+      isSyncStale: false,
+      message: 'No portfolio exists',
+      redirect: '/login/otp',
+    };
+  }
+
   await db.eraseAll('settings', ['otp', 'otp_expires']);
 
   const cookieStore = await cookies();
@@ -83,7 +96,6 @@ export async function otp(
     path: '/',
   });
 
-  const { holding } = await db.queries.getPinned();
   const { connections } = await db.tables.connections();
 
   let areSomeStale = false;
@@ -100,6 +112,6 @@ export async function otp(
     isSuccess: true,
     isSyncStale: process.env.PLAID_ENABLED === 'true' ? areSomeStale : false,
     message: '',
-    redirect: holding === null ? '/onboarding' : `/${holding}`,
+    redirect: `/${holding}`,
   };
 };
