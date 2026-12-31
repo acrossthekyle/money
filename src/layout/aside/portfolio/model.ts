@@ -7,6 +7,8 @@ export function useModel() {
   const { holdings } = useStore();
 
   const handleOnAdd = () => {
+    holdings.setNullable(true);
+
     onHolding();
   };
 

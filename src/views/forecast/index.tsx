@@ -72,8 +72,6 @@ const styles = tw({
     flex flex-col gap-4
 
     lg:ml-72
-    xl:ml-96
-    2xl:ml-72
   `,
   no: `
     text-center

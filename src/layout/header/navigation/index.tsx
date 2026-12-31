@@ -87,12 +87,16 @@ export default function Navigation({ date }: Props) {
 
 const styles = tw({
   container: `
+    col-span-6
     relative
     grid grid-cols-7 gap-2
+    w-full
     mb-2
 
     md:max-w-84
     md:mx-auto
+    lg:w-full
+    lg:mb-0
   `,
   navigate: `
     col-span-1

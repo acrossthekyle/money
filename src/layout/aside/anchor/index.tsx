@@ -14,10 +14,10 @@ export default function Anchor() {
 const styles = tw({
   container: `
     flex items-center justify-start gap-2.5
-    pl-2
     font-medium
+    text-sm
   `,
   stone: `
-    size-4.5
+    size-4
   `,
 });

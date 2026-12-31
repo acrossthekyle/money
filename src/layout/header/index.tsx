@@ -1,12 +1,15 @@
 'use client';
 
-import tw from '@/styles';
+import tw, { cs } from '@/styles';
 
+import Edit from './edit';
 import Heading from './heading';
 import { useModel } from './model';
 import Navigation from './navigation';
+import Pin from './pin';
 import Portfolio from './portfolio';
 import Settings from './settings';
+import Theme from './theme';
 
 export default function Header() {
   const { date, holding } = useModel();
@@ -24,7 +27,16 @@ export default function Header() {
           <Settings />
         </div>
         <div className={styles.lower}>
+          <div className={cs(styles.bookend, styles.left)}>
+            <Edit />
+          </div>
           <Navigation date={date} />
+          <div className={cs(styles.bookend, styles.right)}>
+            <div className={styles.options}>
+              <Pin />
+              <Theme />
+            </div>
+          </div>
         </div>
       </div>
     </header>
@@ -41,8 +53,6 @@ const styles = tw({
     lg:mx-0
     lg:w-auto
     lg:ml-72
-    xl:ml-96
-    2xl:ml-72
   `,
   inner: `
     relative
@@ -59,12 +69,39 @@ const styles = tw({
   upper: `
     flex items-start justify-between gap-4
     p-2
+
+    lg:hidden
   `,
   lower: `
+    flex justify-between items-center
     pt-2 px-2
     bg-zinc-200/22.5
     border-t border-current/7.5
 
     dark:bg-neutral-800/22.5
+
+    lg:border-none
+    lg:py-2
+    lg:grid
+    lg:grid-cols-12
+  `,
+  bookend: `
+    col-span-3
+    hidden
+    items-center
+    text-sm
+
+    sm:text-xs
+    lg:flex
+  `,
+  left: `
+    w-28
+  `,
+  right: `
+    justify-end
+    w-full
+  `,
+  options: `
+    flex
   `,
 });

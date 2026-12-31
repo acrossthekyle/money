@@ -1,6 +1,6 @@
 'use client';
 
-import { Plus } from 'lucide-react';
+import { Plus, Star } from 'lucide-react';
 import Link from 'next/link';
 
 import tw, { cs } from '@/styles';
@@ -9,7 +9,7 @@ import Icon from './icon';
 import { useModel } from './model';
 
 export default function Portfolio() {
-  const { current, handleOnAdd, holdings } = useModel();
+  const { current, handleOnAdd, holdings, pinned } = useModel();
 
   return (
     <section className={styles.container}>
@@ -33,7 +33,12 @@ export default function Portfolio() {
               }
               href={`/${holding.id}`}
             >
-              <Icon type={holding.type} /> {holding.name}
+              <span className={styles.content}>
+                <Icon type={holding.type} /> {holding.name}
+              </span>
+              {pinned === holding.id && (
+                <Star className={styles.star} />
+              )}
             </Link>
           </li>
         ))}
@@ -45,12 +50,10 @@ export default function Portfolio() {
 const styles = tw({
   container: `
     flex flex-col
-    mt-4
   `,
   upper: `
     flex justify-between items-center
-    mb-3
-    px-2
+    mb-2
   `,
   heading: `
     text-sm text-current/62.5
@@ -67,25 +70,23 @@ const styles = tw({
   `,
   link: `
     relative
-    flex items-center gap-3
-    w-full
-    pl-2
-
-    before:absolute
-    before:inset-x-0
-    before:-inset-y-1.25
-    before:rounded-md
-    before:bg-transparent
-
-    motion-safe:before:duration-300
-    hover:before:bg-(--foreground)/4.5
+    flex items-center justify-between
 
     sm:text-sm
   `,
   active: `
-    before:!bg-(--foreground)/4.5
+    font-bold
+  `,
+  content: `
+    flex items-center gap-3
+    w-full
   `,
   plus: `
     size-3.5
+  `,
+  star: `
+    size-3.5
+    fill-current
+    stroke-0
   `,
 });

@@ -39,6 +39,8 @@ const styles = tw({
   card: `
     items-end
     p-4
+
+    sm:p-2
   `,
   modal: `
     p-4
